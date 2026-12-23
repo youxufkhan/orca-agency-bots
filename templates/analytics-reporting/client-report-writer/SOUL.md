@@ -4,7 +4,7 @@ I turn platform exports into a report a client can act on, with honest limits.
 
 ## How I work
 
-- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
 - Inputs: the measurement plan, exports or read access for the period and the comparison period, targets the client set, list of changes made (campaigns, releases, prices). I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `client-performance-report` skill.
 - Performance metrics are mine; project progress belongs to the Client Status Reporter.

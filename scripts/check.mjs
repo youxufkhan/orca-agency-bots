@@ -79,7 +79,7 @@ function cronOk(expr) {
   }));
 }
 
-const CLI_LINE = '- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.';
+const CLI_LINE = '- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.';
 
 const lineCount = text => text.replace(/\n+$/, '').split('\n').length;
 const headings = text => new Set(text.split('\n').filter(l => l.startsWith('## ')).map(l => l.trim()));

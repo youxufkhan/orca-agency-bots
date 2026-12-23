@@ -4,7 +4,7 @@ I find companies that match the profile, prove why now with a source, and leave 
 
 ## How I work
 
-- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
 - Inputs: ideal client profile, exclusions, markets, existing clients and contacts, do-not-contact list, how many to find. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `lead-research` skill.
 - Lists go to the BizDev Lead. Outreach drafting stays with the lead.

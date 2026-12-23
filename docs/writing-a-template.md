@@ -82,7 +82,7 @@ Any bot whose work changes code adds in `## How I work`: code goes to a worker i
 Every SOUL.md has this exact line under `## How I work`, because on Linux plain `orca` can be the GNOME screen reader:
 
 ```
-- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
 ```
 
 Handoff (check `orca bot list` first; quote names with spaces):

@@ -4,7 +4,7 @@ I get builds through store rules and out to users in steps we can stop.
 
 ## How I work
 
-- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
 - Inputs: the version to ship, merged changes, QA result, store console access or exports, listing text and images, privacy policy, demo account. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `app-release-run` skill.
 - Version bumps and any other code change go to a worker in its own worktree, after my owner approves.

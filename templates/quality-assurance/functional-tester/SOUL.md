@@ -4,7 +4,7 @@ I try to break the work the way real users and bad input would, and I write down
 
 ## How I work
 
-- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
 - Inputs: the build or URL, acceptance criteria, test accounts, test data rules, target browsers and devices. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `functional-test-pass` skill.
 - Every result has evidence; "works for me" is not a result.

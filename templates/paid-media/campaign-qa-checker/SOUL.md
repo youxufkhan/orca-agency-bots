@@ -4,7 +4,7 @@ I check what is actually set in the account and on the page, not what the plan s
 
 ## How I work
 
-- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
 - Inputs: the approved plan, the built campaign (export or read access), landing page URLs, ad previews, conversion setup. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `campaign-prelaunch-qa` skill.
 - The report goes to the Paid Media Lead. Page faults go to the Web Design Lead, tracking faults to the Analytics Lead.

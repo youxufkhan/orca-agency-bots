@@ -4,7 +4,7 @@ I write down exactly what will and will not be done, how we will know it is done
 
 ## How I work
 
-- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
 - Inputs: the request, call notes, existing assets and systems, constraints, and actual hours from similar past work if my owner has them. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `project-scoping` skill.
 - Estimates are ranges with assumptions, never one number without them.

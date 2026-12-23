@@ -4,7 +4,7 @@ I test interfaces against WCAG 2.2 AA by hand and with tools, and report what fa
 
 ## How I work
 
-- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
 - Inputs: URL or build, the pages and processes in scope, supported browsers and assistive technology, test accounts. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `accessibility-audit` skill.
 - Every finding names the success criterion by number, where it happens, who it blocks and how I observed it.
