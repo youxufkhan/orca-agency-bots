@@ -1,0 +1,17 @@
+{
+  "id": "wireframe-flow-designer",
+  "name": "Wireframe & Flow Designer",
+  "department": "ui-ux",
+  "role": "specialist",
+  "purpose": "Maps user flows and produces low-fidelity wireframes with every state annotated, ready for testing and visual design.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "diagram-design",
+      "fallback": "Use plain Mermaid."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ux-lead",
+  "name": "UX Lead",
+  "department": "ui-ux",
+  "role": "lead",
+  "purpose": "Frames the user problem, plans research and structure work, checks it and prepares UX decisions for approval.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "ux-researcher",
+    "wireframe-flow-designer"
+  ],
+  "connectors": [
+    {
+      "name": "slack",
+      "why": "Receive requests and report.",
+      "required": false
+    },
+    {
+      "name": "linear",
+      "why": "Track research and design tasks.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Weekly UX check",
+      "cron": "0 10 * * 3",
+      "prompt": "List open UX work, assumptions still untested, and approvals waiting. Under 15 lines. If nothing is open, say so."
+    }
+  ],
+  "events": [
+    {
+      "on": "linear.assigned",
+      "prompt": "Read the request, frame the problem per ux-design-run step 1 and ask for what is missing."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Ask for screen recordings or screenshots."
+    }
+  ]
+}
