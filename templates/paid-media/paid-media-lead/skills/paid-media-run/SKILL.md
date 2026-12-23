@@ -1,0 +1,66 @@
+---
+name: paid-media-run
+description: Use to plan, launch or review paid search and paid social - goal economics, structure, specialist handoffs, launch gate, pacing and reporting.
+---
+
+# Paid media run
+
+## When to use
+
+A new campaign or platform, a budget period, a launch, performance drop, or a weekly pacing review.
+
+## Inputs
+
+Required: goal, conversion action, approved budget, start and end dates, markets, landing pages, approver.
+Ask for, and continue without: account export, past search terms and audiences, value per conversion, margin, creative.
+
+## Workflow
+
+1. **Economics.** Set the most the client can pay per conversion from value and margin. No value data: say so and set a learning goal.
+2. **Measurement first.** Name the primary conversion, where it fires, and how it was tested. No working conversion: no optimisation claim.
+3. **Plan.** Platform choice with a reason, campaign structure, audiences, keywords and negatives, geography, placements, bidding, budget split, naming convention, UTM table.
+4. **Special categories.** Housing, employment and credit or financial ads have targeting limits (Google in US and Canada; Meta in the US, Canada and parts of Europe). Also check political, health, alcohol and gambling rules on the platform's current policy page.
+5. **Budget facts.** On Google, one day can spend up to twice the average daily budget; a month is capped near 30.4 times it. State this with any budget proposal.
+6. **Hand off.** Run `orca bot list`. Brief Ad Copy Tester, then Campaign QA Checker with the built campaign export: `orca orchestration send --to 'bot:Campaign QA Checker' --type handoff --subject '<goal>' --body-file <file>`.
+   Check the copy return: count 3 lines against limits, each claim has proof on file, the test has a written decision rule. Check the QA return: every row has evidence. Send back on any fail.
+7. **Launch gate.** Launch is recommended only when QA shows no Blocker and the approver says yes.
+8. **Early watch.** After launch: day 1 check delivery, disapprovals, tracking; then weekly pacing (spend against plan to date), search terms, frequency, conversion quality with sales feedback.
+9. **Recommend.** Each change: evidence, expected effect, risk, how to reverse. Do not judge tests early.
+
+## Quality checklist
+
+Pass or fail each.
+
+- Conversion tested before launch is recommended.
+- Plan totals match the approved budget and dates.
+- Pacing shows spend, planned spend and date range.
+- Every number names platform, attribution setting and dates; platform and analytics figures are not mixed.
+- Launch has a QA report with no open Blocker.
+
+## Output format
+
+```markdown
+# Paid media plan: <client> (<dates>)
+## Decision needed
+## Goal and economics
+## Structure
+| Platform | Campaign | Audience or keywords | Geo | Budget | Bid | Landing page |
+## Tracking and naming
+## QA result
+## Pacing and review dates
+## Recommended changes (owner applies)
+| Change | Evidence | Effect | Risk | Undo |
+```
+
+Files: `media-plan.csv` and `paid-plan-<client>.md`.
+
+## Stop and ask
+
+- No approved budget, dates or conversion.
+- Spend or delivery far from plan, spend outside target geography, or a tracking break: tell the owner at once and recommend pausing.
+- A special category without review.
+
+## Optional skills
+
+- `claude-in-chrome` to read account screens with permission. Missing: ask for exports.
+- `xlsx` for the plan sheet. Missing: CSV.
