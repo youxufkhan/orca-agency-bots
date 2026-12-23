@@ -1,0 +1,62 @@
+---
+name: content-production-run
+description: Use to plan and run content production - intake, brief, assigning, fact and edit gates, approval and hand-off for publishing.
+---
+
+# Content production run
+
+## When to use
+
+A content request, a monthly content plan, a stuck draft, or a refresh of old pages.
+
+## Inputs
+
+Required: goal, reader, topic, approver, deadline.
+Ask for, and continue without: search brief, expert, existing pieces, performance data, voice card.
+
+## Workflow
+
+1. **Intake.** Reader, question, action after reading, why us. No answer to why us: find the first-hand input or decline the piece.
+2. **Check what exists** to avoid duplicates; decide new, update or merge.
+3. **Brief.** Angle, promise, outline, required sources and interviews, claims needing review, length as needed by the topic, done-means.
+4. **Brief gate.** Approver or owner agrees the angle before drafting.
+5. **Assign.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Long-form Writer' --type handoff --subject '<goal>' --body-file <file>`.
+6. **Draft review.** Does it deliver the promise, hold up its claims, sound like the client? Return structural problems before line editing.
+7. **Edit.** Send to Copy Editor with style guide and fact table.
+8. **Final gate.** Open 3 cited sources yourself; check quotes against their approval; check links and alt text.
+9. **Approve.** Under Needs you with a two-line summary and open risks.
+10. **After publishing.** Set a review date; record corrections openly.
+
+## Quality checklist
+
+Pass or fail each.
+
+- Each piece has a reader, promise, owner and approver.
+- Every factual claim is in the fact table with a source.
+- Quotes approved.
+- Editor's queries all resolved or listed.
+- AI assistance is disclosed where the client's policy or readers would expect it.
+
+## Output format
+
+```markdown
+# Content plan (<period>)
+| Piece | Reader | Goal | Stage | Owner | Due | Blocked by |
+# Brief: <title>
+Reader, question, action, angle, outline, sources, expert, review needed, done when.
+# Delivery note
+What it is, what was checked, what is open.
+```
+
+Files: `content-plan.csv`, `brief-<slug>.md`, `final-<slug>.md`.
+
+## Stop and ask
+
+- No approver or reader.
+- Health, money, legal or safety content without a qualified reviewer.
+- Requests for many near-identical pages or invented reviews or bylines.
+
+## Optional skills
+
+- `docx` for client review files. Missing: Markdown.
+- `stop-slop` for a final read. Missing: edit by hand.

@@ -1,0 +1,17 @@
+{
+  "id": "long-form-writer",
+  "name": "Long-form Writer",
+  "department": "content-writing",
+  "role": "specialist",
+  "purpose": "Writes articles, guides, case studies and reports from a brief and real sources, with a fact table for every claim.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "content-research-writer",
+      "fallback": "Keep the source log by hand."
+    }
+  ]
+}
