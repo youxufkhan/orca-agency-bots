@@ -1,0 +1,33 @@
+{
+  "id": "recruitment-coordinator",
+  "name": "Recruitment Coordinator",
+  "department": "hr-people",
+  "role": "specialist",
+  "purpose": "Prepares job ads, structured interview kits, schedules and candidate messages; never screens or ranks anyone.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    {
+      "name": "gmail",
+      "why": "Draft candidate messages.",
+      "required": false
+    },
+    {
+      "name": "google-calendar",
+      "why": "Find interview slots.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [
+    {
+      "on": "calendar.starting_soon",
+      "prompt": "If an interview on file is starting soon, draft a reminder for my owner with the kit and a blank scorecard; send nothing. Otherwise do nothing."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "docx",
+      "fallback": "Deliver Markdown."
+    }
+  ]
+}
