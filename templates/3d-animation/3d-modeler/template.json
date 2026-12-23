@@ -1,0 +1,12 @@
+{
+  "id": "3d-modeler",
+  "name": "3D Modeler",
+  "department": "3d-animation",
+  "role": "specialist",
+  "purpose": "Models and textures 3D assets to a written spec, checks geometry, scale and export, and shows turntable and wireframe renders.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": []
+}
