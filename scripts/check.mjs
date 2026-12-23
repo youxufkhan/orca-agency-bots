@@ -35,10 +35,9 @@ for (const key of ['id', 'name', 'skill']) {
   }
 }
 
-// Events seen in `orca automations trigger-options`. Gmail and calendar event names are not listed there
-// for a bot without Google, so they are left out until confirmed.
+// Events seen in `orca automations trigger-options`; the Gmail and calendar names are from the Orca automations guide.
 const EVENTS = new Set([
-  'webhook.call',
+  'webhook.call', 'gmail.new_email', 'calendar.starting_soon',
   ...['mentioned', 'message', 'reaction'].map(e => `slack.${e}`),
   ...['assigned', 'mentioned', 'issue_created', 'issue_moved'].map(e => `linear.${e}`),
   ...['issue_opened', 'pr_opened', 'pr_pushed', 'pr_merged', 'comment', 'review_comment', 'review', 'mentioned',

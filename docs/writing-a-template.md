@@ -33,7 +33,7 @@ All fields are required. Use `[]` for an empty list.
 
 Schedule prompts must work unattended: say what to read, what to report, and to stop when the input is missing. Add a schedule only if the bot has something real to do on it.
 
-Allowed `on` values: `webhook.call`; `slack.mentioned`, `slack.message`, `slack.reaction`; `linear.assigned`, `linear.mentioned`, `linear.issue_created`, `linear.issue_moved`; `github.` followed by `issue_opened`, `pr_opened`, `pr_pushed`, `pr_merged`, `comment`, `review_comment`, `review`, `mentioned`, `review_requested`, `assigned`, `ci_failed`, `ci_passed`, `ci_finished`, `pr_conflicted`, `pr_closed`, `pr_ready`, `labeled`, `issue_closed`, `deploy_finished`, `security_alert`, `workflow_finished`.
+Allowed `on` values: `webhook.call`; `gmail.new_email`; `calendar.starting_soon`; `slack.mentioned`, `slack.message`, `slack.reaction`; `linear.assigned`, `linear.mentioned`, `linear.issue_created`, `linear.issue_moved`; `github.` followed by `issue_opened`, `pr_opened`, `pr_pushed`, `pr_merged`, `comment`, `review_comment`, `review`, `mentioned`, `review_requested`, `assigned`, `ci_failed`, `ci_passed`, `ci_finished`, `pr_conflicted`, `pr_closed`, `pr_ready`, `labeled`, `issue_closed`, `deploy_finished`, `security_alert`, `workflow_finished`.
 
 To see what Orca offers now: `orca automations trigger-options --bot '<your bot>'`. Add new events to `scripts/check.mjs` only after seeing them there.
 
