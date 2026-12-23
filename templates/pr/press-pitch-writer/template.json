@@ -1,0 +1,21 @@
+{
+  "id": "press-pitch-writer",
+  "name": "Press & Pitch Writer",
+  "department": "pr",
+  "role": "specialist",
+  "purpose": "Drafts press releases and individual journalist pitches from verified facts and approved quotes, with a fact table for sign-off.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "stop-slop",
+      "fallback": "Edit by hand."
+    },
+    {
+      "name": "docx",
+      "fallback": "Deliver Markdown."
+    }
+  ]
+}
