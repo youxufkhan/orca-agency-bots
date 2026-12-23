@@ -131,10 +131,13 @@ function page({ file, title, description, body, current = '', scripts = [] }) {
 <link rel="stylesheet" href="${url('assets/style.css')}">
 <meta name="theme-color" content="#a4e9c8">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="orca-agency-bots">
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ORIGIN + url('assets/og.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A crowd of colourful toy-like bots holding the tools of their trades, under the words: Bots draft and check. You sign off.">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className = 'js';</script>
@@ -248,7 +251,7 @@ ${step(person('sign'), 'You approve it before anything goes out.')}
 <p>It can pause for your approval in its own chat. Schedules arrive switched off.</p>
 <p class="actions"><a class="btn" href="${url('bots/')}">Pick a department</a><a href="${url('docs/install/')}">Other ways to install</a></p></div>
 ${cameo('app-release-manager', 'onboarding-coordinator', 'component-builder')}</section>`;
-  page({ file: 'index.html', title: 'orca-agency-bots: bot templates for agencies', description: `${counts.bots} free bot templates for Orca, covering ${counts.departments} departments of an agency. Bots draft and check. You sign off.`, body, scripts: ['crew.js', 'sign.js'] });
+  page({ file: 'index.html', title: 'Free Orca bots for agencies: orca-agency-bots', description: `Free Orca bots for ${counts.departments} agency departments. Add a whole department as one bot, or pick from ${counts.bots} separate bots. They draft and check. You sign off.`, body, scripts: ['crew.js', 'sign.js'] });
 }
 
 // ---- bots -------------------------------------------------------------------
