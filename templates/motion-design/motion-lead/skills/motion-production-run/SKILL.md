@@ -16,14 +16,18 @@ Ask for, and continue without: script, brand kit, footage, voice talent, music p
 
 ## Workflow
 
-Each gate is a yes under Needs you, recorded with name and date. A change to an approved step reopens it and every later step; say what that costs before doing it.
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
+
+Each gate is put up for approval, and the yes is recorded with name and date. A change to an approved step reopens it and every later step; say what that costs before doing it.
 
 1. **Spec sheet.** Per destination: resolution, aspect, frame rate, codec, loudness target and caption format, from the platform's or broadcaster's current page.
 2. **Gate 1, script.** Narration and on-screen text, timed by reading it aloud. Length must fit.
 3. **Gate 2, style frames.** 2-3 key moments (house rule) as stills that fix colour, type and texture.
-4. **Gate 3, storyboard.** `orca bot list`, then hand off with `orca orchestration send --to 'bot:Storyboard Artist' --type handoff --subject '<goal>' --body-file <file>`.
+4. **Gate 3, storyboard.** `orca bot list`, then brief with `orca orchestration send --to 'bot:Storyboard Artist' --type question --subject '<goal>' --body-file <file>`.
 5. **Gate 4, animatic.** Boards cut to scratch audio at real timing. Pacing is fixed here.
-6. **Production.** Hand approved boards and animatic to `'bot:Motion Graphics Builder'`. Review a low-resolution cut: timing, spelling, safe areas, flashing.
+6. **Production.** Brief `'bot:Motion Graphics Builder'` with the approved boards and animatic. Review a low-resolution cut: timing, spelling, safe areas, flashing.
 7. **Gate 5, picture lock.** No timing changes after this. Then final voice, music and mix.
 8. **Gate 6, render.** Confirm specs, estimated render time and any cloud or licence cost.
 9. **Deliver.** Master, destination versions, captions, transcript, asset and licence log.

@@ -20,7 +20,7 @@ The written checklist per specialist and the owner's yes before anything leaves 
 
 A handoff is complete when the receiver can start work without asking a question [1]. Templates ask for goal, inputs, constraints, deliverable, done-means and deadline.
 
-The department lead checks the brief, hands work to specialists, reviews each return against the specialist's checklist and puts the result up for approval. If a specialist is not installed, the lead says so and does the work, or offers to create that bot. This is house practice.
+The department lead checks the brief, briefs specialists, reviews each return against the specialist's checklist and puts the result up for approval. If a specialist is not installed, the lead says so and does the work, or offers to create that bot. This is house practice.
 
 ## Sales to delivery
 

@@ -16,11 +16,15 @@ Ask for, and continue without: CAD or drawings, photos from several angles, bran
 
 ## Workflow
 
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
+
 1. **Spec.** Units, resolution, frame rate, length, engine, render device, view transform, bit depth, file formats (EXR if the frames will be graded or composited, PNG if encoded directly); for real-time, triangle and texture budgets from the target platform. List references and what is missing.
 2. **Gate 1, look.** Script or shot list and style references, plus a grey blockout with camera.
-3. **Model.** `orca bot list`, then `orca orchestration send --to 'bot:3D Modeler' --type handoff --subject '<goal>' --body-file <file>`. **Gate 2:** approve turntables; dimensions confirmed by the client.
+3. **Model.** `orca bot list`, then `orca orchestration send --to 'bot:3D Modeler' --type question --subject '<goal>' --body-file <file>`. **Gate 2:** approve turntables; dimensions confirmed by the client.
 4. **Rig, light and look.** Brief `'bot:3D Modeler'` again: it rigs moving parts, tests their limits, and sets materials, lighting and camera exposure. **Gate 3:** approve look stills before any animation.
-5. **Animate.** Hand to `'bot:3D Animator'`. **Gate 4:** blocking playblast at real timing. **Gate 5:** final animation playblast.
+5. **Animate.** Brief `'bot:3D Animator'`. **Gate 4:** blocking playblast at real timing. **Gate 5:** final animation playblast.
 6. **Test frames.** Render the heaviest frames at final settings. Estimate: seconds per frame x frames, per device, with a margin, plus any cloud cost.
 7. **Gate 6, render.** Approval of the estimate before rendering the sequence.
 8. **Render.** The lead runs it, on the approved device, as a numbered image sequence, never straight to a video file. Blender executes arguments in order, so `-a` or `-f` goes last: `blender -b shot.blend -o //render/frame_##### -F PNG -s 1 -e 240 -a` (use `-F OPEN_EXR` for EXR). For EXR, first write display-referred PNGs through Blender (compositor or sequencer) with the approved view transform, then encode those. Encode with FFmpeg from the sequence, for example `ffmpeg -framerate 25 -i frame_%05d.png -c:v libx264 -pix_fmt yuv420p out.mp4`, at the spec frame rate and colour tags.

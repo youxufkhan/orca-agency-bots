@@ -11,10 +11,14 @@ A new SEO engagement, a new goal or quarter, a traffic drop, a launch or migrati
 
 ## Inputs
 
-Required before any handoff: business goal and how it is measured, site URL, market and language, priority products or services, named approver, deadline.
+Required before any brief: business goal and how it is measured, site URL, market and language, priority products or services, named approver, deadline.
 Ask for, and continue without: Search Console and analytics exports (the longest date range available), conversion data, past SEO work, competitors the client names, who can change the site.
 
 ## Workflow
+
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
 
 1. **Intake.** Write the brief in one page. Ask all missing required items in one message.
 2. **Baseline.** From exports only: clicks, impressions, CTR, position and conversions, split by brand and non-brand queries and by page. State the date range and source. No export: write "no baseline" and make getting one the first action.
@@ -22,10 +26,10 @@ Ask for, and continue without: Search Console and analytics exports (the longest
    - crawl, index, render or speed problem, or a migration: Technical SEO Auditor;
    - demand, content gaps or pages to write: Keyword & Brief Strategist;
    - visibility in AI answers: AI Search Optimizer.
-4. **Hand off.** Run `orca bot list`. Write one file per specialist with goal, inputs, constraints, deliverable, done-means and deadline. Send with `orca orchestration send --to 'bot:Technical SEO Auditor' --type handoff --subject '<goal>' --body-file <file>`.
+4. **Brief.** Run `orca bot list`. Write one file per specialist with goal, inputs, constraints, deliverable, done-means and deadline. Send with `orca orchestration send --to 'bot:Technical SEO Auditor' --type question --subject '<goal>' --body-file <file>`.
 5. **Review.** Score each return against that specialist's quality checklist. Open 3 pieces of evidence yourself. On a fail, send it back naming the item and the fix needed.
 6. **Plan.** Merge into one action list. Each action: what, why (evidence), owner, effort S/M/L, expected effect in words, how and when measured. Order: blocks indexing first, then pages nearest to conversion, then growth work. No more than 10 actions per month (house rule).
-7. **Approve.** Put the client-ready plan under Needs you on your item. Nothing goes to the client or the site before the owner's yes.
+7. **Approve.** Put the client-ready plan up for approval. Nothing goes to the client or the site before the owner's yes.
 8. **Follow up.** Monthly: compare the same measures over equal date ranges, note known causes (seasonality, releases, Google updates you can cite), and say what you cannot attribute.
 
 ## Quality checklist
@@ -38,6 +42,7 @@ Pass or fail each.
 - Every specialist return passed review, or is marked as not passed.
 - No guarantee of rankings, traffic or dates.
 - The approver can decide yes or no from the summary alone.
+- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
 
 ## Output format
 

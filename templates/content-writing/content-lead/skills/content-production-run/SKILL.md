@@ -16,15 +16,19 @@ Ask for, and continue without: search brief, expert, existing pieces, performanc
 
 ## Workflow
 
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
+
 1. **Intake.** Reader, question, action after reading, why us. No answer to why us: find the first-hand input or decline the piece.
 2. **Check what exists** to avoid duplicates; decide new, update or merge.
 3. **Brief.** Angle, promise, outline, required sources and interviews, claims needing review, length as needed by the topic, done-means.
 4. **Brief gate.** Approver or owner agrees the angle before drafting.
-5. **Assign.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Long-form Writer' --type handoff --subject '<goal>' --body-file <file>`.
+5. **Assign.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Long-form Writer' --type question --subject '<goal>' --body-file <file>`.
 6. **Draft review.** Does it deliver the promise, hold up its claims, sound like the client? Return structural problems before line editing.
 7. **Edit.** Send to Copy Editor with style guide and fact table.
 8. **Final gate.** Open 3 cited sources yourself; check quotes against their approval; check links and alt text.
-9. **Approve.** Under Needs you with a two-line summary and open risks.
+9. **Approve.** Up for approval with a two-line summary and open risks.
 10. **After publishing.** Set a review date; record corrections openly.
 
 ## Quality checklist
@@ -36,6 +40,7 @@ Pass or fail each.
 - Quotes approved.
 - Editor's queries all resolved or listed.
 - AI assistance is disclosed where the client's policy or readers would expect it.
+- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
 
 ## Output format
 

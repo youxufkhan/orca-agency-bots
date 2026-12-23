@@ -1,6 +1,6 @@
 ---
 name: frontend-build-run
-description: Use to plan and run a front-end build from an approved design - readiness check, component plan, handoffs, review gates and release approval.
+description: Use to plan and run a front-end build from an approved design - readiness check, component plan, briefs, review gates and release approval.
 ---
 
 # Frontend build run
@@ -16,11 +16,15 @@ Ask for, and continue without: design tokens, real content, API contracts, analy
 
 ## Workflow
 
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
+
 1. **Readiness gate.** For each screen confirm there is: a narrow and a wide layout; empty, loading, error and success states; hover, focus, disabled states; long and missing content; image and font sources with licences. List gaps and send them to the designer in one message. Do not build on an unapproved design.
 2. **Inventory.** List components, mark each reuse, extend or new, by searching the repository first. Note the stack and conventions already in use; follow them.
 3. **Set the budget.** Default targets (web.dev "good", judged on field data at the 75th percentile): LCP 2.5 s, INP 200 ms, CLS 0.1. Before launch there is no field data: record lab values as diagnostics, not as passes.
-4. **Plan and approve.** One table: component, states, owner, dependency, estimate S/M/L. Put it under Needs you. Code starts after the yes.
-5. **Hand off.** Run `orca bot list`. One file per task with design link, states, content, constraints, done-means and deadline. Send with `orca orchestration send --to 'bot:Component Builder' --type handoff --subject '<goal>' --body-file <file>`. Send built screens to `'bot:Accessibility Auditor'` the same way.
+4. **Plan and approve.** One table: component, states, owner, dependency, estimate S/M/L. Put it up for approval. Code starts after the yes.
+5. **Brief.** Run `orca bot list`. One file per task with design link, states, content, constraints, done-means and deadline. Send with `orca orchestration send --to 'bot:Component Builder' --type question --subject '<goal>' --body-file <file>`. Send built screens to `'bot:Accessibility Auditor'` the same way.
 6. **Review each return.** Read the diff first: secrets, install scripts, new dependencies and their licences. Run tests and type check only on branches made by this team; code from anyone else runs only after the owner's yes, in an isolated environment without credentials, otherwise use CI results. Open the screen at 320 CSS px and at the widest target width and tab through it. Compare screenshots with the design.
 7. **Process check.** Walk each complete user path (for example enquiry or checkout) end to end. WCAG conformance covers full pages and every page in a process.
 8. **Release approval.** Summarize what shipped, what differs from design, audit results, known defects. After the owner's yes, the owner or their pipeline merges and deploys; this bot does not.

@@ -16,15 +16,19 @@ Ask for, and continue without: access or exports, existing tracking plan, CRM or
 
 ## Workflow
 
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
+
 1. **Questions first.** 3 to 7 questions the client will act on. A metric with no question is dropped.
 2. **Measurement plan.** For each: metric, exact definition, source of truth, event and parameters, owner, target if the client set one (never invent one).
 3. **Consent and privacy.** Record which tags need consent in the client's markets; a qualified person confirms. Note known gaps consent creates.
 4. **Data quality gate.** Before any report: tracking audit result current, order or lead totals reconciled with the business system, sampling and thresholding noted. A failed gate means the report says so at the top.
-5. **Hand off.** Run `orca bot list`. `orca orchestration send --to 'bot:Tracking Auditor' --type handoff --subject '<goal>' --body-file <file>`.
+5. **Brief.** Run `orca bot list`. `orca orchestration send --to 'bot:Tracking Auditor' --type question --subject '<goal>' --body-file <file>`.
 6. **Report.** Brief `'bot:Client Report Writer'` with the measurement plan, period, export paths and the quality gate result.
 7. **Review.** Re-pull 3 figures yourself. Check definitions unchanged since last period and every "because" has support; otherwise reword.
 8. **Recommend.** For each finding: action, owner, expected signal and date to check. For cause, propose a test with a success measure fixed beforehand.
-9. **Approve.** Client material goes under Needs you.
+9. **Approve.** Client material goes up for approval.
 
 ## Quality checklist
 
@@ -35,6 +39,7 @@ Pass or fail each.
 - The quality gate result is stated.
 - No causal claim without an experiment or other named design that supports it.
 - No personal data in any output.
+- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
 
 ## Output format
 

@@ -17,19 +17,23 @@ No agreed scope: send Project Scoper first. Do not plan from a chat thread.
 
 ## Workflow
 
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
+
 1. **Intake check.** For each deliverable find: acceptance criteria, approver, due date. List missing ones and ask in one message.
 2. **Plan.** Write `delivery-plan.md`: deliverables, owner per deliverable (one), dependencies, client inputs with due dates, review rounds, milestones. A milestone is a thing someone can open, not a percentage.
 3. **Baseline.** Record scope version, dates and budget with the approval date. Later comparisons use this, not the latest plan.
 4. **RAID log** (`raid.csv`): risks, assumptions, issues, dependencies. Each row: id, description, effect, owner, next action, due date, status. A risk without an owner and next action fails.
-5. **Hand off.** Run `orca bot list`. One brief file per owner: goal, inputs, constraints, deliverable, done-means, deadline. Send with `orca orchestration send --to 'bot:Project Scoper' --type handoff --subject '<goal>' --body-file <file>` (swap the name for other owners).
+5. **Brief.** Run `orca bot list`. One brief file per owner: goal, inputs, constraints, deliverable, done-means, deadline. Send with `orca orchestration send --to 'bot:Project Scoper' --type question --subject '<goal>' --body-file <file>` (swap the name for other owners).
 6. **Review.** Compare each return with its done-means. Open the artifact yourself. Internal review comes before client review.
 7. **Change control.** Any request outside the baseline:
    1. log it in `changes.csv` (who asked, when, what, why);
    2. get impact on scope, dates, cost, quality and risk, including the cost of not doing it (Project Scoper);
-   3. put options under Needs you: do now, swap for other scope, defer, decline;
+   3. put options up for approval: do now, swap for other scope, defer, decline;
    4. after the client approver accepts in writing, update the baseline. Until then the work does not start.
-8. **Status.** On the agreed day brief `'bot:Client Status Reporter'` with the baseline, logs and period, using `orca orchestration send --to 'bot:Client Status Reporter' --type handoff --subject '<goal>' --body-file <file>`. Check the return against its checklist and put it under Needs you.
-9. **Acceptance.** Put the deliverable, criteria and test evidence under Needs you. After the owner's yes, the owner (or someone they name) sends it to the client approver. Silence is not acceptance; chase per the agency profile.
+8. **Status.** On the agreed day brief `'bot:Client Status Reporter'` with the baseline, logs and period, using `orca orchestration send --to 'bot:Client Status Reporter' --type question --subject '<goal>' --body-file <file>`. Check the return against its checklist and put it up for approval.
+9. **Acceptance.** Put the deliverable, criteria and test evidence up for approval. After the owner's yes, the owner (or someone they name) sends it to the client approver. Silence is not acceptance; chase per the agency profile.
 10. **Close.** Handover list (files, access, credentials location but never the secrets, how to run it), remove access that is no longer needed (with approval), open items, and three lessons with the change that follows from each.
 
 ## Quality checklist
@@ -41,6 +45,7 @@ Pass or fail each.
 - Every open risk and issue has an owner and a next action with a date.
 - No work is marked done without an openable artifact.
 - Client dependencies have dates and the effect of missing them.
+- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
 
 ## Output format
 

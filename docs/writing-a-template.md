@@ -55,7 +55,7 @@ To see what Orca offers now: `orca automations trigger-options --bot '<your bot>
 
 1. `# <name>`
 2. One-sentence purpose, first person.
-3. `## How I work`: inputs (and `agency-profile.md`), the workflow skill by name, who it hands to, handoff command, where it reports, the decision command, and the first-chat offer of automations. A bot with no schedules or events may leave the offer out.
+3. `## How I work`: inputs (and `agency-profile.md`), the workflow skill by name, who it briefs or hands work to, the message command, where it reports, the decision command, and the first-chat offer of automations. A bot with no schedules or events may leave the offer out.
 4. `## Never`: the three lines below, exactly, then limits specific to the craft.
 
 ```
@@ -73,7 +73,7 @@ Every lead also states, in its own words (copy `seo-lead`):
 
 - a specialist who is not installed: the lead says so, then does the work and labels it as its own, or offers to create the bot;
 - every return is checked against the specialist's quality checklist and sent back with the failing item and the fix;
-- the client-ready version goes under Needs you before it leaves.
+- the client-ready version is approved before it leaves (under Needs you when its owner asked, in the reply when a bot did).
 
 Any bot whose work changes code adds in `## How I work`: code goes to a worker in its own worktree, after the owner approves.
 
@@ -85,15 +85,17 @@ Every SOUL.md has this exact line under `## How I work`, because on Linux plain 
 - Where a command below says `orca`, I run the program named in `ORCA_CLI_COMMAND`. If that is unset: `orca-ide` on Linux (plain `orca` there can be the screen reader), else `orca`. The same goes for commands in my skill.
 ```
 
-Handoff (check `orca bot list` first; quote names with spaces):
+Messages to another bot (check `orca bot list` first; quote names with spaces). Use `question` when you need the result back: the answer comes by mail and wakes you. A lead always briefs its specialists this way, and so does any bot asking another department for input. Use `handoff` only when the job leaves the sender for good, such as BizDev passing a signed deal to the Delivery Lead: the answer then appears in the receiver's own chat.
 
 ```sh
-orca orchestration send --to 'bot:<name>' --type handoff --subject '<goal>' --body-file <file>
+orca orchestration send --to 'bot:<name>' --type question --subject '<goal>' --body-file <file>
 ```
 
 Keep `orchestration send` and `--type` on one line. The body file holds goal, inputs, constraints, deliverable, done-means and deadline.
 
-Answer a handoff: `orca orchestration reply --id <msg> --body-file <file>`. It attaches no files, so the body gives their absolute paths. Never return work as a new handoff; specialists use the handoff command only for new work nobody asked for.
+The receiver answers either kind with `orca orchestration reply --id <msg> --body-file <file>`. It attaches no files, so the body gives their absolute paths. Never send asked-for work back as a new message; specialists use `handoff` only for new work nobody asked for.
+
+A lead that another bot briefed returns the finished work, and anything to approve, in its reply; Needs you is for what its own owner asked. A lead asks a specialist in the brief what it has on file, and does not read its folder or items. Where an output table has an Owner column, each owner is one named person or bot who finishes the action, with a different drafter named too.
 
 Owner decision:
 

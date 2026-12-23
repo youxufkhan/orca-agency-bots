@@ -85,8 +85,11 @@ const lineCount = text => text.replace(/\n+$/, '').split('\n').length;
 const headings = text => new Set(text.split('\n').filter(l => l.startsWith('## ')).map(l => l.trim()));
 
 // Every handoff and bot address in a template has to be one Orca accepts and name a planned bot.
-function checkCommands(where, text) {
+function checkCommands(where, text, ownSpecialists = []) {
   for (const line of text.split('\n')) {
+    if (line.includes('--type handoff') && ownSpecialists.some(name => line.includes(`bot:${name}`))) {
+      fail(where, 'a lead briefs its own specialists with --type question; handoff gives the job away');
+    }
     if (line.includes('orchestration reply') && !line.includes('--body-file')) {
       fail(where, '"orchestration reply" needs --body-file on the same line');
     }
@@ -221,7 +224,8 @@ for (const dept of dirs('templates')) {
     for (const h of SKILL_HEADINGS) if (!headings(skill).has(h)) fail(skillPath, `missing "${h}"`);
     if (!soul.includes(skills[0])) fail(`${at}/SOUL.md`, `must name its workflow skill "${skills[0]}"`);
     if (t.role === 'lead' && !skill.includes('orca bot list')) fail(skillPath, 'a lead runs "orca bot list" before handing off');
-    checkCommands(skillPath, skill);
+    const own = t.role === 'lead' ? bots.filter(b => b.dir === dept && b.role === 'specialist').map(b => b.name) : [];
+    checkCommands(skillPath, skill, own);
 
     templates.push({ ...t, at, skill: skills[0] });
   }

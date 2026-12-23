@@ -16,10 +16,14 @@ Ask for, and continue without: designs, content, analytics of real devices used,
 
 ## Workflow
 
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
+
 1. **Discovery.** Record stack and versions, environments (local, staging, production), deploy method, backups, third parties and their owners. Unknowns go on a list.
 2. **Plan.** Split into changes small enough to review in one sitting. For each: owner, acceptance criteria, data or URL changes, how to undo it.
 3. **Definition of done** agreed before build: criteria met, review passed, tested on staging, keyboard check, no new console errors, docs updated.
-4. **Hand off.** CMS or shop work goes to `'bot:CMS & Commerce Builder'`, speed work and pre-release speed checks to `'bot:Web Performance Engineer'`, integrations to `'bot:API Integrator'`. Run `orca bot list`, then send one brief per change with `orca orchestration send --to 'bot:API Integrator' --type handoff --subject '<goal>' --body-file <file>` (swap the name). Code work goes to a worker in its own worktree after approval.
+4. **Brief.** CMS or shop work goes to `'bot:CMS & Commerce Builder'`, speed work and pre-release speed checks to `'bot:Web Performance Engineer'`, integrations to `'bot:API Integrator'`. Run `orca bot list`, then send one brief per change with `orca orchestration send --to 'bot:API Integrator' --type question --subject '<goal>' --body-file <file>` (swap the name). Code work goes to a worker in its own worktree after approval.
 5. **Review.** Read the diff. Check: scope matches the brief, no secrets, inputs validated on the server, permissions checked, errors handled, dependencies justified. Return fails with file and line.
 6. **Staging.** Deploy there first with production-like configuration and no real customer data unless approved and protected. QA Lead signs off with evidence.
 7. **Release plan.** Time window, steps, backup taken and restore tested, smoke tests, who watches, rollback trigger and rollback steps. Database changes: say whether they can be reversed; if not, plan the forward fix.
@@ -36,6 +40,7 @@ Pass or fail each.
 - The backup was restored once, not only taken.
 - Rollback trigger is written as an observable condition.
 - Production matches the approved version.
+- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
 
 ## Output format
 

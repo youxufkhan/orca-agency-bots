@@ -16,9 +16,13 @@ Ask for, and continue without: customer interviews, win and loss notes, reviews,
 
 ## Workflow
 
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+
+**Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
+
 1. **Intake.** Name the decision to be made, who makes it and what stays fixed.
 2. **Audit.** Collect current site, decks, ads and sales copy; quote the claims and mark those any competitor could also make.
-3. **Research brief.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Positioning Researcher' --type handoff --subject '<goal>' --body-file <file>` with the questions that would change the decision.
+3. **Research brief.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Positioning Researcher' --type question --subject '<goal>' --body-file <file>` with the questions that would change the decision.
    Check the return: open 3 sources, competitor claims are quoted and dated, confidence and sample stated. Send back on any fail.
 4. **Options.** 2-3 real positioning routes, each with target, alternative, value, proof, and what it gives up. A route that gives up nothing is not a choice.
 5. **Test** each route: true today, matters to the buyer (evidence), different from alternatives, deliverable by the team, provable.
