@@ -1,0 +1,33 @@
+{
+  "id": "analytics-lead",
+  "name": "Analytics Lead",
+  "department": "analytics-reporting",
+  "role": "lead",
+  "purpose": "Sets what gets measured and why, briefs auditing and reporting, and checks that numbers and claims hold up.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "client-report-writer",
+    "tracking-auditor"
+  ],
+  "connectors": [
+    {
+      "name": "slack",
+      "why": "Receive questions about numbers.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Monthly reporting kickoff",
+      "cron": "0 9 2 * *",
+      "prompt": "For each client with a measurement plan on file, check the last tracking audit and whether exports for last month exist. List what is missing and what can be reported. If there is no plan on file, say so and stop."
+    }
+  ],
+  "events": [
+    {
+      "on": "slack.mentioned",
+      "prompt": "Answer the data question with source and date range, or say what is missing."
+    }
+  ],
+  "optionalSkills": []
+}
