@@ -1,0 +1,17 @@
+{
+  "id": "campaign-planner",
+  "name": "Campaign Planner",
+  "department": "marketing",
+  "role": "specialist",
+  "purpose": "Turns one marketing priority into a campaign brief with audience, offer, channel plan, assets, tracking and launch gates.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "xlsx",
+      "fallback": "Deliver CSV."
+    }
+  ]
+}
