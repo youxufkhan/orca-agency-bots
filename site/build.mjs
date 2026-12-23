@@ -246,7 +246,7 @@ ${step(person('sign'), 'You approve it before anything goes out.')}
 
 <section class="install wrap"><div><h2>Add one</h2><ol><li>Open its link.</li><li>Review the bot.</li><li>Press Create.</li><li>Answer its first question.</li></ol>
 <p>It can pause for your approval in its own chat. Schedules arrive switched off.</p>
-<p class="actions"><a class="btn" href="${url('bots/')}">Pick a department</a><a href="${url('docs/install/')}">No link yet?</a></p></div>
+<p class="actions"><a class="btn" href="${url('bots/')}">Pick a department</a><a href="${url('docs/install/')}">Other ways to install</a></p></div>
 ${cameo('app-release-manager', 'onboarding-coordinator', 'component-builder')}</section>`;
   page({ file: 'index.html', title: 'orca-agency-bots: bot templates for agencies', description: `${counts.bots} free bot templates for Orca, covering ${counts.departments} departments of an agency. Bots draft and check. You sign off.`, body, scripts: ['crew.js', 'sign.js'] });
 }
