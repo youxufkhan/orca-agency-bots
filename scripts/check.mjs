@@ -46,6 +46,9 @@ const EVENTS = new Set([
     .map(e => `github.${e}`),
 ]);
 
+// Orca's connector names. Every Google app is "google"; other apps go through "composio".
+const CONNECTORS = ['github', 'slack', 'linear', 'google', 'composio'];
+
 const SOUL_HEADINGS = ['## How I work', '## Never'];
 const SKILL_HEADINGS = ['## When to use', '## Inputs', '## Workflow', '## Quality checklist',
   '## Output format', '## Stop and ask', '## Optional skills'];
@@ -137,7 +140,11 @@ for (const dept of dirs('templates')) {
     if (!['ask-for-approval', 'owner-choice'].includes(t.permission)) {
       fail(json, '"permission" must be "ask-for-approval" or "owner-choice"');
     }
+    const connectorNames = new Set();
     for (const c of list('connectors')) {
+      if (!CONNECTORS.includes(c?.name)) fail(json, `unknown connector "${c?.name}" (use ${CONNECTORS.join(', ')})`);
+      if (connectorNames.has(c?.name)) fail(json, `connector "${c?.name}" listed twice; merge the reasons`);
+      connectorNames.add(c?.name);
       if (!isText(c?.name) || !isText(c?.why) || typeof c?.required !== 'boolean') {
         fail(json, 'each connector needs name, why and required (true/false)');
       }
@@ -247,7 +254,7 @@ function catalog() {
     const t = templates.find(x => x.id === b.id);
     return t ? [`| ${cell(d.name)} | [${cell(t.name)}](${t.at}/SOUL.md) | ${t.role} | \`${t.id}\` | ${cell(t.purpose)} |`] : [];
   }));
-  return [`${templates.length} of ${bots.length} planned templates are available.`, '',
+  return [`${templates.length} templates.`, '',
     '| Department | Bot | Role | Template id | What it does |', '| --- | --- | --- | --- | --- |', ...rows].join('\n');
 }
 if (!exists('README.md')) fail('README.md', 'missing');

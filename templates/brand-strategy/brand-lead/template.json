@@ -10,16 +10,8 @@
     "positioning-researcher"
   ],
   "connectors": [
-    {
-      "name": "slack",
-      "why": "Answer brand questions.",
-      "required": false
-    },
-    {
-      "name": "figma",
-      "why": "Read brand assets and guidelines.",
-      "required": false
-    }
+    { "name": "slack", "why": "Answer brand questions.", "required": false },
+    { "name": "composio", "why": "Optional, needs your own Composio setup. Figma: Read brand assets and guidelines.", "required": false }
   ],
   "schedules": [],
   "events": [

@@ -1,16 +1,51 @@
 # orca-agency-bots
 
-Orca bot templates for service agencies. Each template gives a bot a role, a working method and a quality bar, so it hands back finished drafts for you to approve.
+[![check](https://github.com/youxufkhan/orca-agency-bots/actions/workflows/check.yml/badge.svg)](https://github.com/youxufkhan/orca-agency-bots/actions/workflows/check.yml)
 
-## Quick start
+64 bot templates for [Orca](https://github.com/stablyai/orca), covering 20 departments of a service agency: strategy, marketing, design, development, delivery and operations.
 
-Create a bot in Orca, then from a clone of this repository:
+It is for agency owners and team leads who want a bot to do the drafting and checking while a person keeps the decisions. Each template gives a bot a role, a working method and a quality checklist.
+
+## How a lead and specialists work together
+
+Each department has one lead and its specialists. You give the lead a goal. For example, with the SEO bots installed:
+
+1. The **SEO Lead** checks the brief and asks for what is missing.
+2. It hands work to specialists such as the **Technical SEO Auditor**, with inputs, deliverable and deadline.
+3. It checks each return against the specialist's checklist and sends back what fails.
+4. It puts the client-ready version in front of you. Nothing leaves without your yes.
+
+A lead without its specialists says so and does the work itself, so you can start with one bot.
+
+## Quick start: install one bot
+
+You need Orca, Git and Node 22 or later.
+
+1. In Orca, create a bot and name it `SEO Lead`.
+2. Find its folder name under `~/.orca/bots/`.
+3. Run:
 
 ```sh
-node scripts/install.mjs technical-seo-auditor --bot <bot-folder> --force
+git clone https://github.com/youxufkhan/orca-agency-bots.git
+cd orca-agency-bots
+node scripts/install.mjs seo-lead --bot <bot-folder> --force
 ```
 
-`<bot-folder>` is the folder name under `~/.orca/bots/`. A new bot already has a `SOUL.md`; `--force` backs it up and replaces it. You can also import a template folder from Orca without any commands. See [docs/install.md](docs/install.md).
+A new bot already has a `SOUL.md`; `--force` backs it up and replaces it. Schedules are created turned off. To install without commands, or for details, see [docs/install.md](docs/install.md).
+
+## Starter set for a small agency
+
+A suggestion, not a requirement. Add specialists as the work shows up.
+
+| Bot | Template id | Use it for |
+| --- | --- | --- |
+| Delivery Lead | `delivery-lead` | plans, owners, changes and approvals |
+| Project Scoper | `project-scoper` | scopes and estimates |
+| Proposal & RFP Writer | `proposal-rfp-writer` | proposals |
+| Copy Editor | `copy-editor` | checking text before a client sees it |
+| Client Report Writer | `client-report-writer` | performance reports |
+
+Then add the lead for your main service, for example `seo-lead`, `marketing-lead` or `web-dev-lead`.
 
 ## What every template does
 
@@ -22,7 +57,7 @@ node scripts/install.mjs technical-seo-auditor --bot <bot-folder> --force
 ## Templates
 
 <!-- catalog:start -->
-64 of 64 planned templates are available.
+64 templates.
 
 | Department | Bot | Role | Template id | What it does |
 | --- | --- | --- | --- | --- |
@@ -96,13 +131,13 @@ node scripts/install.mjs technical-seo-auditor --bot <bot-folder> --force
 
 - [Agency workflow](docs/agency-workflow.md): how work moves, and the sources
 - [Install](docs/install.md)
-- [Write a template](docs/writing-a-template.md): format rules and the planned bot list
+- [Write a template](docs/writing-a-template.md): format rules and the bot list
 - [Agency profile](shared/agency-profile.md): fill in once, share with your bots
 
 ## Checks
 
 ```sh
-node scripts/check.mjs            # validate templates and catalog
+node scripts/check.mjs --complete # validate templates and catalog
 node scripts/check.mjs --write    # regenerate the catalog
 node --test scripts/install.test.mjs
 ```

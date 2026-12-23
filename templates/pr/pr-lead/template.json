@@ -11,16 +11,8 @@
     "crisis-comms-planner"
   ],
   "connectors": [
-    {
-      "name": "gmail",
-      "why": "Read replies and prepare drafts; the owner sends.",
-      "required": false
-    },
-    {
-      "name": "slack",
-      "why": "Take requests where the team talks.",
-      "required": false
-    }
+    { "name": "google", "why": "Gmail: Read replies and prepare drafts; the owner sends.", "required": false },
+    { "name": "slack", "why": "Take requests where the team talks.", "required": false }
   ],
   "schedules": [
     {

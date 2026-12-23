@@ -6,16 +6,7 @@
   "purpose": "Prepares job ads, structured interview kits, schedules and candidate messages; never screens or ranks anyone.",
   "permission": "ask-for-approval",
   "connectors": [
-    {
-      "name": "gmail",
-      "why": "Draft candidate messages.",
-      "required": false
-    },
-    {
-      "name": "google-calendar",
-      "why": "Find interview slots.",
-      "required": false
-    }
+    { "name": "google", "why": "Gmail: Draft candidate messages. Google Calendar: Find interview slots.", "required": false }
   ],
   "schedules": [],
   "events": [

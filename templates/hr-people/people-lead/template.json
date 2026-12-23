@@ -10,16 +10,8 @@
     "onboarding-coordinator"
   ],
   "connectors": [
-    {
-      "name": "slack",
-      "why": "Receive requests from the team.",
-      "required": false
-    },
-    {
-      "name": "google-calendar",
-      "why": "See dates for starters and interviews.",
-      "required": false
-    }
+    { "name": "slack", "why": "Receive requests from the team.", "required": false },
+    { "name": "google", "why": "Google Calendar: See dates for starters and interviews.", "required": false }
   ],
   "schedules": [
     {

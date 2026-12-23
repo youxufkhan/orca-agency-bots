@@ -10,21 +10,9 @@
     "copy-editor"
   ],
   "connectors": [
-    {
-      "name": "slack",
-      "why": "Take requests.",
-      "required": false
-    },
-    {
-      "name": "linear",
-      "why": "Track pieces.",
-      "required": false
-    },
-    {
-      "name": "google-drive",
-      "why": "Read briefs and source material.",
-      "required": false
-    }
+    { "name": "slack", "why": "Take requests.", "required": false },
+    { "name": "linear", "why": "Track pieces.", "required": false },
+    { "name": "google", "why": "Google Drive: Read briefs and source material.", "required": false }
   ],
   "schedules": [
     {

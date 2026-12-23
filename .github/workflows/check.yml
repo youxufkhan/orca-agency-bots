@@ -12,5 +12,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/check.mjs
+      - run: node scripts/check.mjs --complete
       - run: node --test scripts/install.test.mjs

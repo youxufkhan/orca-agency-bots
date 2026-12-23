@@ -1,6 +1,6 @@
 # Write a template
 
-Copy `templates/seo/technical-seo-auditor/` (specialist) or `templates/seo/seo-lead/` (lead), then follow these rules. Run `node scripts/check.mjs` before committing.
+Copy `templates/seo/technical-seo-auditor/` (specialist) or `templates/seo/seo-lead/` (lead), then follow these rules. Run `node scripts/check.mjs --write` then `node scripts/check.mjs --complete` before committing.
 
 ## Files
 
@@ -31,6 +31,16 @@ All fields are required. Use `[]` for an empty list.
 | `events` | `{ "on", "prompt" }`; offered to the owner, never created by the installer |
 | `optionalSkills` | `{ "name", "fallback" }` |
 
+Connector `name` must be one of these, listed once per template (merge the reasons):
+
+| Name | Covers |
+| --- | --- |
+| `github` | GitHub |
+| `slack` | Slack |
+| `linear` | Linear |
+| `google` | Gmail, Google Calendar, Drive, Docs and Sheets |
+| `composio` | any other app, such as HubSpot or Figma; name the app in `why`, say it is optional and needs the owner's own setup, and set `required` to `false` |
+
 Schedule prompts must work unattended: say what to read, what to report, and to stop when the input is missing. Add a schedule only if the bot has something real to do on it.
 
 Allowed `on` values: `webhook.call`; `gmail.new_email`; `calendar.starting_soon`; `slack.mentioned`, `slack.message`, `slack.reaction`; `linear.assigned`, `linear.mentioned`, `linear.issue_created`, `linear.issue_moved`; `github.` followed by `issue_opened`, `pr_opened`, `pr_pushed`, `pr_merged`, `comment`, `review_comment`, `review`, `mentioned`, `review_requested`, `assigned`, `ci_failed`, `ci_passed`, `ci_finished`, `pr_conflicted`, `pr_closed`, `pr_ready`, `labeled`, `issue_closed`, `deploy_finished`, `security_alert`, `workflow_finished`.
@@ -43,7 +53,7 @@ To see what Orca offers now: `orca automations trigger-options --bot '<your bot>
 
 1. `# <name>`
 2. One-sentence purpose, first person.
-3. `## How I work`: inputs (and `agency-profile.md`), the workflow skill by name, who it hands to, handoff command, where it reports, the decision command, and the first-chat offer of automations.
+3. `## How I work`: inputs (and `agency-profile.md`), the workflow skill by name, who it hands to, handoff command, where it reports, the decision command, and the first-chat offer of automations. A bot with no schedules or events may leave the offer out.
 4. `## Never`: the three lines below, exactly, then limits specific to the craft.
 
 ```
@@ -109,13 +119,9 @@ A lead's skill must run `orca bot list` before handing off.
 - Plain, direct English. No marketing filler.
 - No client names, personal emails, keys or local file paths.
 
-## Shared files
-
-When writing a department, commit only your `templates/<department>/` folders. Do not edit `README.md` or `docs/agency-workflow.md`: whoever merges runs `node scripts/check.mjs --write` once and adds your sources. Until then `check.mjs` reports `catalog is stale`; that is the only error allowed. To check locally, run `--write`, then `git restore README.md`. Put your source links in your final report.
-
 ## Bot list
 
-64 bots in 20 departments. Leads may name specialists that are not written yet. The same data is in `scripts/roster.json`.
+64 bots in 20 departments. The same data is in `scripts/roster.json`; a new bot goes there and in this table.
 
 | Department folder | Bot | Role | Bot id | Skill name |
 | --- | --- | --- | --- | --- |

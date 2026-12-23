@@ -10,16 +10,8 @@
     "email-lifecycle-marketer"
   ],
   "connectors": [
-    {
-      "name": "hubspot",
-      "why": "Read pipeline stages and campaign results.",
-      "required": false
-    },
-    {
-      "name": "slack",
-      "why": "Take requests where the team talks.",
-      "required": false
-    }
+    { "name": "composio", "why": "Optional, needs your own Composio setup. HubSpot: Read pipeline stages and campaign results.", "required": false },
+    { "name": "slack", "why": "Take requests where the team talks.", "required": false }
   ],
   "schedules": [
     {

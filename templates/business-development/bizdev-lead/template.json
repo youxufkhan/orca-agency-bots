@@ -10,21 +10,8 @@
     "proposal-rfp-writer"
   ],
   "connectors": [
-    {
-      "name": "hubspot",
-      "why": "Read deals and contacts.",
-      "required": false
-    },
-    {
-      "name": "gmail",
-      "why": "Read enquiries and prepare drafts.",
-      "required": false
-    },
-    {
-      "name": "google-calendar",
-      "why": "Prepare for sales calls.",
-      "required": false
-    }
+    { "name": "composio", "why": "Optional, needs your own Composio setup. HubSpot: Read deals and contacts.", "required": false },
+    { "name": "google", "why": "Gmail: Read enquiries and prepare drafts. Google Calendar: Prepare for sales calls.", "required": false }
   ],
   "schedules": [
     {
