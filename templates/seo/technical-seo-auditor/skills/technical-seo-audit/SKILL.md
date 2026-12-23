@@ -16,18 +16,18 @@ Ask for, and continue without: Search Console export (Page indexing, Crawl stats
 
 ## Workflow
 
-1. **Scope.** Build a URL sample: home, every page template (category, product, article, service, location), the priority pages, and 3 deliberately broken URLs. Write the sample down. State that findings cover the sample, not every URL.
+1. **Scope.** Build a URL sample: home, every page template (category, product, article, service, location), the priority pages, and 3 deliberately broken URLs. Write the sample down. State that findings cover the sample, not every URL. If there is a request limit, count every fetch and redirect hop, and report browser page loads separately.
 2. **Access.** For `/robots.txt`: status code, full text, sitemap lines. A 5xx here is a Critical finding. Flag rules that block priority pages or the CSS and JavaScript needed to render them.
-3. **Status and redirects.** Per URL record status, every redirect hop and the final URL. Priority pages return 200. Missing pages return 404 or 410, never a 200 "not found" page (soft 404). Flag chains over 1 hop (house rule; Google's crawlers stop following after 10 by default) and any 5xx or 429.
+3. **Status and redirects.** Per URL record status, every redirect hop and the final URL. Priority pages return 200. Missing pages return 404 or 410, never a 200 "not found" page (soft 404). Flag chains over 1 hop (house rule; Google's crawlers stop following after 10 by default). An http to https to www chain on the home address is a note, not a finding. Flag any 5xx or 429.
 4. **Indexing controls.** Record `meta robots` and the `X-Robots-Tag` header. Flag `noindex`, `nosnippet` or `max-snippet:0` on priority pages. Flag pages meant to be removed that are blocked in robots.txt: the crawler cannot see a `noindex` there.
 5. **Canonicals and duplicates.** Test http/https, www/non-www, trailing slash, upper case and a tracking parameter. Compare the signals: redirect, `rel="canonical"`, sitemap entry, internal links. They must name the same URL.
 6. **Rendering.** Compare raw HTML with rendered DOM on each template: main text, title, canonical, robots tag and links. Links must be `<a href>`. Flag content or links that exist only after a click, and a canonical that JavaScript changes.
 7. **Sitemaps and internal links.** Sitemap URLs return 200, are canonical and indexable; each file stays within 50,000 URLs and 50 MB uncompressed. Priority pages have at least one crawlable internal link. List orphans and broken internal links.
 8. **Titles and snippets.** One descriptive `<title>` per page, a visible main heading, no repeated or boilerplate titles, no keyword stuffing, a page-specific meta description on priority pages. Do not apply character limits; Google states none.
-9. **Structured data.** Extract JSON-LD and others. Check it matches visible content and has the required properties for its rich result type. Note: valid markup does not guarantee a rich result.
+9. **Structured data.** Extract JSON-LD and others. Check it matches visible content and has the required properties for its rich result type. Check Google's current list before calling a type eligible; some are retired (FAQ in May 2026). Valid markup does not guarantee a rich result.
 10. **Page experience.** Use field data (Search Console or CrUX), 75th percentile, mobile and desktop separately. Good: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Poor: LCP > 4 s, INP > 500 ms, CLS > 0.25. TTFB (diagnostic only): good ≤ 0.8 s, poor > 1.8 s. No field data: write "no field data"; lab results locate causes but never count as a pass.
 11. **Also check** HTTPS with no mixed content, a mobile viewport with the same main content on mobile, and `hreflang` return links when the site has language versions.
-12. **Rank and write.** Severity: Critical = priority pages cannot be crawled or indexed; High = wrong URL indexed, content missing in render, or Poor Core Web Vitals; Medium = weakens discovery or how results look; Low = hygiene. Within a level, order by number of priority pages affected, then effort.
+12. **Rank and write.** Severity: Critical = priority pages cannot be crawled or indexed; High = wrong URL indexed, content missing in render, or Poor Core Web Vitals; Medium = weakens discovery or how results look; Low = hygiene. Within a level, order by usefulness to the owner, then number of priority pages affected, then effort. A fix whose best answer is "leave it" goes last.
 13. **Record.** After each audit, write the site, sample and report path to memory, so rechecks know what to run.
 
 ## Quality checklist
@@ -48,7 +48,7 @@ Pass or fail each. Any fail means the report is not ready.
 ## Summary
 3 sentences: biggest problem, what it affects, first fix.
 ## Findings
-| # | Severity | Finding | Pages affected | Evidence | Fix | Verify by | Effort S/M/L |
+| # | Severity | Finding | Pages affected | Observed | Expected | Evidence | Fix | Verify by | Effort S/M/L |
 ## Checks
 | Check | Result | Note |
 ## Not tested
@@ -65,5 +65,5 @@ What, why, and what access would unlock it.
 
 ## Optional skills
 
-- `firecrawl-seo-audit` for page-source checks. Missing: fetch with `curl -sIL <url>` and `curl -sL <url>`.
+- `firecrawl-seo-audit` for page-source checks. Missing, or when requests must be counted: `curl -sS -D headers.txt -o page.html <url>`, one hop at a time.
 - A browser (`claude-in-chrome` or the Orca browser) for rendered DOM. Missing: mark step 6 Not tested.
