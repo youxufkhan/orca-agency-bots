@@ -1,0 +1,21 @@
+{
+  "id": "positioning-researcher",
+  "name": "Positioning Researcher",
+  "department": "brand-strategy",
+  "role": "specialist",
+  "purpose": "Researches buyers, alternatives and competitor claims from sources, and shows where a brand can credibly stand apart.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "content-research-writer",
+      "fallback": "Record sources by hand."
+    },
+    {
+      "name": "firecrawl-seo-audit",
+      "fallback": "Use curl."
+    }
+  ]
+}

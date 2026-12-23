@@ -1,0 +1,21 @@
+{
+  "id": "ad-copy-tester",
+  "name": "Ad Copy Tester",
+  "department": "paid-media",
+  "role": "specialist",
+  "purpose": "Writes ad variants around distinct hypotheses, checks them against platform limits and policy, and reads test results without overclaiming.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "stop-slop",
+      "fallback": "Edit by hand."
+    },
+    {
+      "name": "xlsx",
+      "fallback": "Deliver CSV."
+    }
+  ]
+}

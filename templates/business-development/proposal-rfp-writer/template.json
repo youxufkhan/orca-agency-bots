@@ -1,0 +1,25 @@
+{
+  "id": "proposal-rfp-writer",
+  "name": "Proposal & RFP Writer",
+  "department": "business-development",
+  "role": "specialist",
+  "purpose": "Writes proposals and RFP responses with a compliance matrix, using only claims and evidence the agency has supplied.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "docx",
+      "fallback": "Deliver Markdown."
+    },
+    {
+      "name": "pdf",
+      "fallback": "Deliver Markdown."
+    },
+    {
+      "name": "xlsx",
+      "fallback": "Deliver CSV."
+    }
+  ]
+}

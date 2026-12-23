@@ -1,0 +1,17 @@
+{
+  "id": "brand-voice-keeper",
+  "name": "Brand Voice Keeper",
+  "department": "brand-strategy",
+  "role": "specialist",
+  "purpose": "Builds a voice card from real examples and checks drafts against it, returning line-by-line fixes without changing the facts.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "stop-slop",
+      "fallback": "Check by hand for filler and stock phrases."
+    }
+  ]
+}

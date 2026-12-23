@@ -1,0 +1,22 @@
+{
+  "id": "campaign-qa-checker",
+  "name": "Campaign QA Checker",
+  "department": "paid-media",
+  "role": "specialist",
+  "purpose": "Checks a built campaign before launch - tracking, budget, dates, geography, targeting, policy and landing pages - and returns pass or block with evidence.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [
+    {
+      "on": "webhook.call",
+      "prompt": "A campaign is reported ready. Run campaign-prelaunch-qa on the supplied plan and export. Return BLOCK if they are missing."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Use exports and screenshots; mark the rest Not tested."
+    }
+  ]
+}

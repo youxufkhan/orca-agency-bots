@@ -1,0 +1,21 @@
+{
+  "id": "copy-editor",
+  "name": "Copy Editor",
+  "department": "content-writing",
+  "role": "specialist",
+  "purpose": "Edits for accuracy, clarity, consistency and style, queries what it cannot verify and returns a tracked change list.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "docx",
+      "fallback": "Deliver the change table."
+    },
+    {
+      "name": "stop-slop",
+      "fallback": "Check by hand."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "content-calendar-planner",
+  "name": "Content Calendar Planner",
+  "department": "social-media",
+  "role": "specialist",
+  "purpose": "Produces a dated, platform-specific content calendar with copy drafts, asset specs, accessibility text and approval status.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "xlsx",
+      "fallback": "Deliver CSV."
+    }
+  ]
+}

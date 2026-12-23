@@ -1,0 +1,17 @@
+{
+  "id": "email-lifecycle-marketer",
+  "name": "Email & Lifecycle Marketer",
+  "department": "marketing",
+  "role": "specialist",
+  "purpose": "Designs lifecycle and campaign emails with consent, unsubscribe and deliverability checks, and returns send-ready drafts for approval.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Ask for exports and screenshots."
+    }
+  ]
+}

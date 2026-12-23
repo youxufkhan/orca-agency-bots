@@ -1,0 +1,56 @@
+{
+  "id": "content-lead",
+  "name": "Content Lead",
+  "department": "content-writing",
+  "role": "lead",
+  "purpose": "Turns content requests into approved briefs, runs drafting and editing with fact and voice gates, and delivers publish-ready files.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "long-form-writer",
+    "copy-editor"
+  ],
+  "connectors": [
+    {
+      "name": "slack",
+      "why": "Take requests.",
+      "required": false
+    },
+    {
+      "name": "linear",
+      "why": "Track pieces.",
+      "required": false
+    },
+    {
+      "name": "google-drive",
+      "why": "Read briefs and source material.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Weekly content status",
+      "cron": "0 9 * * 1",
+      "prompt": "Report pieces due in 14 days, blocked pieces and drafts waiting for approval, from the content plan. If there is no plan, say so and stop."
+    }
+  ],
+  "events": [
+    {
+      "on": "linear.assigned",
+      "prompt": "Read the content request, check the brief and either start content-production-run or ask for what is missing."
+    },
+    {
+      "on": "slack.mentioned",
+      "prompt": "Answer the content request or ask for missing brief details."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "docx",
+      "fallback": "Deliver Markdown."
+    },
+    {
+      "name": "stop-slop",
+      "fallback": "Edit by hand."
+    }
+  ]
+}

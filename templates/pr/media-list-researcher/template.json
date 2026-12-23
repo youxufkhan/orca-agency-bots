@@ -1,0 +1,21 @@
+{
+  "id": "media-list-researcher",
+  "name": "Media List Researcher",
+  "department": "pr",
+  "role": "specialist",
+  "purpose": "Builds short, verified media lists from journalists' recent published work, using only public professional contact details.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "List pages that cannot be opened under Not checked."
+    },
+    {
+      "name": "xlsx",
+      "fallback": "Deliver CSV."
+    }
+  ]
+}
