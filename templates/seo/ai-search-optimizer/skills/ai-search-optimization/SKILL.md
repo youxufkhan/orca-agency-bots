@@ -22,7 +22,7 @@ Ask for, and continue without: Search Console access (generative AI performance 
    | Token | Controls |
    | --- | --- |
    | Googlebot | Google Search, including its AI features |
-   | Google-Extended | a Google AI control token, not a crawler and not Search |
+   | Google-Extended | training of future Google models and grounding outside Search; not a crawler, no effect on Search |
    | OAI-SearchBot | appearing in ChatGPT search answers |
    | GPTBot | OpenAI model training |
    | Claude-SearchBot | Claude search results |

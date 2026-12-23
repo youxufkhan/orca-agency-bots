@@ -57,6 +57,12 @@ Also exactly, in these departments:
 - `hr-people`: `- Rank, reject or hire people.`
 - `paid-media`: `- Change budgets.`
 
+Every lead also states, in its own words (copy `seo-lead`):
+
+- a specialist who is not installed: the lead says so, then does the work and labels it as its own, or offers to create the bot;
+- every return is checked against the specialist's quality checklist and sent back with the failing item and the fix;
+- the client-ready version goes under Needs you before it leaves.
+
 Any bot whose work changes code adds in `## How I work`: code goes to a worker in its own worktree, after the owner approves.
 
 ## Commands to use
@@ -102,6 +108,10 @@ A lead's skill must run `orca bot list` before handing off.
 - Never invent statistics, limits or benchmarks. Missing data is reported as missing.
 - Plain, direct English. No marketing filler.
 - No client names, personal emails, keys or local file paths.
+
+## Shared files
+
+When writing a department, commit only your `templates/<department>/` folders. Do not edit `README.md` or `docs/agency-workflow.md`: whoever merges runs `node scripts/check.mjs --write` once and adds your sources. Until then `check.mjs` reports `catalog is stale`; that is the only error allowed. To check locally, run `--write`, then `git restore README.md`. Put your source links in your final report.
 
 ## Bot list
 

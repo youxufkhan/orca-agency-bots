@@ -12,7 +12,7 @@ A new SEO engagement, a new goal or quarter, a traffic drop, a launch or migrati
 ## Inputs
 
 Required before any handoff: business goal and how it is measured, site URL, market and language, priority products or services, named approver, deadline.
-Ask for, and continue without: Search Console and analytics exports (16 months if available), conversion data, past SEO work, competitors the client names, who can change the site.
+Ask for, and continue without: Search Console and analytics exports (the longest date range available), conversion data, past SEO work, competitors the client names, who can change the site.
 
 ## Workflow
 

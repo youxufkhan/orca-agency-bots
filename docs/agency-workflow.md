@@ -42,6 +42,9 @@ Sources checked in December 2026. Vendor documentation changes; recheck before r
 | Spam policies | [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies) |
 | AI Overviews and AI Mode | [Optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) |
 | Google crawler tokens | [Common crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) |
+| Google-Extended | [What the token controls](https://developers.google.com/crawling/docs/google-extended) |
+| Language versions | [Localized versions and hreflang](https://developers.google.com/search/docs/specialty/international/localized-versions) |
+| Mobile content | [Mobile-first indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) |
 | OpenAI crawlers | [OpenAI bots](https://developers.openai.com/api/docs/bots) |
 | Anthropic crawlers | [Anthropic crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) |
 | Perplexity crawlers | [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) |
