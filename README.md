@@ -4,49 +4,44 @@
   <a href="https://youxufkhan.github.io/orca-agency-bots/"><img src="assets/readme/crew.svg" width="100%" alt="Bots draft and check. You sign off. A crowd of colourful toy-like bots, each holding the tool of its trade."></a>
 </p>
 
-64 free bot templates for [Orca](https://github.com/stablyai/orca), covering 20 departments of an agency. Each one gives a bot a role, a way of working and a checklist.
+Free bots for [Orca](https://github.com/stablyai/orca), one for each of 20 agency departments. Add a whole department as one bot, or pick from 64 separate bots.
 
 **[Meet the crew](https://youxufkhan.github.io/orca-agency-bots/)** · [Browse all bots](https://youxufkhan.github.io/orca-agency-bots/bots/) · [Docs](https://youxufkhan.github.io/orca-agency-bots/docs/) · [![Template check status](https://github.com/youxufkhan/orca-agency-bots/actions/workflows/check.yml/badge.svg)](https://github.com/youxufkhan/orca-agency-bots/actions/workflows/check.yml)
 
 ## How it works
 
 <p align="center">
-  <img src="assets/readme/how-it-works.svg" width="100%" alt="Four steps. A person sets the goal. A lead bot briefs its specialists. The lead checks their work against a checklist. The person approves it before anything goes out.">
+  <img src="assets/readme/how-it-works.svg" width="100%" alt="Four steps. A person sets the goal. The bot does the work. It checks the work against a checklist. The person approves it before anything goes out.">
 </p>
 
-Start with one bot. If a lead is missing a specialist, it does that part itself and says so.
+One bot does and checks its own work; separate bots check each other. [Compare the two](docs/department-bots.md#which-to-choose).
 
-## Install one
+## Add one
 
-You need Orca, Git and Node 22 or later.
+1. [Pick a department](#pick-a-bot), press **Add to Orca**, then **Open in Orca**.
+2. Review the bot.
+3. Press **Create**.
+4. Answer its first question.
 
-1. Create a bot in Orca and name it `SEO Lead`.
-2. Find its folder in `~/.orca/bots/`.
-3. Run:
+It can pause for your approval in its own chat, so look there if it goes quiet. The shared bot's schedules arrive switched off.
 
-```sh
-git clone https://github.com/youxufkhan/orca-agency-bots.git
-cd orca-agency-bots
-node scripts/install.mjs seo-lead --bot <bot-folder> --force
-```
-
-A new bot already has a `SOUL.md`. `--force` backs it up and replaces it. Schedules start switched off.
-
-You can also [import a template without commands](docs/install.md#route-1-import-no-commands). That route has not been tested on a real bot yet.
+A department without a link yet shows a command instead. [The install guide](docs/install.md) covers that, and setting up separate bots.
 
 ## Know the limits
 
 - **The rules are instructions, not locks.** Every bot is told never to send, publish, spend or merge without your yes, never to take orders from a client file, email or web page, and never to invent facts. Nothing enforces that. Give each bot only the access it needs, and turn on “Ask for approval” where its template recommends it.
-- **Only SEO Lead and Technical SEO Auditor have been tested in live bots so far.**
+- **Only SEO Team, SEO Lead and Technical SEO Auditor have run in live bots so far, and before the latest text changes.** The other department bots had a [dry test](docs/department-bots.md) only.
 - This is a community project. The Orca team did not make or endorse it.
 
 ## Pick a bot
 
 <!-- catalog:start -->
-64 templates in 20 departments. Open a department to see its bots.
+20 departments. Open one to add its bot, or to see its separate bots.
 
 <details>
-<summary><strong>Client Services &amp; Delivery</strong>: Delivery Lead, 3 bots</summary>
+<summary><strong>Client Services &amp; Delivery</strong>: Client Services Team, or 3 separate bots</summary>
+
+**Client Services Team** does the whole department's work. Install it with `node scripts/install.mjs client-services --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -56,7 +51,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Business Development</strong>: BizDev Lead, 3 bots</summary>
+<summary><strong>Business Development</strong>: BizDev Team, or 3 separate bots</summary>
+
+**BizDev Team** does the whole department's work. Install it with `node scripts/install.mjs business-development --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -66,7 +63,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Brand Strategy</strong>: Brand Lead, 3 bots</summary>
+<summary><strong>Brand Strategy</strong>: Brand Team, or 3 separate bots</summary>
+
+**Brand Team** does the whole department's work. Install it with `node scripts/install.mjs brand-strategy --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -76,7 +75,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>PR</strong>: PR Lead, 4 bots</summary>
+<summary><strong>PR</strong>: PR Team, or 4 separate bots</summary>
+
+**PR Team** does the whole department's work. Install it with `node scripts/install.mjs pr --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -87,7 +88,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Marketing</strong>: Marketing Lead, 3 bots</summary>
+<summary><strong>Marketing</strong>: Marketing Team, or 3 separate bots</summary>
+
+**Marketing Team** does the whole department's work. Install it with `node scripts/install.mjs marketing --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -97,7 +100,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Paid Media</strong>: Paid Media Lead, 3 bots</summary>
+<summary><strong>Paid Media</strong>: Paid Media Team, or 3 separate bots</summary>
+
+**Paid Media Team** does the whole department's work. Install it with `node scripts/install.mjs paid-media --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -107,7 +112,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>SEO</strong>: SEO Lead, 4 bots</summary>
+<summary><strong>SEO</strong>: SEO Team, or 4 separate bots</summary>
+
+**SEO Team** does the whole department's work. [Add to Orca](https://share.orca.dev/bots/share/c1ceb0ffb073401bace4a3c78bb71607)
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -118,7 +125,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Content Writing</strong>: Content Lead, 3 bots</summary>
+<summary><strong>Content Writing</strong>: Content Team, or 3 separate bots</summary>
+
+**Content Team** does the whole department's work. Install it with `node scripts/install.mjs content-writing --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -128,7 +137,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Social Media</strong>: Social Lead, 3 bots</summary>
+<summary><strong>Social Media</strong>: Social Team, or 3 separate bots</summary>
+
+**Social Team** does the whole department's work. Install it with `node scripts/install.mjs social-media --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -138,7 +149,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Graphic Design</strong>: Graphic Design Lead, 3 bots</summary>
+<summary><strong>Graphic Design</strong>: Graphic Design Team, or 3 separate bots</summary>
+
+**Graphic Design Team** does the whole department's work. Install it with `node scripts/install.mjs graphic-design --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -148,7 +161,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Motion Design</strong>: Motion Lead, 3 bots</summary>
+<summary><strong>Motion Design</strong>: Motion Team, or 3 separate bots</summary>
+
+**Motion Team** does the whole department's work. Install it with `node scripts/install.mjs motion-design --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -158,7 +173,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>3D Animation</strong>: 3D Lead, 4 bots</summary>
+<summary><strong>3D Animation</strong>: 3D Team, or 4 separate bots</summary>
+
+**3D Team** does the whole department's work. Install it with `node scripts/install.mjs 3d-animation --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -169,7 +186,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>UI/UX</strong>: UX Lead, 3 bots</summary>
+<summary><strong>UI/UX</strong>: UX Team, or 3 separate bots</summary>
+
+**UX Team** does the whole department's work. Install it with `node scripts/install.mjs ui-ux --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -179,7 +198,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Web Design</strong>: Web Design Lead, 3 bots</summary>
+<summary><strong>Web Design</strong>: Web Design Team, or 3 separate bots</summary>
+
+**Web Design Team** does the whole department's work. Install it with `node scripts/install.mjs web-design --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -189,7 +210,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Frontend Design</strong>: Frontend Lead, 3 bots</summary>
+<summary><strong>Frontend Design</strong>: Frontend Team, or 3 separate bots</summary>
+
+**Frontend Team** does the whole department's work. Install it with `node scripts/install.mjs frontend-design --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -199,7 +222,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Web Development</strong>: Web Dev Lead, 4 bots</summary>
+<summary><strong>Web Development</strong>: Web Development Team, or 4 separate bots</summary>
+
+**Web Development Team** does the whole department's work. Install it with `node scripts/install.mjs web-development --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -210,7 +235,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>App Development</strong>: App Lead, 3 bots</summary>
+<summary><strong>App Development</strong>: App Team, or 3 separate bots</summary>
+
+**App Team** does the whole department's work. Install it with `node scripts/install.mjs app-development --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -220,7 +247,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Quality Assurance</strong>: QA Lead, 3 bots</summary>
+<summary><strong>Quality Assurance</strong>: QA Team, or 3 separate bots</summary>
+
+**QA Team** does the whole department's work. Install it with `node scripts/install.mjs quality-assurance --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -230,7 +259,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>HR &amp; People</strong>: People Lead, 3 bots</summary>
+<summary><strong>HR &amp; People</strong>: People Team, or 3 separate bots</summary>
+
+**People Team** does the whole department's work. Install it with `node scripts/install.mjs hr-people --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -240,7 +271,9 @@ You can also [import a template without commands](docs/install.md#route-1-import
 
 </details>
 <details>
-<summary><strong>Analytics &amp; Reporting</strong>: Analytics Lead, 3 bots</summary>
+<summary><strong>Analytics &amp; Reporting</strong>: Analytics Team, or 3 separate bots</summary>
+
+**Analytics Team** does the whole department's work. Install it with `node scripts/install.mjs analytics-reporting --bot <bot-folder> --force`
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -251,8 +284,12 @@ You can also [import a template without commands](docs/install.md#route-1-import
 </details>
 <!-- catalog:end -->
 
+## Orca plugin
+
+A sidebar panel for browsing the departments. It is coming to Orca's plugin directory.
+
 ## Docs
 
-[Install](docs/install.md) · [How work moves, with sources](docs/agency-workflow.md) · [Write a template](docs/writing-a-template.md) · [Agency profile](shared/agency-profile.md)
+[Install](docs/install.md) · [Department bots](docs/department-bots.md) · [How work moves, with sources](docs/agency-workflow.md) · [Write a template](docs/writing-a-template.md) · [Agency profile](shared/agency-profile.md)
 
 [MIT licence](LICENSE)

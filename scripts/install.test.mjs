@@ -146,3 +146,16 @@ test('a timeout while creating a schedule says it may or may not exist', t => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /may or may not have been created/);
 });
+
+test('a department pack installs like a template, with every skill and its schedules off', t => {
+  const { run, creates, readBot, bot } = fixture(t);
+  const result = run('seo', '--bot', 'test-bot');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(readBot('SOUL.md'), /^# SEO Team/);
+  const skills = ['ai-search-optimization', 'keyword-brief', 'seo-program-run', 'technical-seo-audit'];
+  assert.deepEqual(fs.readdirSync(path.join(bot, 'skills')).sort(), skills);
+  assert.equal(JSON.parse(readBot('template.json')).id, 'seo');
+  assert.equal(creates().length, 3);
+  assert.ok(creates().every(call => call.includes('--disabled')));
+  assert.equal(readBot('MEMORY.md'), 'keep MEMORY.md');
+});

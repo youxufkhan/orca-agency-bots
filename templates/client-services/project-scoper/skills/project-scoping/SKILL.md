@@ -31,11 +31,11 @@ For a change request: list what is added, changed and removed; effect on each of
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every deliverable has observable acceptance criteria.
 - Every estimate line has low, likely, high, assumption and basis.
-- Exclusions and client responsibilities are listed with dates.
+- Exclusions are listed, and client responsibilities are listed with dates.
 - QA, review rounds, deployment and management appear as lines.
 - A reader can tell which assumption, if wrong, moves the total most.
 

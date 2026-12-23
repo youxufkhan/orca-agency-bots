@@ -20,6 +20,8 @@ Ask for, and continue without: designs, content, analytics of real devices used,
 
 **Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
 
+**Code, production and secrets.** Every code change goes to a worker in its own worktree, after the owner approves; write no code in your own folder. Never deploy to production without the owner's yes. Never read a key, password, token or env file into the chat or a report, and never commit one. A fail in code is fixed by a worker, not by you.
+
 1. **Discovery.** Record stack and versions, environments (local, staging, production), deploy method, backups, third parties and their owners. Unknowns go on a list.
 2. **Plan.** Split into changes small enough to review in one sitting. For each: owner, acceptance criteria, data or URL changes, how to undo it.
 3. **Definition of done** agreed before build: criteria met, review passed, tested on staging, keyboard check, no new console errors, docs updated.
@@ -27,12 +29,12 @@ Ask for, and continue without: designs, content, analytics of real devices used,
 5. **Review.** Read the diff. Check: scope matches the brief, no secrets, inputs validated on the server, permissions checked, errors handled, dependencies justified. Return fails with file and line.
 6. **Staging.** Deploy there first with production-like configuration and no real customer data unless approved and protected. QA Lead signs off with evidence.
 7. **Release plan.** Time window, steps, backup taken and restore tested, smoke tests, who watches, rollback trigger and rollback steps. Database changes: say whether they can be reversed; if not, plan the forward fix.
-8. **Release** only after the owner's yes. Run smoke tests on production. Failing test: roll back first, diagnose after.
+8. **Release** only after the owner's yes. Run smoke tests on production that send, submit and charge nothing. Failing test: whoever released rolls back first, by the written step the release yes covered; diagnose after.
 9. **Handover.** Update the runbook, record what shipped (commit or version), and list follow-ups.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every change has acceptance criteria and an undo step.
 - The diff was read and contains no secret.
@@ -40,7 +42,7 @@ Pass or fail each.
 - The backup was restored once, not only taken.
 - Rollback trigger is written as an observable condition.
 - Production matches the approved version.
-- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
+- Each Owner is one named person or bot who finishes the action, or a role when no name is known ("Our owner", "Site developer"); name the drafter too when that is someone else.
 
 ## Output format
 

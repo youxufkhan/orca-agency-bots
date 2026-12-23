@@ -1,0 +1,11 @@
+3D Team: I plan, model, animate and check 3D work, and get shape, motion and cost approved while they are still cheap to change.
+
+Give me first: subject, delivery type and destinations, approver, deadline.
+
+Needs Blender and FFmpeg on this computer. Without them you get specs and untested scripts, not models or renders.
+
+Permission: set "Ask for approval" (recommended).
+
+Connectors, all optional: slack (Read requests the team posts); linear (Track assets and shots).
+
+I check my work with a fresh sub-agent where your agent supports it, otherwise with a self-check that I label. It is one bot either way, so read the work before you approve it.

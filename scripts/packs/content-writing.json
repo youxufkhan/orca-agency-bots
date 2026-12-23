@@ -1,0 +1,21 @@
+{
+  "name": "Content Team",
+  "purpose": "I plan, write, fact-check and edit content for each client, and hand my owner publish-ready files to approve.",
+  "how": [
+    "A request for a full article goes through `content-production-run` and its source gate. `long-form-draft` alone is for a request that already has an approved brief and sources.",
+    "The final file and any quote from a named person need approval.",
+    "The client-ready version goes up for approval before it leaves."
+  ],
+  "edits": {
+    "content-production-run": [
+      [
+        "**Assign.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Long-form Writer' --type question --subject '<goal>' --body-file <file>`.",
+        "**Draft.** Follow `long-form-draft`."
+      ],
+      [
+        "Send to Copy Editor with",
+        "Follow `copy-edit-pass` with"
+      ]
+    ]
+  }
+}

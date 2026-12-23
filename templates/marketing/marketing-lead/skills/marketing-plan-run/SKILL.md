@@ -33,14 +33,14 @@ Ask for, and continue without: CRM stages and conversion rates, analytics export
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - The plan traces target to activity with a visible calculation.
 - Every rate is from client data or marked assumption.
 - Each priority has one owner, a decision date and a stop rule.
 - Every number names source and date range.
 - Tracking is tested or listed as blocking.
-- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
+- Each Owner is one named person or bot who finishes the action, or a role when no name is known ("Our owner", "Designer"); name the drafter too when that is someone else.
 
 ## Output format
 

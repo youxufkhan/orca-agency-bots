@@ -28,10 +28,10 @@ Ask for, and continue without: GA4 and tag manager access, consent tool settings
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Each event is Pass, Fail, Not tested or Not in plan.
-- All three consent passes recorded, per market variant tested.
+- All three consent passes recorded, per market variant tested, or marked Not tested with why.
 - Each finding shows the request or screenshot, with personal values removed.
 - Each fix says where to change it and how to verify.
 - Legal questions are listed for a qualified person.

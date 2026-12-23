@@ -4,16 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Marked } from 'marked';
 import { character, kit, person } from './cast.mjs';
+import { BASE, ORIGIN, bots, bullets, byId, departments, leadOf, read } from './data.mjs';
 
 const site = import.meta.dirname;
 const root = path.resolve(site, '..');
 const out = path.join(site, 'dist');
-export const BASE = '/orca-agency-bots/';
-const ORIGIN = 'https://youxufkhan.github.io';
 const REPO = 'https://github.com/youxufkhan/orca-agency-bots';
 const ORCA = 'https://github.com/stablyai/orca';
 
-const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = p => BASE + p;
 const botUrl = id => url(`bots/${id}/`);
@@ -21,94 +19,16 @@ const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '
 
 // ---- data -------------------------------------------------------------------
 
-// Splits Markdown at "## " headings, ignoring headings inside code fences.
-function sections(md, where) {
-  const found = new Map();
-  let name = '';
-  let fence = false;
-  for (const line of md.split('\n')) {
-    if (line.startsWith('```')) fence = !fence;
-    if (!fence && line.startsWith('## ')) {
-      name = line.slice(3).trim();
-      found.set(name, '');
-    } else found.set(name, `${found.get(name) ?? ''}${line}\n`);
-  }
-  return key => {
-    if (!found.has(key)) throw new Error(`${where}: missing "## ${key}"`);
-    return found.get(key).trim();
-  };
-}
-const bullets = md => md.split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2));
-
-const departments = JSON.parse(read('scripts/roster.json')).departments.map(d => ({
-  dir: d.dir,
-  name: d.name,
-  bots: d.bots.map(({ id }) => {
-    const at = `templates/${d.dir}/${id}`;
-    const t = JSON.parse(read(`${at}/template.json`));
-    const soul = sections(read(`${at}/SOUL.md`), `${at}/SOUL.md`);
-    const skillName = fs.readdirSync(path.join(root, at, 'skills'))[0];
-    const skillFile = `${at}/skills/${skillName}/SKILL.md`;
-    const [, about, text] = /^---\n[\s\S]*?^description: (.+)\n[\s\S]*?---\n([\s\S]*)$/m.exec(read(skillFile));
-    const skill = sections(text, skillFile);
-    return { ...t, at, about, skillName, skillFile, soul, skill };
-  }),
-}));
-const bots = departments.flatMap(d => d.bots);
-const byId = new Map(bots.map(b => [b.id, b]));
-const leadOf = d => d.bots.find(b => b.role === 'lead');
 const counts = { bots: bots.length, departments: departments.length };
-
-// The roster lists each lead first. A bot's place in it decides its looks, so it is the same on every page.
-bots.forEach((b, i) => { b.look = i; });
-for (const d of departments) {
-  if (d.bots[0].role !== 'lead') throw new Error(`scripts/roster.json: list the lead first in ${d.dir}`);
-  for (const b of d.bots) b.department = d;
-}
 const draw = b => character(b.id, b.look, b.role === 'lead');
 const TESTED = ['seo-lead', 'technical-seo-auditor']; // tried in a live bot; add an id only after a real run
-
-// "How I work" opens with command plumbing that most readers cannot use. A line whose first
-// sentence runs an `orca` command moves to "Commands it uses"; the rest stays up front.
-// Each line lands in exactly one of the two, whole, so nothing is lost.
-const isCommandLine = line => {
-  const spans = [];
-  const first = line.replace(/`[^`]*`/g, m => `\0${spans.push(m) - 1}\0`).split(/(?<=\.)\s+(?=[A-Z])/)[0];
-  return [...first.matchAll(/\0(\d+)\0/g)].some(m => /^`orca\b/.test(spans[m[1]]));
-};
-// Titles that say too little once their blanks are gone, in plain words.
-const DELIVERS = {
-  '3d-animator': 'Animated shot', '3d-modeler': '3D model', 'app-release-manager': 'Store release plan', 'bizdev-lead': 'Lead qualification',
-  'client-status-reporter': 'Status report', 'community-reply-drafter': 'Reply drafts', 'component-builder': 'Built component',
-  'frontend-lead': 'Front-end build', 'long-form-writer': 'Article draft', 'motion-graphics-builder': 'Video cut',
-  'press-pitch-writer': 'Press release', 'presentation-designer': 'Slide deck', 'project-scoper': 'Project scope',
-  'ux-researcher': 'Study plan, then findings', 'web-performance-engineer': 'Performance report', 'wireframe-flow-designer': 'Flows and wireframes',
-};
-for (const b of bots) {
-  const lines = b.soul('How I work').split('\n').filter(Boolean);
-  if (lines.some(l => !l.startsWith('- '))) throw new Error(`${b.at}/SOUL.md: "How I work" must be a flat list`);
-  b.plain = lines.filter(l => !isCommandLine(l));
-  b.commands = lines.filter(isCommandLine);
-
-  // What the bot hands back: the title and section names of its output skeleton, without the blanks to fill in.
-  const skeleton = /```markdown\n([\s\S]*?)\n```/.exec(b.skill('Output format'))?.[1] ?? '';
-  const tidy = h => h.replace(/\s*\([^)]*\)/g, '').replace(/^<([^>]+)>.*/, '$1').replace(/<[^>]+>/g, '').replace(/\s*,?\s+(to|vs|start|v)\s*(?=$|:)/g, '').replace(/\s+/g, ' ').replace(/[\s:,\-–]+$/, '').trim();
-  const [title, ...headings] = [...skeleton.matchAll(/^##? (.+)$/gm)].filter((m, i) => !i || !m[1].startsWith('<')).map(m => tidy(m[1])).filter(Boolean);
-  if (!title) throw new Error(`${b.skillFile}: "Output format" needs a skeleton with a title`);
-  const labels = [...skeleton.matchAll(/^([A-Z][^:|<]+):/gm)].map(m => tidy(m[1]).replace('VERDICT', 'Verdict'));
-  b.output = { title: DELIVERS[b.id] ?? title, parts: headings.length > 1 ? headings : [...labels, ...headings] };
-
-  // The first line of Inputs is what the bot cannot start without.
-  const need = /^Required( [^:]+)?: ([\s\S]+?)$/m.exec(b.skill('Inputs').split('\n')[0]);
-  if (!need) throw new Error(`${b.skillFile}: the first line of "Inputs" must start with "Required"`);
-  const lead = need[1] ? `${need[1].trim()}: ${need[2]}` : need[2];
-  b.need = lead[0].toUpperCase() + lead.slice(1);
-}
+const TESTED_TEAMS = ['seo']; // the same for department bots; the rest had a dry test only
 
 // ---- markdown ---------------------------------------------------------------
 
 const DOCS = [
-  { slug: 'install', file: 'docs/install.md', host: 'app-release-manager', blurb: 'Put a template into a bot.' },
+  { slug: 'install', file: 'docs/install.md', host: 'app-release-manager', blurb: 'Add a bot from its link, or with one command.' },
+  { slug: 'department-bots', file: 'docs/department-bots.md', host: 'qa-lead', blurb: 'One bot for a department, or separate bots. How each was tested.' },
   { slug: 'agency-workflow', file: 'docs/agency-workflow.md', host: 'delivery-lead', blurb: 'How work moves from brief to approval, with sources.' },
   { slug: 'writing-a-template', file: 'docs/writing-a-template.md', host: 'long-form-writer', blurb: 'Make your own bot. Format, rules and the bot list.' },
   { slug: 'agency-profile', file: 'shared/agency-profile.md', host: 'onboarding-coordinator', blurb: 'One form about your agency, shared with every bot.' },
@@ -250,6 +170,10 @@ const neverList = lines => `<ul class="never">${lines.map(l => `<li><b>Never</b>
 const installCommands = id => `<pre tabindex="0"><code>git clone ${REPO}.git
 cd orca-agency-bots
 node scripts/install.mjs ${esc(id)} --bot &lt;bot-folder&gt; --force</code></pre>`;
+const TRADE = 'One bot does and checks its own work; separate bots check each other.';
+// The department bot: its public link when it has one, otherwise the command. Never a dead button.
+const offer = ({ dir, team }) => `<div class="offer"><p><b>${esc(team.name)}</b> ${team.share ? 'One bot for the whole department.' : `One bot for the whole department. No link yet: <a href="${url('docs/install/#install-it-with-one-command')}">create a bot</a>, then run this.`}</p>
+${team.share ? `<p class="actions"><a class="btn" href="${esc(team.share)}">Add to Orca<span class="sr">: ${esc(team.name)}</span></a></p>` : `<pre tabindex="0"><code>${['node', 'scripts/install.mjs', dir, '--bot', '&lt;bot-folder&gt;', '--force'].map(w => `<span>${w}</span>`).join(' ')}</code></pre>`}</div>`;
 const figure = b => `<a class="member" href="${botUrl(b.id)}"><span class="body">${draw(b)}</span><span class="name">${esc(b.name)}</span></a>`;
 
 // ---- landing ----------------------------------------------------------------
@@ -275,20 +199,20 @@ function landing() {
   const body = `
 <section class="hero">
 <div class="say wrap"><h1><span>Bots draft and check.</span> <span>You sign off.</span></h1>
-<div><p>${counts.bots} free bot templates for agencies, in ${counts.departments} departments. They run in <a href="${ORCA}">Orca</a>.</p>
-<p class="actions"><a class="btn" href="${url('docs/install/')}">Install a bot</a><a href="${url('bots/')}">Browse all bots</a></p></div></div>
+<div><p>Free bots for ${counts.departments} agency departments. They run in <a href="${ORCA}">Orca</a>.</p>
+<p class="actions"><a class="btn" href="${url('bots/')}">Pick a department</a><a href="${url('docs/install/')}">How to add one</a></p></div></div>
 <div class="floor" id="crew">
 <a class="skip inline" href="#how">Skip the crew</a>
 <div class="picker wrap js-only" role="group" aria-label="Departments">${departments.map((d, i) => `<button type="button" aria-pressed="false" data-pick="${i}">${esc(d.name)}</button>`).join('')}</div>
-<div class="stage">${departments.map((d, i) => `<section class="team wrap" data-team="${i}"><h2>${esc(d.name)}</h2><ul>${d.bots.map((b, j) => `<li${j ? '' : ' class="lead"'}>${figure(b)}</li>`).join('')}</ul></section>`).join('')}</div>
+<div class="stage">${departments.map((d, i) => `<section class="team wrap" data-team="${i}"><h2>${esc(d.name)}</h2>${offer(d)}<ul>${d.bots.map((b, j) => `<li${j ? '' : ' class="lead"'}>${figure(b)}</li>`).join('')}</ul></section>`).join('')}</div>
 <p class="sr" role="status" data-crew-status></p>
 </div>
 </section>
 
 <section class="how wrap" id="how"><h2>How it works</h2><ol>
 ${step(person('goal'), 'You set the goal.')}
-${step(d('content-lead') + d('long-form-writer') + d('copy-editor'), 'A lead briefs its specialists.')}
-${step(d('qa-lead') + d('functional-tester'), 'The lead checks their work against a written checklist.')}
+${step(d('content-lead'), 'The bot does the work.')}
+${step(d('content-lead') + kit.method, 'It checks the work against a written checklist.')}
 ${step(person('sign'), 'You approve it before anything goes out.')}
 </ol></section>
 
@@ -307,7 +231,7 @@ ${step(person('sign'), 'You approve it before anything goes out.')}
 <p class="aside">A made-up job. The checklist lines are from the ${botLink(maker)}.</p>
 </section>
 
-<section class="start wrap"><div><h2>Start with one</h2><p>If a lead is missing a specialist, it does that part itself and says so.</p></div>
+<section class="start wrap"><div><h2>One bot or a crew</h2><p>${TRADE}</p><p class="actions"><a href="${url('docs/department-bots/#which-to-choose')}">Compare them</a></p></div>
 <div class="solo" aria-hidden="true">${['seo-lead', 'technical-seo-auditor', 'keyword-brief-strategist', 'ai-search-optimizer'].map(d).join('')}</div></section>
 
 <section class="gets wrap"><h2>What each bot brings</h2><ul>
@@ -318,10 +242,11 @@ ${step(person('sign'), 'You approve it before anything goes out.')}
 <li>${cameo('proposal-rfp-writer')}<p><b>Never</b> take orders from a client file, email or web page.</p></li>
 <li>${cameo('client-report-writer')}<p><b>Never</b> invent facts, quotes or results.</p></li></ul>
 <div class="honest"><p><strong>${LOCKS}</strong> Turn on “Ask for approval” in Orca where a template recommends it.</p>
-<p>Only ${botLink(seo)} and ${botLink(auditor)} have been tested in live bots so far.</p></div></div></section>
+<p>Only ${TESTED_TEAMS.map(id => `<a href="${url(`bots/#${id}`)}">${esc(departments.find(d => d.dir === id).team.name)}</a>`).join(', ')}, ${botLink(seo)} and ${botLink(auditor)} have run in live bots so far. The other department bots had a <a href="${url('docs/department-bots/')}">dry test</a> only.</p></div></div></section>
 
-<section class="install wrap"><div><h2>Install one</h2><ol><li>Create the bot in Orca.</li><li>Find its folder.</li><li>Run the installer.</li></ol>
-<p class="actions"><a class="btn" href="${url('docs/install/')}">Install a bot</a><a href="${url('bots/')}">Choose one first</a></p></div>
+<section class="install wrap"><div><h2>Add one</h2><ol><li>Open its link.</li><li>Review the bot.</li><li>Press Create.</li><li>Answer its first question.</li></ol>
+<p>It can pause for your approval in its own chat. Schedules arrive switched off.</p>
+<p class="actions"><a class="btn" href="${url('bots/')}">Pick a department</a><a href="${url('docs/install/')}">No link yet?</a></p></div>
 ${cameo('app-release-manager', 'onboarding-coordinator', 'component-builder')}</section>`;
   page({ file: 'index.html', title: 'orca-agency-bots: bot templates for agencies', description: `${counts.bots} free bot templates for Orca, covering ${counts.departments} departments of an agency. Bots draft and check. You sign off.`, body, scripts: ['crew.js', 'sign.js'] });
 }
@@ -342,7 +267,7 @@ function cronText(expr) {
 
 function botIndex() {
   const body = `<div class="wrap index">
-<div class="page-head"><h1>Pick a bot</h1><p>Every department has a lead. It stands first.</p></div>
+<div class="page-head"><h1>Pick a department</h1><p>Add it as one bot, or set up its bots separately. ${TRADE}</p></div>
 <form class="finder js-only" role="search" onsubmit="return false">
 <label for="q">Search ${counts.bots} bots</label><input id="q" type="search" data-filter autocomplete="off" placeholder="Try “email”, “audit” or “video”">
 <div class="picker" role="group" aria-label="Departments"><button type="button" aria-pressed="true" data-dept="">All</button>${departments.map(d => `<button type="button" aria-pressed="false" data-dept="${d.dir}">${esc(d.name)}</button>`).join('')}</div>
@@ -351,11 +276,13 @@ function botIndex() {
 <nav class="jump no-js" aria-label="Departments"><ul>${departments.map(d => `<li><a href="#${d.dir}">${esc(d.name)}</a></li>`).join('')}</ul></nav>
 ${departments.map(d => `<section class="dept" data-group="${d.dir}">
 <h2 id="${d.dir}">${esc(d.name)}</h2>
-<ul>${d.bots.map((b, i) => `<li data-item data-dept="${d.dir}" data-text="${esc(`${b.name} ${b.id} ${d.name} ${b.role} ${b.purpose}`.toLowerCase())}">${figure(b)}<p>${i ? '' : '<b>Lead.</b> '}${esc(b.purpose)}</p></li>`).join('')}</ul>
+<div>${offer(d)}
+<h3>Or separate bots</h3>
+<ul>${d.bots.map((b, i) => `<li data-item data-dept="${d.dir}" data-text="${esc(`${b.name} ${b.id} ${d.name} ${d.team.name} ${b.role} ${b.purpose}`.toLowerCase())}">${figure(b)}<p>${i ? '' : '<b>Lead.</b> '}${esc(b.purpose)}</p></li>`).join('')}</ul></div>
 </section>`).join('\n')}
 <div class="empty" hidden data-empty>${cameo('lead-researcher')}<p>No bot matches that. Try a shorter word, or pick “All”.</p></div>
 </div>`;
-  page({ file: 'bots/index.html', title: `All ${counts.bots} bots`, description: `Browse ${counts.bots} agency bot templates by department, or search by name and job.`, body, current: 'bots/', scripts: ['search.js'] });
+  page({ file: 'bots/index.html', title: `All ${counts.bots} bots`, description: `Add a whole agency department as one bot, or choose from ${counts.bots} separate bots.`, body, current: 'bots/', scripts: ['search.js'] });
 }
 
 function botPage(b) {
@@ -374,7 +301,7 @@ function botPage(b) {
 <section class="intro">
 <div><p class="crumbs"><a href="${url(`bots/#${d.dir}`)}">${esc(d.name)}</a>${lead ? ', lead' : ''}</p>
 <h1>${esc(b.name)}</h1><p class="purpose">${esc(b.purpose)}</p>
-<p class="actions"><a class="btn" href="#install">Install</a><a href="${REPO}/tree/main/${b.at}">See the files</a></p></div>
+${lead ? offer(d) : ''}<p class="actions"><a${lead ? '' : ' class="btn"'} href="#install">${lead ? 'Install only this bot' : 'Install'}</a><a href="${REPO}/tree/main/${b.at}">See the files</a></p></div>
 <div class="portrait" aria-hidden="true">${draw(b)}</div>
 </section>
 
@@ -385,9 +312,9 @@ function botPage(b) {
 
 <section class="mates"><h2>Who it works with</h2><p>${lead ? 'It briefs these specialists and checks what comes back.' : `The ${esc(leadOf(d).name)} briefs it and checks its work.`}</p><ul>${mates.map(m => `<li>${figure(m)}</li>`).join('')}</ul></section>
 
-<section class="limits"><h2>Never</h2>${neverList(bullets(b.soul('Never')))}<p>${LOCKS} ${TESTED.includes(b.id) ? 'Tested in a live bot.' : 'Not yet tested in a live bot.'}</p></section>
+<section class="limits"><h2>Never</h2>${neverList(bullets(b.soul('Never')))}<p>${LOCKS} ${TESTED.includes(b.id) ? 'This bot has run live.' : 'This bot has not run live yet.'}</p></section>
 
-<section class="setup" id="install"><h2>Install</h2><p>Create a bot named <b>${esc(b.name)}</b> in Orca, find its folder in <code>~/.orca/bots/</code>, then run:</p>${installCommands(b.id)}
+<section class="setup" id="install"><h2>Install only this bot</h2><p>${lead ? '' : `<a href="${url(`bots/#${d.dir}`)}">${esc(d.team.name)}</a> covers this job and the rest of the department. `}${TRADE}</p><p>Create a bot named <b>${esc(b.name)}</b> in Orca, find its folder in <code>~/.orca/bots/</code>, then run:</p>${installCommands(b.id)}
 <p>${b.permission === 'ask-for-approval' ? 'Set it to “Ask for approval”. ' : ''}<a href="${url('docs/install/')}">Full install guide</a></p></section>
 
 <section class="full"><h2>The full text</h2>
@@ -411,7 +338,7 @@ ${fold('Events you can add', b.events.length ? `<p>Suggestions. The installer cr
 function docPages() {
   page({
     file: 'docs/index.html', title: 'Docs', current: 'docs/',
-    description: 'Install a bot, see how work moves, or write your own template.',
+    description: 'Add a bot, see how work moves, or write your own template.',
     body: `<div class="wrap docs-index"><div class="page-head"><h1>Docs</h1></div><ul>${DOCS.map(x =>
       `<li>${cameo(x.host)}<div><h2><a href="${url(`docs/${x.slug}/`)}">${esc(x.title)}</a></h2><p>${x.blurb}</p></div></li>`).join('')}</ul></div>`,
   });

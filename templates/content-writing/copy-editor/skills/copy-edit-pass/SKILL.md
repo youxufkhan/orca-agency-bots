@@ -16,11 +16,11 @@ Ask for, and continue without: style guide, sources, glossary, earlier versions.
 
 ## Workflow
 
-1. **Set the level.** Proofread: errors only. Copy edit: grammar, consistency, facts, style. Line edit: also sentence clarity.
+1. **Set the level.** Fact-check: step 5 only, no other changes. Proofread: errors only. Copy edit: grammar, consistency, facts, style. Line edit: also sentence clarity.
 2. **Style sheet.** Spelling variant, capitals, numbers, dates, hyphenation, product names. Record each choice.
 3. **First read** as the reader: note confusion, gaps, contradictions.
 4. **Sentence pass:** grammar, punctuation, agreement, long or tangled sentences, passive that hides who acts, jargon.
-5. **Fact pass:** names, titles, numbers, dates, sums and percentages recomputed, quotes against source, links opened.
+5. **Fact pass:** names, titles, numbers, dates, sums and percentages recomputed, quotes against source, links opened. For a claim with no source, look for a primary one and open it; if none is found, mark it unverified.
 6. **Risk pass:** unsupported superlatives, health or money claims, defamation risk about real people or firms, missing credit.
 7. **Access pass:** heading levels in order, descriptive link text, alt text, acronyms expanded.
 8. **Consistency pass** with search, not memory.
@@ -28,7 +28,7 @@ Ask for, and continue without: style guide, sources, glossary, earlier versions.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every change is listed or visible in a diff.
 - Quotes unchanged, or the change is queried.

@@ -35,6 +35,14 @@ Bricolage Grotesque (OFL-1.1, self-hosted from `@fontsource-variable/bricolage-g
 - Characters stand on something. They do not float in cards.
 - Under reduced motion everything lands at once. Without JavaScript the crew stands in its teams and every page is complete.
 
+## Orca panel
+
+`plugin/` uses Orca's own theme colours and font. Only the characters bring colour, and they stand on mint in both themes, because their dark legs and hats vanish on a dark panel.
+
+## Adding a department
+
+`offer()` in `site/build.mjs` is the one block for a department bot: its name, then **Add to Orca** when it has a link, or its command when it does not. It appears on the landing line-up, the bots index and each lead's page. A lead's drawing stands for its department bot.
+
 ## Images
 
-`assets/readme/*.svg`, `site/assets/og.png` and `favicon.svg` were made from the same drawings. Headline text in them is outlined, because GitHub does not load fonts in SVG. They are finished files: the script that composed them is not in this repository, and they do not follow the roster.
+`assets/readme/*.svg`, `site/assets/og.png` and `favicon.svg` were made from the same drawings. Headline text in them is outlined, because GitHub does not load fonts in SVG. So were the plugin's `icon.png` and `cover.png`. They are finished files: the script that composed them is not in this repository, and they do not follow the roster.

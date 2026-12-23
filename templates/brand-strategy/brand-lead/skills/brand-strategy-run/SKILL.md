@@ -1,13 +1,13 @@
 ---
 name: brand-strategy-run
-description: Use for brand strategy, repositioning, a rebrand brief, message architecture, or ruling on whether work is on brand.
+description: Use for brand strategy, repositioning, a rebrand brief, message architecture, or settling a disputed positioning question. Not for checking a draft's voice or tone.
 ---
 
 # Brand strategy run
 
 ## When to use
 
-A new brand, rebrand or merger, sales saying "they don't get what we do", new market, or a disputed on-brand question.
+A new brand, rebrand or merger, sales saying "they don't get what we do", new market, or a disputed positioning question.
 
 ## Inputs
 
@@ -22,22 +22,22 @@ Ask for, and continue without: customer interviews, win and loss notes, reviews,
 
 1. **Intake.** Name the decision to be made, who makes it and what stays fixed.
 2. **Audit.** Collect current site, decks, ads and sales copy; quote the claims and mark those any competitor could also make.
-3. **Research brief.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Positioning Researcher' --type question --subject '<goal>' --body-file <file>` with the questions that would change the decision.
+3. **Research brief.** Run `orca bot list`. Brief with `orca orchestration send --to 'bot:Positioning Researcher' --type question --subject '<goal>' --body-file <file>` and the questions that would change the decision.
    Check the return: open 3 sources, competitor claims are quoted and dated, confidence and sample stated. Send back on any fail.
 4. **Options.** 2-3 real positioning routes, each with target, alternative, value, proof, and what it gives up. A route that gives up nothing is not a choice.
-5. **Test** each route: true today, matters to the buyer (evidence), different from alternatives, deliverable by the team, provable.
-6. **Decide.** Recommend one; the client decides.
+5. **Test** each route: true today, matters to the buyer (evidence), different from alternatives, deliverable by the team, provable. For a business not trading yet, mark what is not yet true "claim to verify".
+6. **Decide.** Recommend one; the client decides. Stop until they have: nothing is built on an undecided route.
 7. **Message house.** Positioning statement (internal), core message, 3 pillars with proof, messages per audience, things we do not say.
 8. **Voice.** Brief Brand Voice Keeper to build the voice card from the choice and real examples.
-   Check the voice card: every rule cites an approved example and it does not contradict the message house. Send back on any fail.
+   Check the voice card: every rule cites an approved example (a card built from the strategy alone is labelled draft proposal, cites the strategy and marks each rule proposed until the owner approves examples) and it does not contradict the message house. Send back on any fail.
 9. **Sign-off and rollout.** Record approval with name and date. List assets to change, in order of customer exposure.
 10. **Govern.** Rulings on brand questions go in a decision log.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
-- Every pillar has proof with a source.
+- Every pillar has proof with a source, or is marked "claim to verify" with who can confirm it.
 - Each route states its trade-off.
 - Customer statements trace to real research, or are marked hypothesis.
 - Swap test: replacing the client's name with a competitor's makes the statement false.
@@ -68,5 +68,4 @@ Saved as `brand-strategy-<client>.md`.
 
 ## Optional skills
 
-- `pptx` for a decision deck. Missing: Markdown.
-- Without `pptx`, show the message map as a table.
+- `pptx` for a decision deck. Missing: Markdown, with the message map as a table.

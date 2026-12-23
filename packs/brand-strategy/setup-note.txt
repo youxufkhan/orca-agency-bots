@@ -1,0 +1,9 @@
+Brand Team: I research buyers and competitors, shape positioning and voice, and hand my owner an evidence-backed brand strategy to sign off.
+
+Give me first: business goal, offers, who buys, named decision maker.
+
+Permission: set "Ask for approval" (recommended).
+
+Connectors, all optional: slack (Answer brand questions); composio (optional; needs your own Composio setup. Figma: Read brand assets and guidelines).
+
+I check my work with a fresh sub-agent where your agent supports it, otherwise with a self-check that I label. It is one bot either way, so read the work before you approve it.

@@ -25,7 +25,7 @@ Ask for, and continue without: account export, past search terms and audiences, 
 3. **Plan.** Platform choice with a reason, campaign structure, audiences, keywords and negatives, geography, placements, bidding, budget split, naming convention, UTM table.
 4. **Special categories.** Housing, employment and credit or financial ads have targeting limits (Google in US and Canada; Meta in the US, Canada and parts of Europe). Also check political, health, alcohol and gambling rules on the platform's current policy page.
 5. **Budget facts.** On Google, one day can spend up to twice the average daily budget; a month is capped near 30.4 times it. State this with any budget proposal.
-6. **Copy.** Run `orca bot list`. Brief Ad Copy Tester with `orca orchestration send --to 'bot:Ad Copy Tester' --type question --subject '<goal>' --body-file <file>`. Check the return: count 3 lines against limits, each claim has proof on file, the test has a written decision rule. Send back on any fail.
+6. **Copy.** Run `orca bot list`. Brief Ad Copy Tester with `orca orchestration send --to 'bot:Ad Copy Tester' --type question --subject '<goal>' --body-file <file>`. Check the return: count the characters of 3 sampled lines against the limits, each claim has proof on file, the test has a written decision rule. Send back on any fail.
 7. **Build and QA.** Put a build sheet (every setting and approved ad) up for approval; the owner builds the campaign paused and returns the export. Send that export with `orca orchestration send --to 'bot:Campaign QA Checker' --type question --subject '<goal>' --body-file <file>`. Check that every row of the QA return has evidence; send back on any fail.
 8. **Launch gate.** Launch is recommended only when the QA verdict is PASS and the approver says yes.
 9. **Early watch.** After launch: day 1 check delivery, disapprovals, tracking; then weekly pacing (spend against plan to date), search terms, frequency, conversion quality with sales feedback.
@@ -33,13 +33,14 @@ Ask for, and continue without: account export, past search terms and audiences, 
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Conversion tested before launch is recommended.
 - Plan totals match the approved budget and dates.
 - Pacing shows spend, planned spend and date range.
 - Every number names platform, attribution setting and dates; platform and analytics figures are not mixed.
 - Launch has a QA report with verdict PASS.
+- No budget or account setting was changed: each change is a recommendation the owner applies after saying yes.
 
 ## Output format
 

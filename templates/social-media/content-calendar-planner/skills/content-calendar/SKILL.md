@@ -29,7 +29,7 @@ Ask for, and continue without: analytics, key dates, asset library, hashtags the
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every row has pillar, platform, date, time and zone, copy, asset, owner, status.
 - Counted character length within the limit.

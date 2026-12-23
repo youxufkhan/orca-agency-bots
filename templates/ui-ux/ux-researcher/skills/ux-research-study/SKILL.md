@@ -28,7 +28,7 @@ Ask for, and continue without: past studies, analytics, support data, recruiting
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every finding cites participant codes and observations that exist in the notes.
 - Counts are "x of n", never percentages for small samples.

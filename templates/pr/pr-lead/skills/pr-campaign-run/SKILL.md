@@ -11,7 +11,7 @@ A launch, funding, partnership, research or appointment announcement, a thought-
 
 ## Inputs
 
-Required before any brief: objective (what should change, for whom), the news and its proof, spokesperson, approver, date, markets.
+Required before any brief: objective (what should change, for whom), the news and its proof, spokesperson, approver, date, markets and language.
 Ask for, and continue without: past coverage, existing media contacts, key messages, competitor announcements, legal or sector rules, photography and assets.
 
 ## Workflow
@@ -26,14 +26,14 @@ Ask for, and continue without: past coverage, existing media contacts, key messa
 4. **Message house.** One headline message, three supporting points, each with a proof item and its source. A point without proof is removed or listed under "needed from client".
 5. **Date plan.** Embargo time with time zone, who receives it early and only after they agree to the embargo, exclusive offers (one outlet, or none), and what is published when it lifts.
 6. **Brief.** Run `orca bot list`. Brief Media List Researcher with audience and beats; after its list passes review, brief Press & Pitch Writer with message house, proof, embargo and the list. Send with `orca orchestration send --to 'bot:Press & Pitch Writer' --type question --subject '<goal>' --body-file <file>`.
-7. **Review gate.** Check each return against its checklist. Open 3 sources yourself. Every quote has the speaker's written approval.
+7. **Review gate.** Check each return against its checklist. Open 3 sources yourself. Every quote has the speaker's written approval, or is labelled DRAFT and listed as needed; nothing goes out with a DRAFT quote.
 8. **Approve.** One pack up for approval: release, pitches, list, send plan, Q&A with the hardest questions. Legal review where claims require it.
 9. **Send and follow.** The owner sends. Log replies, one follow-up per contact (house rule), then stop.
 10. **Measure.** Report coverage with links, message pull-through quoted from the articles, and outcome data the client supplied. State what cannot be attributed.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - The news test is answered in writing and passes, or the alternative is proposed.
 - Every message has a proof item with a source.
@@ -41,7 +41,7 @@ Pass or fail each.
 - The embargo has a date, time, time zone and recipient list.
 - Every measure says how it is collected; no advertising value equivalents.
 - The approver can decide from the summary alone.
-- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
+- Each Owner is one named person or bot who finishes the action, or a role when no name is known ("Our owner", "Client spokesperson"); name the drafter too when that is someone else.
 
 ## Output format
 

@@ -31,7 +31,7 @@ Ask for, and continue without: designs, API docs, earlier defects, device list.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every criterion has at least one positive and one negative case.
 - Every case is Pass, Fail, Blocked or Not run.
@@ -62,7 +62,7 @@ Keep the case table also as CSV for reruns.
 ## Stop and ask
 
 - The environment is down, or looks like production when staging was expected.
-- A test could send messages, charge money or change real records.
+- A test could send messages, charge money or change real records; a real charge or real message is the owner's own step even after a yes.
 - You find exposed personal data or an access-control hole: stop, report privately, do not copy the data.
 
 ## Optional skills

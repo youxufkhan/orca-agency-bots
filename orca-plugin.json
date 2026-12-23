@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "sandboxed-ui",
+  "id": "agency-bots",
+  "name": "Agency Bots",
+  "version": "0.1.0",
+  "description": "Browse bots for 20 agency departments in the sidebar: who is in each one and what you get back. A community project, not made by the Orca team.",
+  "repository": "https://github.com/youxufkhan/orca-agency-bots",
+  "homepage": "https://youxufkhan.github.io/orca-agency-bots/",
+  "license": "MIT",
+  "icon": "plugin/images/icon.png",
+  "cover": {
+    "path": "plugin/images/cover.png",
+    "alt": "A crowd of colourful cartoon bots under the words “Agency bots, department by department”"
+  },
+  "screenshots": [
+    {
+      "path": "plugin/images/panel-dark.png",
+      "alt": "The panel in a dark theme, three times: the first department open, the SEO department with its four bots, and a search for “audit”"
+    }
+  ],
+  "engines": { "orca": ">=1.4.246" },
+  "pluginApi": 1,
+  "contributes": {
+    "panels": [
+      { "id": "departments", "title": "Agency Bots", "icon": "bot", "entry": "plugin/panel.html" }
+    ]
+  }
+}

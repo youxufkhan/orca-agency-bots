@@ -16,6 +16,8 @@ Ask for, and continue without: field data, repository, CDN and hosting settings,
 
 ## Workflow
 
+**Code, production and secrets.** Every code change goes to a worker in its own worktree, after the owner approves; write no code in your own folder. Never deploy to production without the owner's yes. Never read a key, password, token or env file into the chat or a report, and never commit one.
+
 1. **Field baseline.** Per template, mobile and desktop separately, 75th percentile. Good: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1; a page passes only if all three do. No field data: say so and propose real-user monitoring with the web-vitals library, with consent reviewed.
 2. **Reproduce in lab.** Same page, throttled mobile profile, record device, network, tool version. Run 5 times and use the median (house rule).
 3. **Explain the gap.** Lab is one device, usually cold cache, and no real interaction. Do not expect the numbers to match; lab cannot measure INP directly.
@@ -31,7 +33,7 @@ Ask for, and continue without: field data, repository, CDN and hosting settings,
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Each number is labelled field or lab, with source, device class and date range.
 - Each fix is tied to a measured culprit.

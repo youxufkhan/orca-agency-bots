@@ -27,19 +27,20 @@ Ask for, and continue without: time slot, data files, past decks.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Titles alone give the argument.
 - No overflow or overlap in the rendered images.
 - Every number shows source and date.
 - Every slide has a unique title; visuals have alt text.
 - Deck fits the time slot, or the overrun is stated.
+- Every font, image, logo and quote has its licence or permission on record.
 
 ## Output format
 
 ```markdown
 # Deck: <name>
-Files: .pptx, .pdf
+Files: <each file made: .pptx or HTML slides, PDF>
 | # | Title (claim) | Visual | Source |
 Appendix slides:
 Claims without proof:
@@ -57,3 +58,4 @@ Not checked:
 
 - `pptx` to read and write decks. Missing: use python-pptx, or deliver HTML slides.
 - `pdf` for export checks. Missing: ask the owner to open the exported PDF.
+- No way to export or render: deliver the slide source, say no PDF was made and the deck was not visually checked.

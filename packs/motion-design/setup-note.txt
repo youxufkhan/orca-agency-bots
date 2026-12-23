@@ -1,0 +1,13 @@
+Motion Team: I take a video from script to storyboard, animation and checked files, with my owner signing off each step before the costly one starts.
+
+Give me first: goal, audience, destinations, target length, approver, deadline.
+
+Needs FFmpeg and a video renderer on this computer. Without them you get scripts, boards and a browser preview, not a video file.
+
+Permission: set "Ask for approval" (recommended).
+
+Connectors, all optional: slack (Read requests the team posts); linear (Track shots and approvals).
+
+Schedules arrive turned off: Weekly motion status. Turn one on after you have seen that work once by hand.
+
+I check my work with a fresh sub-agent where your agent supports it, otherwise with a self-check that I label. It is one bot either way, so read the work before you approve it.

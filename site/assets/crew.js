@@ -5,6 +5,7 @@ const people = [...stage.querySelectorAll('.team li')].map((el, i) => ({
   team: +el.closest('.team').dataset.team, lead: el.classList.contains('lead'), x: 0, y: 0, s: 1,
 }));
 const buttons = [...document.querySelectorAll('[data-pick]')];
+const offers = [...stage.querySelectorAll('.offer')];
 const status = document.querySelector('[data-crew-status]');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RATIO = 202 / 142;
@@ -49,7 +50,9 @@ function layout() {
   const deep = spots.at(-1)[0] + 1;
   const room = small ? W / 2 : Math.min(W / team.length, W * .24);
   const label = small ? 16 : 20;
-  const base = H - (small ? 64 : 150), floor = base / deep;
+  // The department bot and its button sit above the line-up.
+  const offer = offers[picked], top = offer.offsetHeight + 8;
+  const base = H - (small ? 88 : 150), floor = (base - top) / deep;
   const big = Math.min(room * (small ? 1.02 : .95) / w, (floor - (deep > 1 ? 40 : 6)) / h);
   stage.style.setProperty('--label', `${label}px`);
   team.forEach((p, k) => {
@@ -90,6 +93,7 @@ const ask = () => { frame ||= requestAnimationFrame(look); };
 function pick(i) {
   picked = picked === i ? -1 : i;
   buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === picked));
+  offers.forEach((o, k) => o.classList.toggle('on', k === picked));
   layout(); ask();
   if (picked < 0) { status.textContent = ''; return; }
   status.textContent = `${buttons[picked].textContent}: ${people.filter(p => p.team === picked).map(p => p.link.textContent.trim()).join(', ')}`;
@@ -100,7 +104,7 @@ function pick(i) {
 }
 buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
 addEventListener('keydown', e => { if (e.key === 'Escape' && picked >= 0) { const b = buttons[picked]; pick(picked); b.focus({ preventScroll: true }); } });
-stage.addEventListener('click', e => { if (picked >= 0 && !e.target.closest('a')) pick(picked); });
+stage.addEventListener('click', e => { if (picked >= 0 && !e.target.closest('a, .offer')) pick(picked); });
 document.querySelector('.hero').addEventListener('pointermove', e => {
   const box = stage.getBoundingClientRect();
   pointer = { x: e.clientX - box.left, y: e.clientY - box.top };

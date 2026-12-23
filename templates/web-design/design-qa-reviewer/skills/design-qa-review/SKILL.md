@@ -27,7 +27,7 @@ Ask for, and continue without: design tokens, list of accepted differences, test
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Each finding has page, width, state, expected, actual and both images or values.
 - Every matrix cell is marked checked, not applicable or not tested.

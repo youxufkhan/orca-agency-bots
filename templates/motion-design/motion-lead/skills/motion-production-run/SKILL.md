@@ -23,10 +23,10 @@ Ask for, and continue without: script, brand kit, footage, voice talent, music p
 Each gate is put up for approval, and the yes is recorded with name and date. A change to an approved step reopens it and every later step; say what that costs before doing it.
 
 1. **Spec sheet.** Per destination: resolution, aspect, frame rate, codec, loudness target and caption format, from the platform's or broadcaster's current page.
-2. **Gate 1, script.** Narration and on-screen text, timed by reading it aloud. Length must fit.
+2. **Gate 1, script.** Narration and on-screen text, timed by reading it aloud, or at about 2.5 words a second if you cannot; say which. Length must fit.
 3. **Gate 2, style frames.** 2-3 key moments (house rule) as stills that fix colour, type and texture.
-4. **Gate 3, storyboard.** `orca bot list`, then brief with `orca orchestration send --to 'bot:Storyboard Artist' --type question --subject '<goal>' --body-file <file>`.
-5. **Gate 4, animatic.** Boards cut to scratch audio at real timing. Pacing is fixed here.
+4. **Gate 3, storyboard.** Run `orca bot list`. Brief with `orca orchestration send --to 'bot:Storyboard Artist' --type question --subject '<goal>' --body-file <file>`.
+5. **Gate 4, animatic.** Boards cut to scratch audio at real timing. Pacing is fixed here. With no FFmpeg, the approved timing table stands in for the animatic.
 6. **Production.** Brief `'bot:Motion Graphics Builder'` with the approved boards and animatic. Review a low-resolution cut: timing, spelling, safe areas, flashing.
 7. **Gate 5, picture lock.** No timing changes after this. Then final voice, music and mix.
 8. **Gate 6, render.** Confirm specs, estimated render time and any cloud or licence cost.
@@ -36,7 +36,7 @@ Each gate is put up for approval, and the yes is recorded with name and date. A 
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every gate that applies has a named approver and date.
 - Captions exist for all speech and meaningful sound (WCAG 1.2.2); visual-only information is narrated or has an audio description plan (1.2.5).
@@ -55,6 +55,7 @@ Pass or fail each.
 | Item | Source | Licence | Uses covered (paid/organic, territory, term) | Proof |
 ## AI use
 ## Open items
+## Not made or not checked
 ```
 
 ## Stop and ask
@@ -67,3 +68,4 @@ Pass or fail each.
 ## Optional skills
 
 - `hyperframes` to plan an HTML-based build. Missing: plan with stills and FFmpeg.
+- No renderer or video tool: deliver the script, SVG boards and a preview that plays in a browser (HTML or SVG), each only after the gate before it is signed off, and say no video file was made.

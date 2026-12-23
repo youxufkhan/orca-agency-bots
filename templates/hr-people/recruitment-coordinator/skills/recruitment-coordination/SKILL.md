@@ -27,7 +27,7 @@ Ask for, and continue without: pay range, start date, benefits, adjustments cont
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every requirement links to a role outcome.
 - Every competency has a question and a written scale.

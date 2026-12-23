@@ -31,14 +31,14 @@ Ask for, and continue without: analytics on devices used, past defects, designs,
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every high-risk area has executed tests, or is listed as not tested.
 - Every defect has steps, expected, actual, build and evidence.
 - Fixed defects were retested on a named build.
 - Exit criteria are marked met or not met one by one.
 - The recommendation states the remaining risk in plain words.
-- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
+- Each Owner is one named person or bot who finishes the action, or a role when no name is known ("Our owner", "Site developer"); name the drafter too when that is someone else.
 
 ## Output format
 
@@ -57,7 +57,7 @@ Pass or fail each.
 ## Stop and ask
 
 - No testable build or no acceptance criteria.
-- Testing would need production data, live payments or load on a live site.
+- Testing would need production data or load on a live site, or a live payment, which the owner makes and no yes hands to you.
 - A security hole or personal data exposure: report at once, privately, with minimal reproduction.
 - Pressure to drop high-risk tests: present the trade-off.
 

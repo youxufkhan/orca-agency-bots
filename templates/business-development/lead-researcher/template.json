@@ -11,7 +11,7 @@
   "optionalSkills": [
     {
       "name": "claude-in-chrome",
-      "fallback": "List blocked pages under Not verified."
+      "fallback": "List pages that would not render under Not verified."
     },
     {
       "name": "firecrawl-seo-audit",

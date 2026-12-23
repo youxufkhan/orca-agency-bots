@@ -27,17 +27,18 @@ Record setting observed, expected value and evidence (export row, screenshot, co
 7. **Ads.** Spelling, offer matches terms and dates, display URL domain equals final URL domain, no redirect to another domain, previews reviewed.
 8. **Policy.** Disapproved or limited status, restricted category, required disclaimers. Platform review is not proof of legal compliance.
 9. **Landing pages.** `curl -sIL` status and redirects; loads on mobile and desktop from the target market or mark Not tested; content matches ad; form works; privacy notice and consent banner present where required.
-10. **Tracking.** UTM `source`, `medium`, `campaign` lowercase and unbroken after redirects; auto-tagging; conversion fires once on a test action and appears in the platform or analytics; consent settings respected.
+10. **Tracking.** UTM `source`, `medium`, `campaign` lowercase and unbroken after redirects; auto-tagging; conversion fires once on a test action made by the agreed test method and appears in the platform or analytics; consent settings respected.
 11. **Approval.** Approver's yes is recorded for creative, budget and dates.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every check 1-11 is Pass, Fail, Not tested or N/A with evidence.
 - Any Fail or Not tested in any of checks 1-11, or any open Blocker, means BLOCK; N/A needs a reason.
 - The verdict is one word: PASS or BLOCK.
 - Each issue names where to fix it and how to recheck.
+- Nothing in the ad account was changed, budgets included.
 
 ## Output format
 

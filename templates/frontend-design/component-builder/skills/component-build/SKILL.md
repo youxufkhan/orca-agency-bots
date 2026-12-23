@@ -16,6 +16,8 @@ Ask for, and continue without: design tokens, real content, API shape, translati
 
 ## Workflow
 
+**Code, production and secrets.** Every code change goes to a worker in its own worktree, after the owner approves the change; write no code in your own folder. Never deploy to production without the owner's yes. Never read a key, password, token or env file into the chat or a report, and never commit one. A worker's brief carries these rules; the worker stops at a branch or pull request, and no script or test loads a production or signing key.
+
 1. **Look first.** Search the repository for a component that already does this. Reuse or extend it. Note framework, styling method, test runner and naming.
 2. **Write the contract.** Props or attributes, events, and every state: default, hover, focus, active, disabled, loading, empty, error, success, long text, missing image. Unknown states are questions, not guesses.
 3. **Semantics.** Use the native element (`button`, `a href`, `input`, `select`, `dialog`, `details`). Only for a pattern HTML lacks, follow the ARIA Authoring Practices pattern including all its keys. No ARIA is better than bad ARIA.
@@ -29,7 +31,7 @@ Ask for, and continue without: design tokens, real content, API shape, translati
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every state in the contract appears on the demo page and in a screenshot.
 - Keyboard walkthrough done and written down: keys pressed, what happened.

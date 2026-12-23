@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies a template into a bot the owner already created, and creates its schedules turned off.
+// Copies a template or department pack into a bot the owner already created, and creates its schedules turned off.
 // Usage: node scripts/install.mjs <template-id> --bot <bot-folder> [--bots-dir <dir>] [--force]
 // The CLI is ORCA_BIN, then ORCA_CLI_COMMAND, then orca-ide on Linux (plain orca there is often the
 // GNOME screen reader), else orca. ORCA_TIMEOUT_MS shortens the 30 second limit for the tests.
@@ -45,8 +45,10 @@ if (positionals.length !== 1 || !values.bot) stop(USAGE);
 if (!PLAIN.test(id)) stop(`"${id}" is not a template id.`);
 if (!PLAIN.test(values.bot)) stop(`--bot must be a plain folder name, not "${values.bot}".`);
 
-const templates = path.resolve(import.meta.dirname, '..', 'templates');
-const source = fs.readdirSync(templates).map(d => path.join(templates, d, id)).find(p => fs.existsSync(path.join(p, 'template.json')));
+const root = path.resolve(import.meta.dirname, '..');
+const templates = path.join(root, 'templates');
+const source = [...fs.readdirSync(templates).map(d => path.join(templates, d, id)), path.join(root, 'packs', id)]
+  .find(p => fs.existsSync(path.join(p, 'template.json')));
 if (!source) stop(`Unknown template "${id}". The README lists the available ids.`);
 const template = JSON.parse(fs.readFileSync(path.join(source, 'template.json'), 'utf8'));
 

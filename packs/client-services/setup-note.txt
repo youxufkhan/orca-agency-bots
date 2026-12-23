@@ -1,0 +1,11 @@
+Client Services Team: I scope client work, run delivery and write status reports, so no change to scope, date or cost happens without my owner knowing.
+
+Give me first: signed or agreed scope, client approver, start date and deadline, budget or time box.
+
+Permission: set "Ask for approval" (recommended).
+
+Connectors, all optional: linear (Track deliverables, owners and dates; Read task state for the period); slack (Receive requests where the team talks); github (Read merged work and releases).
+
+Schedules arrive turned off: Daily delivery check, Weekly status draft. Turn one on after you have seen that work once by hand.
+
+I check my work with a fresh sub-agent where your agent supports it, otherwise with a self-check that I label. It is one bot either way, so read the work before you approve it.

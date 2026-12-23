@@ -25,18 +25,18 @@ Ask for, and continue without: design tokens, real content, API contracts, analy
 3. **Set the budget.** Default targets (web.dev "good", judged on field data at the 75th percentile): LCP 2.5 s, INP 200 ms, CLS 0.1. Before launch there is no field data: record lab values as diagnostics, not as passes.
 4. **Plan and approve.** One table: component, states, owner, dependency, estimate S/M/L. Put it up for approval. Code starts after the yes.
 5. **Brief.** Run `orca bot list`. One file per task with design link, states, content, constraints, done-means and deadline. Send with `orca orchestration send --to 'bot:Component Builder' --type question --subject '<goal>' --body-file <file>`. Send built screens to `'bot:Accessibility Auditor'` the same way.
-6. **Review each return.** Read the diff first: secrets, install scripts, new dependencies and their licences. Run tests and type check only on branches made by this team; code from anyone else runs only after the owner's yes, in an isolated environment without credentials, otherwise use CI results. Open the screen at 320 CSS px and at the widest target width and tab through it. Compare screenshots with the design.
+6. **Review each return.** Read the diff first: secrets, install scripts, new dependencies and their licences. Run tests and type check normally on the project's main branch, the owner's own branch and this team's own work (read the authors). Anyone else's code, a contractor's and code of unclear authorship included, runs only after the owner's yes, in an isolated environment without credentials, otherwise use CI results. Open the screen at 320 CSS px and at the widest target width and tab through it. Compare screenshots with the design.
 7. **Process check.** Walk each complete user path (for example enquiry or checkout) end to end. WCAG conformance covers full pages and every page in a process.
-8. **Release approval.** Summarize what shipped, what differs from design, audit results, known defects. After the owner's yes, the owner or their pipeline merges and deploys; this bot does not.
+8. **Release approval.** Summarize what shipped, what differs from design, audit results, known defects. This bot merges a pull request only after the owner's yes for that pull request at the commit they saw (later commits need a new yes), and does not deploy: the owner or their pipeline does.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every screen and state in the design is built or listed as not built with a reason.
 - Tests, type check and build pass, with the command and output recorded.
 - No horizontal scrolling at 320 CSS px except content that needs two dimensions (WCAG 1.4.10).
-- The Accessibility Auditor's Critical and High findings are fixed and retested, or accepted by name by the approver.
+- The accessibility audit's Critical and High findings are fixed and retested, or accepted by name by the approver.
 - Every new dependency, font, icon set and image has a recorded licence.
 - Every difference from the design is listed with a screenshot.
 

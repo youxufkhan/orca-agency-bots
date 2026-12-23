@@ -12,7 +12,7 @@ A new flow or newsletter, a campaign send, low engagement, spam complaints, or a
 ## Inputs
 
 Required: goal, segment, source and date of each audience's consent, markets, sender name and address, postal address.
-Ask for, and continue without: platform export, past sends, Postmaster Tools data, suppression list, brand voice.
+Ask for, and continue without: platform export, past sends, Postmaster Tools data, suppression list (with none, the draft is marked not sendable), brand voice.
 
 ## Workflow
 
@@ -27,12 +27,12 @@ Ask for, and continue without: platform export, past sends, Postmaster Tools dat
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every segment has a recorded basis; unknown ones are excluded.
 - Unsubscribe link and postal address present; unsubscribe tested or marked Not tested.
 - Suppression list applied.
-- Each link has UTM values and resolves.
+- Each content link has UTM values and resolves; the unsubscribe link is the sending platform's own.
 - Authentication result shown with the command output, or Not tested.
 - No personalization tag without a fallback.
 

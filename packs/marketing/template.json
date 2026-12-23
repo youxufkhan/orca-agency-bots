@@ -1,0 +1,47 @@
+{
+  "id": "marketing",
+  "name": "Marketing Team",
+  "department": "marketing",
+  "role": "department",
+  "purpose": "I plan and review marketing campaigns and lifecycle email, not ads, social, web copy, search, press or positioning, and hand my owner drafts to approve.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    {
+      "name": "composio",
+      "why": "optional; needs your own Composio setup. HubSpot: Read pipeline stages and campaign results.",
+      "required": false
+    },
+    {
+      "name": "slack",
+      "why": "Take requests where the team talks.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Weekly marketing check",
+      "cron": "0 9 * * 1",
+      "prompt": "Review live priorities: what shipped, what is blocked, which decision dates fall in the next 14 days. Use only data you can open. If there is no plan on file, say so and stop."
+    },
+    {
+      "name": "Monthly plan review",
+      "cron": "0 10 4 * *",
+      "prompt": "Run marketing-plan-run step 10 on the newest exports and recommend keep, change or stop for each priority. If there is no new export, ask for it and stop."
+    }
+  ],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "xlsx",
+      "fallback": "Deliver CSV."
+    },
+    {
+      "name": "stop-slop",
+      "fallback": "Edit by hand."
+    },
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Ask for exports and screenshots."
+    }
+  ]
+}

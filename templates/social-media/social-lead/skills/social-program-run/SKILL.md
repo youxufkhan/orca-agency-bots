@@ -11,7 +11,7 @@ A new account or quarter, a campaign, a drop in results, a spike in comments, or
 
 ## Inputs
 
-Required: goal, audience, platforms, approver.
+Required: goal, audience, platforms, time zone, approver.
 Ask for, and continue without: analytics export, past posts, competitor accounts, response hours, legal rules.
 
 ## Workflow
@@ -25,14 +25,14 @@ Ask for, and continue without: analytics export, past posts, competitor accounts
 3. **Capacity.** Cadence the team can sustain including replies.
 4. **Escalation matrix.** Reply from the approved bank; reply after approval (complaint, account problem); escalate now (safety, self-harm, legal threat, data exposure, abuse, journalist, many people saying the same thing). Name the person and backup for each.
 5. **Disclosure and rights rules.** Paid, gifted, employee or affiliate posts carry a clear disclosure at the start; platform tools alone may not be enough. User content needs written permission.
-6. **Brief.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Content Calendar Planner' --type question --subject '<goal>' --body-file <file>`, and the matrix to the Community Reply Drafter.
+6. **Brief.** Run `orca bot list`. Brief the calendar with `orca orchestration send --to 'bot:Content Calendar Planner' --type question --subject '<goal>' --body-file <file>`. Send the matrix the same way to `'bot:Community Reply Drafter'`.
 7. **Review and approve.** Calendar: spot-check 5 rows for length, alt text, disclosure and rights (house rule). Replies: every fact has a supplied source, no personal data, risk items escalated not answered. Send back on any fail, then put the calendar and drafts up for approval.
 8. **Incident watch.** On an incident, recommend pausing scheduled posts and ads; hand the incident over to the PR Lead with `orca orchestration send --to 'bot:PR Lead' --type handoff --subject '<incident>' --body-file <file>`.
 9. **Monthly review.** Compare equal periods by pillar and format; decide more, less, stop. Small numbers are reported as small.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every platform has a job, measure and owner.
 - Every escalation type has a person and response time.
@@ -46,7 +46,7 @@ Pass or fail each.
 # Social plan: <client> (<period>)
 ## Decision needed
 ## Platforms
-| Platform | Job | Measure | Cadence |
+| Platform | Job | Measure | Owner | Cadence |
 ## Pillars
 ## Escalation matrix
 | Type | Examples | Who | Backup | By when |

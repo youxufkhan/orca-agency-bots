@@ -28,7 +28,7 @@ Ask for, and continue without: past best clients, CRM export, do-not-contact lis
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every company row has a fit source and date.
 - Every contact value has a publishing URL; none is inferred.
@@ -63,5 +63,5 @@ For one account: `account-<company>.md` with business, offers, recent news, like
 
 ## Optional skills
 
-- `claude-in-chrome` for pages that block fetching. Missing: list them under Not verified.
+- `claude-in-chrome` for pages that need JavaScript to render, only signed out (a separate browser profile), because the owner's browser carries logins; without one, leave the page unread. A page that needs a sign-in or refuses automated access stays unread. Missing: list them under Not verified.
 - `firecrawl-seo-audit` for site observations. Missing: use `curl`.

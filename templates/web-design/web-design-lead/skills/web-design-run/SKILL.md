@@ -32,7 +32,7 @@ Ask for, and continue without: analytics, past research, real copy and photos, c
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every page has one stated primary action.
 - Every screen exists at narrow and wide widths, with its non-default states.

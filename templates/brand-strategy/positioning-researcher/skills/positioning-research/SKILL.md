@@ -28,7 +28,7 @@ Ask for, and continue without: customer and lost-deal interviews, reviews, suppo
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every finding cites a source and date and has a confidence.
 - Competitor statements are quoted from their own material.

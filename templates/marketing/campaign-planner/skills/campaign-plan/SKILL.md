@@ -29,7 +29,7 @@ Ask for, and continue without: interview or sales notes, past campaign data, bra
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - One primary conversion with a named event.
 - Every link has UTM values from one naming table.

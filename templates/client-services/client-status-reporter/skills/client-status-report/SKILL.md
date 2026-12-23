@@ -30,7 +30,7 @@ Ask for, and continue without: time spent against budget, RAID log, change log, 
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every done item has a link or file name.
 - Every Amber or Red says why, what recovers it and by when.

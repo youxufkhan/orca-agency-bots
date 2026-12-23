@@ -27,13 +27,14 @@ Ask for, and continue without: buddy, tools, training list, last starter's feedb
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every item has an owner and a date.
 - Every access line has a reason and level.
 - The person has a named manager and a second contact.
 - Day one is achievable without all access working.
 - No sensitive document or secret is stored in the plan.
+- No protected characteristic is recorded, inferred or used; adjustments stay with the named person.
 
 ## Output format
 

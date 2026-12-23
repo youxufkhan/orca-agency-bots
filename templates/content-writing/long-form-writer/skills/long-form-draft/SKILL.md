@@ -1,13 +1,13 @@
 ---
 name: long-form-draft
-description: Use to draft or substantially rewrite an article, guide, case study, white paper or report.
+description: Use to draft or rewrite an article, guide, case study, white paper or report when its brief is already approved and its sources are in hand.
 ---
 
 # Long-form draft
 
 ## When to use
 
-A brief is approved and a piece longer than a page is needed.
+A brief is approved, its sources are in hand and a piece longer than a page is needed. Without both, ask for them and draft nothing.
 
 ## Inputs
 
@@ -28,7 +28,7 @@ Ask for, and continue without: interview, internal data, examples of pieces the 
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - The piece answers the brief's question in the first screen.
 - Every claim is in the fact table with an opened source.

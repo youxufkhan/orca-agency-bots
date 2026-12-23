@@ -27,7 +27,7 @@ Ask for, and continue without: targets, order or CRM totals, log of changes and 
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every figure traces to a logged source and date range.
 - Summary figures match the tables.

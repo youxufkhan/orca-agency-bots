@@ -33,7 +33,7 @@ The checks above are the common failure set. Before reporting conformance per cr
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every A and AA criterion is marked Pass, Fail, Not applicable or Not tested.
 - Every Fail has URL, element, steps, observed, expected, criterion number and fix.

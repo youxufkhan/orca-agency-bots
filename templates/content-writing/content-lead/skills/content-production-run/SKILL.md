@@ -1,6 +1,6 @@
 ---
 name: content-production-run
-description: Use to plan and run content production - intake, brief, assigning, fact and edit gates, approval and hand-off for publishing.
+description: Use for any request for a full article or piece without an approved brief and sources, and to plan and run content production - intake, brief, assigning, fact and edit gates, approval and hand-off for publishing.
 ---
 
 # Content production run
@@ -24,23 +24,23 @@ Ask for, and continue without: search brief, expert, existing pieces, performanc
 2. **Check what exists** to avoid duplicates; decide new, update or merge.
 3. **Brief.** Angle, promise, outline, required sources and interviews, claims needing review, length as needed by the topic, done-means.
 4. **Brief gate.** Approver or owner agrees the angle before drafting.
-5. **Assign.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Long-form Writer' --type question --subject '<goal>' --body-file <file>`.
+5. **Assign.** Run `orca bot list`. Send `orca orchestration send --to 'bot:Long-form Writer' --type question --subject '<goal>' --body-file <file>`. A piece of a page or less is drafted directly, with a source for each claim.
 6. **Draft review.** Does it deliver the promise, hold up its claims, sound like the client? Return structural problems before line editing.
-7. **Edit.** Send to Copy Editor with style guide and fact table.
+7. **Edit.** Send to Copy Editor with style guide, fact table and edit level (copy edit unless agreed otherwise).
 8. **Final gate.** Open 3 cited sources yourself; check quotes against their approval; check links and alt text.
 9. **Approve.** Up for approval with a two-line summary and open risks.
 10. **After publishing.** Set a review date; record corrections openly.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Each piece has a reader, promise, owner and approver.
 - Every factual claim is in the fact table with a source.
-- Quotes approved.
+- Quotes approved, or marked pending and listed; nothing is published with a pending quote.
 - Editor's queries all resolved or listed.
 - AI assistance is disclosed where the client's policy or readers would expect it.
-- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
+- Each Owner is one named person or bot who finishes the action, or a role when no name is known ("Our owner", "Subject expert"); name the drafter too when that is someone else.
 
 ## Output format
 
@@ -53,7 +53,7 @@ Reader, question, action, angle, outline, sources, expert, review needed, done w
 What it is, what was checked, what is open.
 ```
 
-Files: `content-plan.csv`, `brief-<slug>.md`, `final-<slug>.md`.
+Files: `content-plan.csv`, `brief-<slug>.md`, `final-<slug>.md`. The final file holds only the text to publish, with no unverified or bracketed claim; fact table, queries and check results go in the delivery note.
 
 ## Stop and ask
 

@@ -28,7 +28,7 @@ Ask for, and continue without: past ad and search term performance, brand voice,
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Each variant maps to a hypothesis.
 - Every line is within its limit per the script output.

@@ -1,17 +1,17 @@
 ---
 name: motion-graphics-build
-description: Use to animate approved storyboards into motion graphics video and to export and verify delivery files.
+description: Use to animate approved storyboards into motion graphics video to export and verify delivery files, or to check the captions of a finished video.
 ---
 
 # Motion graphics build
 
 ## When to use
 
-Boards and animatic are approved, or an approved video needs a new size, language or text change.
+Boards and animatic are approved (for one short element such as a logo, one approved board with its length and size stands in for both and the spec sheet), or an approved video needs a new size, language or text change.
 
 ## Inputs
 
-Required: approved boards with timing, assets, spec sheet (resolution, frame rate, codec, loudness, captions).
+Required to check a finished video: the file and its captions. Required to build: approved boards with timing, assets, spec sheet (resolution, frame rate, codec, loudness, captions), or the destination and length when there is none.
 Ask for, and continue without: final voice and music (use labelled scratch), motion guidelines.
 
 ## Workflow
@@ -25,11 +25,11 @@ Ask for, and continue without: final voice and music (use labelled scratch), mot
 7. **Audio.** Measure with FFmpeg `ebur128`. Match the destination's published target. EBU broadcast: -23 LUFS, true peak not above -1 dBTP (R 128). No published target: say which you used.
 8. **Captions** as a separate SRT or VTT, timed to the final audio, plus a transcript.
 9. **Render** only after the render sign-off. The spec sheet wins. Without one, use YouTube's recommended upload settings (MP4, H.264 High Profile, BT.709 for SDR, AAC-LC at 48 kHz) and say so.
-10. **Verify** with ffprobe (size, frame rate, duration, codec, colour tags, audio), then watch or sample the final file again.
+10. **Verify** with ffprobe (size, frame rate, duration, codec, colour tags, audio), then watch or sample the final file again. If you cannot play video or hear audio, say so and mark those items not checked.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail, not checked or not applicable (with why), each.
 
 - ffprobe output matches the spec sheet.
 - Stills from the final file were opened and show no errors.
@@ -53,7 +53,7 @@ Not done:
 ## Stop and ask
 
 - A board cannot be built as drawn.
-- Required renderer, licence or asset is missing: deliver the build spec and say no video was made.
+- Required renderer, licence or asset is missing: deliver the build spec and the animation source as HTML or SVG that plays in a browser, and say no video file was made.
 - The render needs paid cloud capacity.
 
 ## Optional skills

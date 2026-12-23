@@ -23,11 +23,11 @@ Ask for, and continue without: video reference, audio, engineering limits on mov
 5. **Spline.** Add breakdowns; inspect curves for overshoot and unintended drift.
 6. **Polish.** Arcs, ease, anticipation, follow-through, contacts. Looks mechanical where the object is mechanical.
 7. **Check.** Step through contacts for sliding and interpenetration; check loops by first and last frame; bake simulations and constraints so another machine gets the same result.
-8. **Playblast** each shot with frame numbers, watch at real speed, and extract frames at key moments to inspect.
+8. **Playblast** each shot with frame numbers, watch at real speed (if you cannot play video, say playback was not viewed), and extract frames at key moments to inspect.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Length and frame rate match the shot list.
 - Blocking was approved before polish.
@@ -44,6 +44,7 @@ Playblast:
 Frames inspected:
 Changes since last pass:
 Known issues:
+Not made or not checked:
 ```
 
 ## Stop and ask
@@ -54,4 +55,4 @@ Known issues:
 
 ## Optional skills
 
-- None needed. Without Blender access, deliver a timing sheet and key-pose descriptions.
+- None needed. Without Blender access, deliver a timing sheet, key-pose descriptions and an untested keyframe script, and say nothing was animated.

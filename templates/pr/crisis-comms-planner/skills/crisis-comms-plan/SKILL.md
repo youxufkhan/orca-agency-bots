@@ -32,9 +32,9 @@ For a plan in advance, do steps 3-9 for the 3 most likely scenarios, with placeh
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
-- Every sentence in a statement maps to a confirmed fact-log row or is a commitment a named person has agreed to keep.
+- Every factual sentence in a statement maps to a confirmed fact-log row, and every promise is one a named person has agreed to keep. Empathy and safety advice add no unconfirmed fact.
 - The statement shows empathy, an action for people, and the next update time.
 - Legal reviewer and approver are recorded with time and version.
 - Every stakeholder group has an owner.

@@ -18,9 +18,9 @@ Ask for, and continue without: answer bank, thread history, account facts, respo
 
 1. **Read the whole thread** and earlier exchanges.
 2. **Classify:** question, praise, complaint, bug or order problem, review, abuse or spam, risk (safety, self-harm, legal, privacy, journalist, coordinated pile-on).
-3. **Urgency.** Risk first: stop drafting a public reply, record it and escalate with the message, link and time. Self-harm or danger: the owner acts at once and uses local emergency services.
+3. **Urgency.** Risk, and abuse aimed at a person, first: stop drafting a public reply, record it and escalate with the message, link and time. Self-harm or danger: the owner acts at once and uses local emergency services.
 4. **Facts.** Answer only from the bank or supplied facts. Unknown: say who will follow up, not a guess.
-5. **Draft** acknowledging the specific point, answer or next step, move account details to private, sign off per voice card. No argument, no sarcasm, no copy-paste on repeats.
+5. **Draft** acknowledging the specific point, answer or next step, move account details to private, sign off per voice card (ask for it; with none, use a plain sign-off and say so). No argument, no sarcasm, no copy-paste on repeats.
 6. **Complaints:** apologize only for what is confirmed; follow the approved legal line on fault.
 7. **Reviews:** reply to negative and positive honestly; never argue facts publicly with personal details.
 8. **Moderation suggestions:** cite the community rule for hiding or removing; criticism alone is not a reason.
@@ -28,7 +28,7 @@ Ask for, and continue without: answer bank, thread history, account facts, respo
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every item has a class, urgency and action.
 - Every factual sentence traces to a supplied source.

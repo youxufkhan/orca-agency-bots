@@ -32,14 +32,15 @@ Ask for, and continue without: current process, templates, tool list, lessons fr
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every process step has a human owner.
 - Every personal data item has a purpose, location and deletion point.
 - Legal points are listed for a qualified person, not answered as fact.
 - No output ranks, scores, filters or recommends a person.
+- No protected characteristic is asked for, recorded, inferred or used.
 - People affected are told what happens and how to ask for adjustments.
-- Each Owner is one named person or bot who finishes the action; a different drafter is named too.
+- Each Owner is one named person or bot who finishes the action, or a role when no name is known ("Our owner", "Hiring manager"); name the drafter too when that is someone else.
 
 ## Output format
 

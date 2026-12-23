@@ -27,7 +27,7 @@ Ask for, and continue without: analytics for the old page, sales objections, rea
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Headline, offer and primary button visible in the first screen at 390 by 844 px (house rule).
 - The page works with images off and by keyboard only.

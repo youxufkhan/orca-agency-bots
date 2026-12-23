@@ -20,20 +20,21 @@ Ask for, and continue without: boilerplate, images and captions, media list, pas
 2. **Release.** Headline states the news. Dateline. First paragraph answers who, what, when, where, why it matters, and stands alone. Then proof, one approved quote per speaker saying something a fact cannot, detail, boilerplate, media contact. About 300-500 words (house rule).
 3. **Quotes.** Draft in the speaker's plain voice, label DRAFT, and get written approval. Do not attribute draft words to anyone.
 4. **Pitches.** One per tier A contact: subject line with the news, first line tied to their recent article (from the list), why their readers care, the offer (data, interview, exclusive), embargo terms, under 150 words (house rule). Tier B and C get a shorter shared version, adapted per beat.
-5. **Embargo.** Ask for agreement before sending the material. State date, time and time zone in the pitch and on the release.
+5. **Embargo.** Ask for agreement to the embargo before sending the material; that request gives the date and time, not the news. State date, time and time zone in the pitch and on the release.
 6. **Disclosure.** Say who the client is and any paid or commercial relationship.
 7. **Q&A.** The ten hardest questions a sceptical reporter would ask, with answers from the fact table, and "we do not know yet" where true.
 8. **Cold read.** Cut adjectives, jargon and any sentence a competitor could also say.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every claim appears in the fact table with a source.
 - Every quote is labelled DRAFT or approved with name and date.
 - The first paragraph carries the news alone.
 - Each tier A pitch cites that person's real work.
 - Embargo time and zone match in every file.
+- Under embargo, each recipient has an agreement request without the news, to go before the pitch.
 - No unproven superlative.
 
 ## Output format
@@ -47,6 +48,8 @@ EMBARGOED UNTIL <date time zone> | FOR IMMEDIATE RELEASE
 ### Media contact
 (placeholder until the owner gives it)
 
+# Embargo requests (no news; sent and agreed before any pitch)
+## <Name>, <outlet>
 # Pitches
 ## <Name>, <outlet>
 Subject:

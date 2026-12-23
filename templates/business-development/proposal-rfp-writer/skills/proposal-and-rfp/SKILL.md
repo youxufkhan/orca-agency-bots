@@ -7,7 +7,7 @@ description: Use to respond to an RFP or RFI, or write a proposal or statement o
 
 ## When to use
 
-An RFP, RFI or tender, or a proposal after discovery. Only after a bid decision.
+An RFP, RFI or tender, or a proposal after discovery. Only after a bid decision; with none on file, get one first.
 
 ## Inputs
 
@@ -29,7 +29,7 @@ Ask for, and continue without: past winning answers, brand template, evaluation 
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every requirement row is Met, Partly, Not met or Question, with a section reference.
 - Every claim maps to an evidence row.
@@ -44,7 +44,7 @@ Pass or fail each.
 # Compliance matrix
 | # | Requirement | Source (section) | Mandatory | Status | Response section | Owner |
 # Evidence library
-| Claim | Document | Client may be named | Date |
+| Claim | Document | Owner | Client may be named | Date |
 # Proposal
 1. Summary (buyer's problem, approach, why us, price)
 2. Understanding

@@ -13,4 +13,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check.mjs --complete
-      - run: node --test scripts/install.test.mjs
+      - run: node --test scripts/install.test.mjs scripts/plugin.test.mjs

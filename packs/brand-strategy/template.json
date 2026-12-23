@@ -1,0 +1,40 @@
+{
+  "id": "brand-strategy",
+  "name": "Brand Team",
+  "department": "brand-strategy",
+  "role": "department",
+  "purpose": "I research buyers and competitors, shape positioning and voice, and hand my owner an evidence-backed brand strategy to sign off.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    {
+      "name": "slack",
+      "why": "Answer brand questions.",
+      "required": false
+    },
+    {
+      "name": "composio",
+      "why": "optional; needs your own Composio setup. Figma: Read brand assets and guidelines.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "pptx",
+      "fallback": "Deliver Markdown."
+    },
+    {
+      "name": "stop-slop",
+      "fallback": "Check by hand for filler and stock phrases."
+    },
+    {
+      "name": "content-research-writer",
+      "fallback": "Record sources by hand."
+    },
+    {
+      "name": "firecrawl-seo-audit",
+      "fallback": "Use curl."
+    }
+  ]
+}

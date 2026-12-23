@@ -27,7 +27,7 @@ Ask for, and continue without: existing list, past coverage, do-not-contact list
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every row has a dated article or episode URL you opened.
 - Every address has the public URL where it is published; no inferred or pattern-built address.
@@ -62,5 +62,5 @@ Plus `media-list-notes.md`:
 
 ## Optional skills
 
-- `claude-in-chrome` to open outlet pages that block simple fetching. Missing: list them under "Not checked".
+- `claude-in-chrome` to open outlet pages that need JavaScript to render, only signed out (a separate browser profile), because the owner's browser carries logins; without one, leave the page unread. A page that needs a sign-in or refuses automated access stays unread. Missing: list them under "Not checked".
 - `xlsx` for a formatted spreadsheet. Missing: deliver CSV.

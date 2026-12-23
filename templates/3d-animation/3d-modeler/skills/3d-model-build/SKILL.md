@@ -1,6 +1,6 @@
 ---
 name: 3d-model-build
-description: Use to model, UV, texture and export a 3D asset for rendering, animation, web or AR.
+description: Use to model, UV, texture and export a 3D asset for rendering, animation, web or AR, or to check a model file for web or AR readiness without changing it.
 ---
 
 # 3D model build
@@ -22,12 +22,12 @@ Ask for, and continue without: CAD, material samples, triangle and texture budge
 4. **UVs and textures.** No unwanted overlap or stretching (checker map render). Colour textures as sRGB; roughness, metallic and normal maps as non-colour data. Packed or relative paths.
 5. **Sources.** Log every downloaded model, texture and HDRI with URL and licence (Poly Haven assets are CC0; others vary per item). Generated meshes: record the tool, then retopologise as needed.
 6. **Rig** (when anything moves): pivots, hierarchy, controls and limits; test each at its extremes.
-7. **Look.** Render a turntable from at least 8 angles (house rule) plus wireframe and checker views; open each. When the lead asks for look stills, set materials, lighting and camera exposure and render them.
+7. **Look.** Render a turntable from at least 8 angles (house rule) plus wireframe and checker views; open each. When the brief asks for look stills, set materials, lighting and camera exposure and render them.
 8. **Export** (glTF/GLB for web and AR unless told otherwise; run the Khronos glTF Validator). Re-import into an empty scene and compare scale, materials and hierarchy.
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Bounding box matches stated dimensions.
 - Clean-up script reports no errors, or each exception is explained.

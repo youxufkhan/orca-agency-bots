@@ -1,0 +1,52 @@
+/* Orca's theme draws the interface. Mint and its floor belong to the characters, in both themes:
+   their dark legs and hats would vanish on a dark panel. */
+:root { --mint: #a4e9c8; --floor: #86d9b1; }
+/* Orca puts light or dark on <html>; this turns the scrollbar and the search field's clear button to match. */
+.light { color-scheme: light; }
+.dark { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; }
+body { margin: 0; padding: 0 12px 24px; background: var(--orca-background); color: var(--orca-foreground); font: 13px/1.45 var(--orca-font-sans); overflow-wrap: break-word; }
+h1, p { margin: 0; }
+h1 { font-size: 15px; line-height: 1.3; }
+small { font-size: 12px; font-weight: 400; color: var(--orca-muted-foreground); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--orca-ring); outline-offset: 2px; }
+
+header { padding: 12px 0; }
+header p { margin: 4px 0 12px; color: var(--orca-muted-foreground); text-wrap: pretty; }
+input { width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--orca-input); border-radius: var(--orca-radius); background: transparent; color: inherit; font: inherit; }
+input::placeholder { color: var(--orca-muted-foreground); opacity: 1; }
+
+details { border-top: 1px solid var(--orca-border); }
+summary { display: flex; align-items: center; gap: 10px; margin: 0 -12px; padding: 8px 12px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: var(--orca-accent); color: var(--orca-accent-foreground); }
+summary:hover small { color: inherit; }
+summary:focus-visible { outline-offset: -2px; }
+summary > :nth-child(2) { flex: 1; min-width: 0; }
+summary b, summary small, tbody small { display: block; }
+summary b { font-weight: 600; }
+summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px; border: solid var(--orca-muted-foreground); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+[open] > summary::after { transform: rotate(45deg); }
+
+.door { flex: none; width: 36px; height: 40px; overflow: hidden; border-radius: 18px 18px 4px 4px; background: var(--mint); }
+.door img { display: block; width: 46px; margin: 2px 0 0 -5px; }
+.crew { display: flex; justify-content: center; align-items: flex-end; padding: 10px 8px 6px; border-radius: var(--orca-radius); background: linear-gradient(var(--mint) calc(100% - 18px), var(--floor) 0); }
+.crew img { flex: 0 1 84px; min-width: 0; width: 0; }
+.crew img:first-child { flex: 0 1 98px; }
+
+.body { padding: 4px 0 16px; }
+table { width: 100%; margin: 10px 0 12px; border-collapse: collapse; }
+th, td { padding: 4px 0; text-align: left; vertical-align: top; font-weight: 400; }
+th { width: 54%; padding-right: 12px; }
+tbody th { font-weight: 600; }
+thead th { font-size: 12px; color: var(--orca-muted-foreground); }
+
+.actions p { color: var(--orca-muted-foreground); text-wrap: pretty; }
+button { width: 100%; min-height: 32px; margin-bottom: 8px; border: 0; border-radius: var(--orca-radius); background: var(--orca-primary); color: var(--orca-primary-foreground); font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { opacity: .9; }
+a { color: var(--orca-foreground); text-underline-offset: 2px; }
+#none:not(:empty) { padding: 8px 0; }
+#status { color: var(--orca-muted-foreground); }
+#status:not(:empty) { position: sticky; bottom: 0; margin: 0 -12px; padding: 8px 12px; border-top: 1px solid var(--orca-border); background: var(--orca-background); }

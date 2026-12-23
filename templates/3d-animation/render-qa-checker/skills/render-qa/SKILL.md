@@ -27,11 +27,11 @@ Ask for, and continue without: approved reference stills, render log, colour set
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Frame count equals the range.
 - Every defect has a frame number and a crop.
-- Frames and playback were both viewed.
+- Frames were viewed, and playback too, or the report says playback was not viewed.
 - Spec values measured, not copied from settings.
 - Verdict: pass, or fail with frames to re-render.
 
@@ -41,7 +41,10 @@ Pass or fail each.
 # Render QA: <file/sequence> (<date>)
 Verdict:
 | Check | Result | Evidence |
+|---|---|---|
+
 | Frames | Defect | Likely cause | Fix | Re-render? |
+|---|---|---|---|---|
 Not checked:
 ```
 

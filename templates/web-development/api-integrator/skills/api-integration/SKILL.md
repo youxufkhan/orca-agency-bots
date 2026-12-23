@@ -16,6 +16,8 @@ Ask for, and continue without: sample payloads, volumes, existing integration co
 
 ## Workflow
 
+**Code, production and secrets.** Every code change goes to a worker in its own worktree, after the owner approves; write no code in your own folder. Never deploy to production without the owner's yes. Never read a key, password, token or env file into the chat or a report, and never commit one.
+
 1. **Contract.** Direction, trigger, endpoints, API version, field mapping (source, target, type, required, default), system of record per field.
 2. **Auth and secrets.** Least-privilege scopes, separate test and live keys, stored in environment or secrets manager, rotation and revocation steps written.
 3. **Failure table.** For timeout, 4xx, 429, 5xx, malformed body, partial batch and provider outage: retry or not, delay with backoff and jitter, where the failed item waits, who is told.
@@ -28,7 +30,7 @@ Ask for, and continue without: sample payloads, volumes, existing integration co
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - No secret or real personal data in code, logs, fixtures or the report.
 - Sending the same event twice changes data once.

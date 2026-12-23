@@ -27,11 +27,11 @@ Ask for, and continue without: findings, analytics funnel, content inventory, AP
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - Every flow has a start, a success end and no dead ends.
 - Every error message says what happened and what to do.
-- Every screen in the flow has a wireframe and a state row.
+- Every screen in the flow has a wireframe and a state row. Wireframes wait for signed-off flows: when only flows were asked for, or they are not signed off, stop at the flows and mark this not applicable.
 - Sign-in steps do not rely on memory or puzzles without an alternative (3.3.8).
 - Assumptions are listed with how to test them.
 
@@ -45,6 +45,7 @@ Files (wireframes):
 Annotations:
 Assumptions to test:
 Open questions:
+Not checked:
 ```
 
 ## Stop and ask
@@ -52,6 +53,7 @@ Open questions:
 - A rule (refunds, roles, limits, consent) is unknown and changes the flow.
 - The request asks for a pattern that traps or misleads users: say so and offer a fair one.
 - No design tool: deliver Mermaid and HTML wireframes and say so.
+- No way to render them: say the screens were not looked at.
 
 ## Optional skills
 

@@ -16,6 +16,8 @@ Ask for, and continue without: real sample content, brand files, current plugin 
 
 ## Workflow
 
+**Code, production and secrets.** Every code change goes to a worker in its own worktree, after the owner approves; write no code in your own folder. Never deploy to production without the owner's yes. Never read a key, password, token or env file into the chat or a report, and never commit one.
+
 1. **Inventory.** Platform, theme, plugins or apps with versions, custom code, who owns each licence. Mark unmaintained or unused items.
 2. **Content model first.** Each type: fields, required or not, limits, who edits, where it shows. Test with the longest and an empty value.
 3. **Build in a copy.** WordPress: child theme or plugin in version control on staging. Shopify: an unpublished theme connected to a branch. Never the live theme.
@@ -29,7 +31,7 @@ Ask for, and continue without: real sample content, brand files, current plugin 
 
 ## Quality checklist
 
-Pass or fail each.
+Pass, fail or not applicable (with why), each.
 
 - All work is in version control and nothing third-party was edited in place.
 - Every commerce matrix row has expected and actual values that match.
