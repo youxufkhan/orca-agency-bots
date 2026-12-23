@@ -16,7 +16,7 @@ Ask for, and continue without: analytics, support tickets, sales notes, past res
 
 ## Workflow
 
-**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work or the job was handed over to you, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
 
 **Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
 
@@ -28,7 +28,7 @@ Ask for, and continue without: analytics, support tickets, sales notes, past res
 6. **Synthesize.** Each design decision links to a finding or a named assumption.
 7. **Gate 2:** approver signs off flows before detailed wireframes, then wireframes before visual design.
 8. **Test.** Prototype tasks with real users before visual polish where access exists. Retest changed tasks.
-9. **Hand over** to the Web Design Lead for good, with `orca orchestration send --to 'bot:Web Design Lead' --type handoff --subject '<goal>' --body-file <file>`: flows, wireframes, states, content needs and open risks.
+9. **Pass on** flows, wireframes, states, content needs and open risks. If the Web Design Lead briefed you, put them in your reply. Otherwise hand over to the Web Design Lead with `orca orchestration send --to 'bot:Web Design Lead' --type handoff --subject '<goal>' --body-file <file>`.
 
 ## Quality checklist
 

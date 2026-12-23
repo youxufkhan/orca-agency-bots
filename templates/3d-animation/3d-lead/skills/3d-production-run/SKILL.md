@@ -16,7 +16,7 @@ Ask for, and continue without: CAD or drawings, photos from several angles, bran
 
 ## Workflow
 
-**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
+**Who gets it.** "Up for approval" means under Needs you on your item when your owner asked for this work or the job was handed over to you, and in your reply when another bot briefed you; then leave Needs you alone. Return the finished work the same way. Nothing is sent, published, spent or merged without your owner's yes.
 
 **Specialists' files.** Ask in the brief what the specialist already has on file; do not read its folder or items. If its report predates its current instructions or checklist, ask it to confirm or correct the file itself, not only its reply.
 

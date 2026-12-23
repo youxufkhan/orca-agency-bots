@@ -11,7 +11,7 @@ It is for agency owners and team leads who want a bot to do the drafting and che
 Each department has one lead and its specialists. You give the lead a goal. For example, with the SEO bots installed:
 
 1. The **SEO Lead** checks the brief and asks for what is missing.
-2. It hands work to specialists such as the **Technical SEO Auditor**, with inputs, deliverable and deadline.
+2. It briefs specialists such as the **Technical SEO Auditor**, with inputs, deliverable and deadline.
 3. It checks each return against the specialist's checklist and sends back what fails.
 4. It puts the client-ready version in front of you. Nothing leaves without your yes.
 
