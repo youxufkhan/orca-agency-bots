@@ -255,7 +255,7 @@ const PRIVATE = [
 function scan(dir) {
   for (const e of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
     const rel = path.posix.join(dir, e.name);
-    if (e.name === '.git' || e.name === 'node_modules') continue;
+    if (e.name === '.git' || e.name === 'node_modules' || rel === 'site/dist') continue;
     if (e.isDirectory()) scan(rel);
     else if (e.isFile()) {
       read(rel).split('\n').forEach((line, i) => {
@@ -267,13 +267,17 @@ function scan(dir) {
 scan('.');
 
 const cell = s => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+// One collapsed block per department, so the README stays short and every template id stays findable.
 function catalog() {
-  const rows = roster.flatMap(d => d.bots.flatMap(b => {
-    const t = templates.find(x => x.id === b.id);
-    return t ? [`| ${cell(d.name)} | [${cell(t.name)}](${t.at}/SOUL.md) | ${t.role} | \`${t.id}\` | ${cell(t.purpose)} |`] : [];
-  }));
-  return [`${templates.length} templates.`, '',
-    '| Department | Bot | Role | Template id | What it does |', '| --- | --- | --- | --- | --- |', ...rows].join('\n');
+  const blocks = roster.flatMap(d => {
+    const found = d.bots.flatMap(b => templates.filter(t => t.id === b.id));
+    if (!found.length) return [];
+    const lead = found.find(t => t.role === 'lead');
+    const rows = found.map(t => `| [${cell(t.name)}](${t.at}/SOUL.md)${t.role === 'lead' ? ' (lead)' : ''} | \`${t.id}\` | ${cell(t.purpose)} |`);
+    return [`<details>\n<summary><strong>${d.name.replace(/&/g, '&amp;')}</strong>: ${lead ? `${lead.name}, ` : ''}${found.length} bots</summary>\n\n`
+      + `| Bot | Template id | What it does |\n| --- | --- | --- |\n${rows.join('\n')}\n\n</details>`];
+  });
+  return [`${templates.length} templates in ${blocks.length} departments. Open a department to see its bots.`, '', ...blocks].join('\n');
 }
 if (!exists('README.md')) fail('README.md', 'missing');
 else {

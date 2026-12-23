@@ -1,0 +1,18 @@
+{
+  "name": "orca-agency-bots-site",
+  "private": true,
+  "type": "module",
+  "//dependencies": "marked renders docs/ and template Markdown; @fontsource-variable/bricolage-grotesque ships the self-hosted font (OFL-1.1).",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node check-site.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.1",
+    "marked": "18.4.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
