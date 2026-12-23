@@ -1,0 +1,21 @@
+{
+  "id": "lead-researcher",
+  "name": "Lead Researcher",
+  "department": "business-development",
+  "role": "specialist",
+  "purpose": "Builds short lists of well-fitting companies from public business information, with a sourced reason to contact each one.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "List blocked pages under Not verified."
+    },
+    {
+      "name": "firecrawl-seo-audit",
+      "fallback": "Use curl."
+    }
+  ]
+}

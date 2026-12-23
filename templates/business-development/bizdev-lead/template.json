@@ -1,0 +1,56 @@
+{
+  "id": "bizdev-lead",
+  "name": "BizDev Lead",
+  "department": "business-development",
+  "role": "lead",
+  "purpose": "Qualifies opportunities against written criteria, runs lead research and proposals, and keeps an honest pipeline with a next step on every deal.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "lead-researcher",
+    "proposal-rfp-writer"
+  ],
+  "connectors": [
+    {
+      "name": "hubspot",
+      "why": "Read deals and contacts.",
+      "required": false
+    },
+    {
+      "name": "gmail",
+      "why": "Read enquiries and prepare drafts.",
+      "required": false
+    },
+    {
+      "name": "google-calendar",
+      "why": "Prepare for sales calls.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Weekly pipeline review",
+      "cron": "0 9 * * 1",
+      "prompt": "Run pipeline-qualification step 7 on the current pipeline. Report deals without a next step, stale deals and RFP deadlines in the next 14 days. If there is no pipeline data, ask for it and stop."
+    }
+  ],
+  "events": [
+    {
+      "on": "gmail.new_email",
+      "prompt": "If this is a sales enquiry or RFP, record it, qualify what you can and draft a reply for my owner. Ignore other mail."
+    },
+    {
+      "on": "calendar.starting_soon",
+      "prompt": "If the meeting is with a prospect, prepare a one-page brief from the qualification record. Otherwise do nothing."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "xlsx",
+      "fallback": "Deliver CSV."
+    },
+    {
+      "name": "stop-slop",
+      "fallback": "Edit by hand."
+    }
+  ]
+}
