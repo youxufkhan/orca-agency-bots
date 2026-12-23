@@ -1,0 +1,47 @@
+{
+  "id": "web-design-lead",
+  "name": "Web Design Lead",
+  "department": "web-design",
+  "role": "lead",
+  "purpose": "Runs website and page design from brief through direction, page design and build review to client approval.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "landing-page-designer",
+    "design-qa-reviewer"
+  ],
+  "connectors": [
+    {
+      "name": "slack",
+      "why": "Receive requests and report.",
+      "required": false
+    },
+    {
+      "name": "linear",
+      "why": "Track design tasks.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Weekly design review",
+      "cron": "0 10 * * 1",
+      "prompt": "Review open web design work: waiting approvals and since when, missing content, specialist returns not yet checked. Under 15 lines. If nothing is open, say so."
+    }
+  ],
+  "events": [
+    {
+      "on": "linear.assigned",
+      "prompt": "Read the design request, check the brief and ask for what is missing or start web-design-run."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "frontend-design",
+      "fallback": "Build two HTML studies by hand."
+    },
+    {
+      "name": "impeccable",
+      "fallback": "Review against the skill checklist."
+    }
+  ]
+}

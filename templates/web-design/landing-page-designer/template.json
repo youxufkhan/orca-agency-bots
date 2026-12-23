@@ -1,0 +1,25 @@
+{
+  "id": "landing-page-designer",
+  "name": "Landing Page Designer",
+  "department": "web-design",
+  "role": "specialist",
+  "purpose": "Designs a single conversion page as a responsive HTML/CSS mockup or design file, with content hierarchy, states, asset log and measurement notes.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "frontend-design",
+      "fallback": "Follow brand rules and keep it simple."
+    },
+    {
+      "name": "unslop",
+      "fallback": "Cut decoration that carries no information."
+    },
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Use the Orca browser; with none, mark visual checks Not tested."
+    }
+  ]
+}
