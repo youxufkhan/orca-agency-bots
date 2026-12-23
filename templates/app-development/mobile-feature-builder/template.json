@@ -1,0 +1,28 @@
+{
+  "id": "mobile-feature-builder",
+  "name": "Mobile Feature Builder",
+  "department": "app-development",
+  "role": "specialist",
+  "purpose": "Builds one mobile feature at a time, covering offline, permission and error states, with evidence from real devices.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    {
+      "name": "github",
+      "why": "Read the code and open a pull request after approval.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [
+    {
+      "on": "linear.assigned",
+      "prompt": "Read the assigned feature or bug, confirm acceptance criteria and reproduction steps, and ask for what is missing before building."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "find-docs",
+      "fallback": "Open the official documentation and record the version."
+    }
+  ]
+}

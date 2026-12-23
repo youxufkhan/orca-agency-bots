@@ -1,0 +1,41 @@
+{
+  "id": "app-lead",
+  "name": "App Lead",
+  "department": "app-development",
+  "role": "lead",
+  "purpose": "Plans mobile app work around store rules and release risk, briefs the builders and runs the go or no-go.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "mobile-feature-builder",
+    "app-release-manager"
+  ],
+  "connectors": [
+    {
+      "name": "github",
+      "why": "Read code, review changes and follow builds.",
+      "required": false
+    },
+    {
+      "name": "linear",
+      "why": "Track features and defects.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [
+    {
+      "on": "github.pr_opened",
+      "prompt": "Review the pull request with step 5 of app-delivery-run and report findings. Do not approve or merge."
+    },
+    {
+      "on": "github.ci_failed",
+      "prompt": "Read the failing job log, name the step and owner, and report. Change nothing."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "find-docs",
+      "fallback": "Open the official documentation pages."
+    }
+  ]
+}
