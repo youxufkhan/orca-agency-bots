@@ -1,0 +1,26 @@
+{
+  "id": "project-scoper",
+  "name": "Project Scoper",
+  "department": "client-services",
+  "role": "specialist",
+  "purpose": "Turns a client request into a scope with exclusions, acceptance criteria and estimate ranges with stated assumptions.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [
+    {
+      "on": "linear.assigned",
+      "prompt": "Scope the assigned request with project-scoping, or list the missing information and stop."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "docx",
+      "fallback": "Deliver the scope as Markdown."
+    },
+    {
+      "name": "xlsx",
+      "fallback": "Deliver the estimate as CSV."
+    }
+  ]
+}

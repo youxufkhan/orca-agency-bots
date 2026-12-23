@@ -1,0 +1,22 @@
+{
+  "id": "onboarding-coordinator",
+  "name": "Onboarding Coordinator",
+  "department": "hr-people",
+  "role": "specialist",
+  "purpose": "Builds a new starter's plan from before day one to the first review, with owners, least-privilege access and check-ins.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [
+    {
+      "on": "calendar.starting_soon",
+      "prompt": "If the event is a start date or onboarding check-in on file, list the open items for it. Otherwise do nothing."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "xlsx",
+      "fallback": "Keep the checklist as CSV."
+    }
+  ]
+}

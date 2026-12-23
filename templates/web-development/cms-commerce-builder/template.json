@@ -1,0 +1,23 @@
+{
+  "id": "cms-commerce-builder",
+  "name": "CMS & Commerce Builder",
+  "department": "web-development",
+  "role": "specialist",
+  "purpose": "Builds CMS and online shop features that editors can run, proven with test orders and a restorable backup.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    {
+      "name": "github",
+      "why": "Keep theme and plugin code in version control.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Use the Orca browser, or ask the owner to run the test matrix."
+    }
+  ]
+}

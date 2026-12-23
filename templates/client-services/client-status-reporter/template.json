@@ -1,0 +1,34 @@
+{
+  "id": "client-status-reporter",
+  "name": "Client Status Reporter",
+  "department": "client-services",
+  "role": "specialist",
+  "purpose": "Writes short client status reports from evidence: progress against the baseline, risks, changes and decisions needed.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    {
+      "name": "linear",
+      "why": "Read task state for the period.",
+      "required": false
+    },
+    {
+      "name": "github",
+      "why": "Read merged work and releases.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Weekly status draft",
+      "cron": "0 14 * * 4",
+      "prompt": "Draft client-status-report for each project that has a baseline plan, using the tracker and logs for the last 7 days. Put drafts under Needs you; send nothing. If a project has no baseline or no activity data, say so and stop for that project."
+    }
+  ],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "stop-slop",
+      "fallback": "Edit by hand."
+    }
+  ]
+}

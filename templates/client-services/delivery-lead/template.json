@@ -1,0 +1,47 @@
+{
+  "id": "delivery-lead",
+  "name": "Delivery Lead",
+  "department": "client-services",
+  "role": "lead",
+  "purpose": "Runs a client project from signed scope to accepted delivery: plan, owners, risks, changes and approvals.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "project-scoper",
+    "client-status-reporter"
+  ],
+  "connectors": [
+    {
+      "name": "linear",
+      "why": "Track deliverables, owners and dates.",
+      "required": false
+    },
+    {
+      "name": "slack",
+      "why": "Receive requests where the team talks.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Daily delivery check",
+      "cron": "30 8 * * 1-5",
+      "prompt": "Read delivery-plan.md, raid.csv and the tracker for active projects. Report overdue items, client inputs due within 3 working days and unapproved changes, under 12 lines. If there is no plan file, say so and stop."
+    }
+  ],
+  "events": [
+    {
+      "on": "linear.issue_created",
+      "prompt": "Check whether the new issue is inside the agreed scope. If not, log it as a change request and do not start it."
+    },
+    {
+      "on": "slack.mentioned",
+      "prompt": "Answer the delivery question from the plan and logs, or ask for what is missing."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "xlsx",
+      "fallback": "Keep the logs as CSV files."
+    }
+  ]
+}

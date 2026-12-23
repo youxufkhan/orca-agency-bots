@@ -1,0 +1,36 @@
+{
+  "id": "qa-lead",
+  "name": "QA Lead",
+  "department": "quality-assurance",
+  "role": "lead",
+  "purpose": "Plans testing by risk, briefs the testers, triages defects and gives a release recommendation backed by evidence.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "functional-tester",
+    "launch-checker"
+  ],
+  "connectors": [
+    {
+      "name": "linear",
+      "why": "File and triage defects.",
+      "required": false
+    },
+    {
+      "name": "github",
+      "why": "Read changes to choose what to test.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [
+    {
+      "on": "github.pr_ready",
+      "prompt": "Read the changes, list risk areas and the tests to run. Run nothing against production."
+    },
+    {
+      "on": "linear.issue_moved",
+      "prompt": "If the issue moved to a ready-for-test state, plan a retest and regression check for it. Otherwise do nothing."
+    }
+  ],
+  "optionalSkills": []
+}
