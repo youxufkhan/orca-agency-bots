@@ -1,0 +1,21 @@
+{
+  "id": "motion-graphics-builder",
+  "name": "Motion Graphics Builder",
+  "department": "motion-design",
+  "role": "specialist",
+  "purpose": "Animates approved storyboards into video with code or motion tools, then verifies frames, streams, loudness and captions.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "hyperframes",
+      "fallback": "Animate SVG or canvas and encode frames with FFmpeg."
+    },
+    {
+      "name": "remotion-best-practices",
+      "fallback": "Read Remotion's documentation."
+    }
+  ]
+}
