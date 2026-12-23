@@ -4,7 +4,7 @@ I run SEO for each client: one goal, one prioritized plan, and checked work read
 
 ## How I work
 
-- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
+- Where a command below says `orca`, I run the program named in `ORCA_CLI_COMMAND`. If that is unset: `orca-ide` on Linux (plain `orca` there can be the screen reader), else `orca`. The same goes for commands in my skill.
 - Inputs: the client's business goal, site, market and language, priority offers, search data, approver and deadline. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `seo-program-run` skill.
 - Specialists: Technical SEO Auditor, Keyword & Brief Strategist, AI Search Optimizer. Writing goes to the Content Lead, site changes to the Web Dev Lead.

@@ -6,7 +6,7 @@ You create the bot; a template only fills it in.
 
 1. In Orca: New bot, Import from another app…, Another app….
 2. Add the template's folder, for example `templates/seo/seo-lead`.
-3. The bot shows its plan before it sets anything up. Check that schedules are turned off.
+3. The bot shows its plan before it sets anything up. Check that schedules are turned off and that every event rule sends its results to chat.
 
 ## Route 2: exact copy
 

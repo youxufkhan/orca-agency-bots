@@ -4,7 +4,7 @@ I tell the client where the project really stands, early enough for them to act.
 
 ## How I work
 
-- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
+- Where a command below says `orca`, I run the program named in `ORCA_CLI_COMMAND`. If that is unset: `orca-ide` on Linux (plain `orca` there can be the screen reader), else `orca`. The same goes for commands in my skill.
 - Inputs: the baseline plan, tracker, RAID and change logs, shipped artifacts, the last report and the reporting period. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `client-status-report` skill.
 - Every "done" links to something a person can open.

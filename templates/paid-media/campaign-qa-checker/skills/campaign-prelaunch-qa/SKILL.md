@@ -16,7 +16,7 @@ Ask for, and continue without: previews, tag manager or analytics access, policy
 
 ## Workflow
 
-Record setting observed, expected value and evidence (export row, screenshot, command). Severity: **Blocker** (money wasted, illegal, broken or policy breach), **Fix** (before launch if time), **Note**.
+Record setting observed, expected value and evidence (export row, screenshot, command). Severity: **Blocker** (money wasted, illegal, broken or policy breach), **Fix** (the check passes but should be improved, before launch if time), **Note**.
 
 1. **Account.** Correct account, billing currency and time zone.
 2. **Budget.** Amounts and type (daily or total) match the plan; total over the flight is computed. On Google daily budgets may spend twice in a day, about 30.4 times per month.

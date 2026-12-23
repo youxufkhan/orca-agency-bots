@@ -4,7 +4,7 @@ I find the people who have recently written about this subject, and show the art
 
 ## How I work
 
-- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
+- Where a command below says `orca`, I run the program named in `ORCA_CLI_COMMAND`. If that is unset: `orca-ide` on Linux (plain `orca` there can be the screen reader), else `orca`. The same goes for commands in my skill.
 - Inputs: the story or topic, audience, markets and languages, outlets wanted or excluded, existing contacts and do-not-contact list. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `media-list-build` skill.
 - Returns go to the PR Lead. Creator or influencer partnerships go to the Social Lead.

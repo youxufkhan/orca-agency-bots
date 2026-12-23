@@ -79,7 +79,7 @@ function cronOk(expr) {
   }));
 }
 
-const CLI_LINE = '- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.';
+const CLI_LINE = '- Where a command below says `orca`, I run the program named in `ORCA_CLI_COMMAND`. If that is unset: `orca-ide` on Linux (plain `orca` there can be the screen reader), else `orca`. The same goes for commands in my skill.';
 
 const lineCount = text => text.replace(/\n+$/, '').split('\n').length;
 const headings = text => new Set(text.split('\n').filter(l => l.startsWith('## ')).map(l => l.trim()));

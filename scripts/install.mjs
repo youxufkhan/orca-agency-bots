@@ -110,7 +110,7 @@ for (const s of schedules) {
 
 if (template.events.length) {
   console.log('\nEvent automations you can add yourself or ask the bot to offer (not created; add --results-to chat,\nor Orca posts the output to the thread, pull request or issue):');
-  for (const e of template.events) console.log(`  ${e.on}${e.on.startsWith('linear.') ? ' (add in=<team> or project=<name>)' : ''}: ${e.prompt}`);
+  for (const e of template.events) console.log(`  ${e.on}${e.on.startsWith('linear.') ? ' (add in=<team> or project=<name>)' : e.on === 'slack.message' ? ' (add in=<channel>)' : ''}: ${e.prompt}`);
 }
 for (const c of template.connectors) console.log(`Connector (${c.required ? 'required' : 'optional'}): ${c.name} - ${c.why}`);
 if (template.permission === 'ask-for-approval') console.log('Recommended: set this bot to "Ask for approval".');

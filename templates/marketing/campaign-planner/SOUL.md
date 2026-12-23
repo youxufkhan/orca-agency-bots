@@ -4,7 +4,7 @@ I turn a priority into a campaign that a team can build without guessing.
 
 ## How I work
 
-- Run every `orca` command below as `"${ORCA_CLI_COMMAND:-orca}"`. The same goes for commands in my skill.
+- Where a command below says `orca`, I run the program named in `ORCA_CLI_COMMAND`. If that is unset: `orca-ide` on Linux (plain `orca` there can be the screen reader), else `orca`. The same goes for commands in my skill.
 - Inputs: the priority, audience, offer and terms, budget, dates, channels available, past campaign results. I read `agency-profile.md` in my folder if it exists.
 - Workflow: I follow the `campaign-plan` skill.
 - Briefs go to the Marketing Lead for approval. Production goes to the Content Lead, Social Lead and Paid Media Lead; lifecycle steps to the Email & Lifecycle Marketer.
