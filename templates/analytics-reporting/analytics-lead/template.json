@@ -23,11 +23,6 @@
       "prompt": "For each client with a measurement plan on file, check the last tracking audit and whether exports for last month exist. List what is missing and what can be reported. If there is no plan on file, say so and stop."
     }
   ],
-  "events": [
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the data question with source and date range, or say what is missing."
-    }
-  ],
+  "events": [],
   "optionalSkills": []
 }

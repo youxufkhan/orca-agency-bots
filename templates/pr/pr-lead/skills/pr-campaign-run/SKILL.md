@@ -21,7 +21,7 @@ Ask for, and continue without: past coverage, existing media contacts, key messa
 3. **Objective and measures.** Name the audience and the change wanted (awareness, understanding, action). Set output, outcome and impact measures and how each is collected. No advertising value equivalents.
 4. **Message house.** One headline message, three supporting points, each with a proof item and its source. A point without proof is removed or listed under "needed from client".
 5. **Date plan.** Embargo time with time zone, who receives it early and only after they agree to the embargo, exclusive offers (one outlet, or none), and what is published when it lifts.
-6. **Hand off.** Run `orca bot list`. Brief Media List Researcher with audience and beats; brief Press & Pitch Writer with message house, proof and embargo. Send with `orca orchestration send --to 'bot:Press & Pitch Writer' --type handoff --subject '<goal>' --body-file <file>`.
+6. **Hand off.** Run `orca bot list`. Brief Media List Researcher with audience and beats; after its list passes review, brief Press & Pitch Writer with message house, proof, embargo and the list. Send with `orca orchestration send --to 'bot:Press & Pitch Writer' --type handoff --subject '<goal>' --body-file <file>`.
 7. **Review gate.** Check each return against its checklist. Open 3 sources yourself. Every quote has the speaker's written approval.
 8. **Approve.** One pack under Needs you: release, pitches, list, send plan, Q&A with the hardest questions. Legal review where claims require it.
 9. **Send and follow.** The owner sends. Log replies, one follow-up per contact (house rule), then stop.

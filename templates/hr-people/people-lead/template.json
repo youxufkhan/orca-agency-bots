@@ -20,12 +20,7 @@
       "prompt": "Read the people plans on file: list steps due this week, starters arriving and data past its delete date. Names only as far as needed. Delete nothing. If there are no plans on file, say so and stop."
     }
   ],
-  "events": [
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the process question or ask for what is missing. Do not discuss an individual's case in a shared channel."
-    }
-  ],
+  "events": [],
   "optionalSkills": [
     {
       "name": "docx",

@@ -23,8 +23,7 @@
     }
   ],
   "events": [
-    { "on": "linear.assigned", "prompt": "Read the assigned issue, check the brief is complete and either start seo-program-run or ask for what is missing." },
-    { "on": "slack.mentioned", "prompt": "Answer the SEO request, or ask for the missing brief details." }
+    { "on": "linear.assigned", "prompt": "Read the assigned issue, check the brief is complete and either start seo-program-run or ask for what is missing." }
   ],
   "optionalSkills": [
     { "name": "firecrawl-seo-audit", "fallback": "Spot-check specialists' evidence with curl." },

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Copies a template into a bot the owner already created, and creates its schedules turned off.
 // Usage: node scripts/install.mjs <template-id> --bot <bot-folder> [--bots-dir <dir>] [--force]
-// ORCA_BIN overrides the CLI name (some Linux installs call it orca-ide).
+// The CLI is ORCA_BIN, then ORCA_CLI_COMMAND, then orca-ide on Linux (plain orca there is often the
+// GNOME screen reader), else orca. ORCA_TIMEOUT_MS shortens the 30 second limit for the tests.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -16,7 +17,9 @@ function stop(message) {
   process.exit(1);
 }
 
-const orca = args => execFileSync(process.env.ORCA_BIN || 'orca', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const CLI = process.env.ORCA_BIN || process.env.ORCA_CLI_COMMAND || (process.platform === 'linux' ? 'orca-ide' : 'orca');
+const TIMEOUT = Number(process.env.ORCA_TIMEOUT_MS) || 30_000;
+const orca = args => execFileSync(CLI, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: TIMEOUT });
 
 // Same files with the same bytes, for a file or a whole folder.
 function same(a, b) {
@@ -57,7 +60,7 @@ try {
 if (typeof botName !== 'string' || !botName) stop(`bot.json in ${botDir} has no name.`);
 
 // Everything that can refuse happens before the first write.
-const wanted = ['SOUL.md', ...fs.readdirSync(path.join(source, 'skills')).map(s => path.join('skills', s))];
+const wanted = ['SOUL.md', 'template.json', ...fs.readdirSync(path.join(source, 'skills')).map(s => path.join('skills', s))];
 const changes = wanted.filter(rel => !fs.existsSync(path.join(botDir, rel)) || !same(path.join(source, rel), path.join(botDir, rel)));
 const conflicts = changes.filter(rel => fs.existsSync(path.join(botDir, rel)));
 if (conflicts.length && !values.force) {
@@ -97,14 +100,17 @@ for (const s of schedules) {
   try {
     orca(['automations', 'create', '--bot', botName, '--name', s.title, '--trigger', s.cron, '--prompt', s.prompt, '--disabled']);
   } catch (e) {
+    if (e.code === 'ETIMEDOUT') {
+      stop(`Files are installed. ${CLI} timed out creating the schedule "${s.title}", so it may or may not have been created.\nCheck with "${CLI} automations list" before running the same command again.`);
+    }
     stop(`Files are installed, but the schedule "${s.title}" was not created: ${e.stderr?.trim() || e.message}\nRun the same command again to retry.`);
   }
   console.log(`Created schedule (turned off): ${s.title} [${s.cron}]`);
 }
 
 if (template.events.length) {
-  console.log('\nEvent automations you can add yourself or ask the bot to offer (not created):');
-  for (const e of template.events) console.log(`  ${e.on}: ${e.prompt}`);
+  console.log('\nEvent automations you can add yourself or ask the bot to offer (not created; add --results-to chat,\nor Orca posts the output to the thread, pull request or issue):');
+  for (const e of template.events) console.log(`  ${e.on}${e.on.startsWith('linear.') ? ' (add in=<team> or project=<name>)' : ''}: ${e.prompt}`);
 }
 for (const c of template.connectors) console.log(`Connector (${c.required ? 'required' : 'optional'}): ${c.name} - ${c.why}`);
 if (template.permission === 'ask-for-approval') console.log('Recommended: set this bot to "Ask for approval".');

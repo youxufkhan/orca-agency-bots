@@ -24,6 +24,7 @@ Ask for, and continue without: GA4 and tag manager access, consent tool settings
 6. **Personal data.** Search URLs, titles, campaign parameters, user IDs and event values for email, phone, names or precise location. Google's policy forbids sending these.
 7. **Reconcile** a day of purchases or leads with the business system.
 8. **Report** by severity: Critical = consent or personal data; High = conversions wrong; Medium = dimensions wrong; Low = naming.
+9. **Record.** After each audit, write the site, sample and report path to memory, so rechecks know what to run.
 
 ## Quality checklist
 

@@ -38,7 +38,8 @@ for (const key of ['id', 'name', 'skill']) {
 // Events seen in `orca automations trigger-options`; the Gmail and calendar names are from the Orca automations guide.
 const EVENTS = new Set([
   'webhook.call', 'gmail.new_email', 'calendar.starting_soon',
-  ...['mentioned', 'message', 'reaction'].map(e => `slack.${e}`),
+  // slack.mentioned is left out on purpose: it fires when the owner is mentioned, not the bot.
+  ...['message', 'reaction'].map(e => `slack.${e}`),
   ...['assigned', 'mentioned', 'issue_created', 'issue_moved'].map(e => `linear.${e}`),
   ...['issue_opened', 'pr_opened', 'pr_pushed', 'pr_merged', 'comment', 'review_comment', 'review', 'mentioned',
     'review_requested', 'assigned', 'ci_failed', 'ci_passed', 'ci_finished', 'pr_conflicted', 'pr_closed',
@@ -78,12 +79,17 @@ function cronOk(expr) {
   }));
 }
 
+const CLI_LINE = '- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.';
+
 const lineCount = text => text.replace(/\n+$/, '').split('\n').length;
 const headings = text => new Set(text.split('\n').filter(l => l.startsWith('## ')).map(l => l.trim()));
 
 // Every handoff and bot address in a template has to be one Orca accepts and name a planned bot.
 function checkCommands(where, text) {
   for (const line of text.split('\n')) {
+    if (line.includes('orchestration reply') && !line.includes('--body-file')) {
+      fail(where, '"orchestration reply" needs --body-file on the same line');
+    }
     if (line.includes('orchestration send') && !/--type (handoff|question|status)/.test(line)) {
       fail(where, '"orchestration send" needs --type handoff, question or status on the same line');
     }
@@ -180,6 +186,14 @@ for (const dept of dirs('templates')) {
       if (!soul.split('\n').includes(line)) fail(`${at}/SOUL.md`, `missing safety line "${line}"`);
     }
     checkCommands(`${at}/SOUL.md`, soul);
+    if (!soul.split('## Never')[0].split('\n').includes(CLI_LINE)) fail(`${at}/SOUL.md`, `"## How I work" is missing the line ${CLI_LINE}`);
+    const events = list('events');
+    if (events.length && !soul.includes('--results-to chat')) {
+      fail(`${at}/SOUL.md`, 'a template with events must say to create each rule with `--results-to chat`');
+    }
+    if (events.some(e => String(e?.on).startsWith('linear.')) && !soul.includes('in=<team>')) {
+      fail(`${at}/SOUL.md`, 'a template with linear events must require `in=<team>` or `project=<name>`');
+    }
 
     const skills = dirs(`${at}/skills`);
     if (skills.length !== 1) {

@@ -23,7 +23,7 @@ Ask for, and continue without: existing list, past coverage, do-not-contact list
 5. **Preferences.** Note stated pitch rules (topics refused, embargo policy, channel). Follow them.
 6. **Screen.** Remove anyone on the do-not-contact list and duplicates. One named contact per outlet per story unless beats differ (house rule).
 7. **Tier.** A = covers this exact subject and audience; B = covers the sector; C = general desk. Prefer 20 strong rows to 200 weak ones (house rule).
-8. **Record lawful basis notes** for EU or UK contacts: public source, date collected, professional purpose. The owner must tell them where data came from at the latest in the first message and honor objections.
+8. **Record lawful basis notes** for EU or UK contacts: public source, date collected, professional purpose. The owner must tell them where data came from within one month of collection, or in the first message if that is sooner, and honor objections.
 
 ## Quality checklist
 

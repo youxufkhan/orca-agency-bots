@@ -25,12 +25,7 @@
       "prompt": "Run marketing-plan-run step 10 on the newest exports and recommend keep, change or stop for each priority. If there is no new export, ask for it and stop."
     }
   ],
-  "events": [
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the marketing request or ask for the missing brief details."
-    }
-  ],
+  "events": [],
   "optionalSkills": [
     {
       "name": "xlsx",

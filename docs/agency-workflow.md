@@ -195,6 +195,7 @@ The step order, review gates, checklists and output formats in every department 
 ### UI/UX
 
 - [NN/g, How many test users](https://www.nngroup.com/articles/how-many-test-users/)
+- [NN/g, How many participants for quantitative usability studies](https://www.nngroup.com/articles/summary-quant-sample-sizes/)
 - [NN/g, Synthetic users](https://www.nngroup.com/articles/synthetic-users/)
 - [GOV.UK, informed consent for user research](https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research)
 
@@ -228,11 +229,13 @@ The step order, review gates, checklists and output formats in every department 
 ### App development
 
 - [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+- [Upcoming requirements (Xcode and SDK minimums)](https://developer.apple.com/news/upcoming-requirements/)
 - [Release a version update in phases](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases)
 - [TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview)
 - [Google Play staged rollouts](https://support.google.com/googleplay/android-developer/answer/6346149)
 - [Testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465)
 - [Target API level requirement](https://developer.android.com/google/play/requirements/target-sdk)
+- [16 KB memory page sizes](https://developer.android.com/guide/practices/page-sizes)
 - [Android vitals](https://developer.android.com/topic/performance/vitals)
 - [Google Play account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111)
 

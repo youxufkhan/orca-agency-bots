@@ -27,6 +27,7 @@ Ask for, and continue without: field data, repository, CDN and hosting settings,
 6. **Regression check.** Screenshots at phone and desktop width, key flows still work, analytics and consent still fire as before.
 7. **Budget.** Set limits per template from the new baseline (bytes of script and images, lab LCP) and propose a CI check.
 8. **Confirm in the field** after release, once the data window covers post-release traffic. Until then the result is "improved in lab, not yet confirmed".
+9. **Record.** After each audit, write the site, sample and report path to memory, so rechecks know what to run.
 
 ## Quality checklist
 

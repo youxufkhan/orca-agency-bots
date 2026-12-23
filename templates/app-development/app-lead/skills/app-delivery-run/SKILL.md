@@ -21,7 +21,7 @@ Ask for, and continue without: designs, analytics, crash reports, store console 
 3. **Plan.** Small features behind a remote switch where possible. Server changes must work with every app version still installed; say which versions you support.
 4. **Hand off.** Run `orca bot list`. One brief per item: `orca orchestration send --to 'bot:Mobile Feature Builder' --type handoff --subject '<goal>' --body-file <file>`.
 5. **Review.** Read the diff and device evidence. Check states (offline, denied permission, empty, error), no secrets, permission texts match use, new dependencies and their data collection.
-6. **Beta.** TestFlight and a Play test track, with a test list and a feedback channel. QA Lead reports.
+6. **Beta.** Brief `'bot:App Release Manager'` with build, version, QA result and approver; it prepares the test tracks (TestFlight and a Play test track with a test list and feedback channel), declarations, listing and rollout plan. Brief `'bot:QA Lead'` with the test list. Check both returns.
 7. **Go or no-go.** All blocking defects closed, store gates met, rollback plan written. An installed build cannot be recalled: the plan is halt the rollout, switch off the feature, ship a fixed build.
 8. **Watch.** For each rollout step, compare crash and ANR rates and key flows with the previous version before recommending more.
 

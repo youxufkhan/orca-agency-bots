@@ -39,6 +39,7 @@ Pass or fail each.
 
 ```markdown
 # Onboarding: <role>, start <date>
+Manager: ... Second contact: ...
 ## Expectations at 30 / 60 / 90
 ## Before day one
 | Task | Owner | Due | Done |

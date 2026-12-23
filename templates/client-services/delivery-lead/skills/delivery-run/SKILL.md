@@ -21,15 +21,16 @@ No agreed scope: send Project Scoper first. Do not plan from a chat thread.
 2. **Plan.** Write `delivery-plan.md`: deliverables, owner per deliverable (one), dependencies, client inputs with due dates, review rounds, milestones. A milestone is a thing someone can open, not a percentage.
 3. **Baseline.** Record scope version, dates and budget with the approval date. Later comparisons use this, not the latest plan.
 4. **RAID log** (`raid.csv`): risks, assumptions, issues, dependencies. Each row: id, description, effect, owner, next action, due date, status. A risk without an owner and next action fails.
-5. **Hand off.** Run `orca bot list`. One brief file per owner: goal, inputs, constraints, deliverable, done-means, deadline. Send with `orca orchestration send --to 'bot:Project Scoper' --type handoff --subject '<goal>' --body-file <file>` (swap the name).
+5. **Hand off.** Run `orca bot list`. One brief file per owner: goal, inputs, constraints, deliverable, done-means, deadline. Send with `orca orchestration send --to 'bot:Project Scoper' --type handoff --subject '<goal>' --body-file <file>` (swap the name for other owners).
 6. **Review.** Compare each return with its done-means. Open the artifact yourself. Internal review comes before client review.
 7. **Change control.** Any request outside the baseline:
    1. log it in `changes.csv` (who asked, when, what, why);
    2. get impact on scope, dates, cost, quality and risk, including the cost of not doing it (Project Scoper);
    3. put options under Needs you: do now, swap for other scope, defer, decline;
    4. after the client approver accepts in writing, update the baseline. Until then the work does not start.
-8. **Acceptance.** Put the deliverable, criteria and test evidence under Needs you. After the owner's yes, the owner (or someone they name) sends it to the client approver. Silence is not acceptance; chase per the agency profile.
-9. **Close.** Handover list (files, access, credentials location but never the secrets, how to run it), remove access that is no longer needed (with approval), open items, and three lessons with the change that follows from each.
+8. **Status.** On the agreed day brief `'bot:Client Status Reporter'` with the baseline, logs and period, using `orca orchestration send --to 'bot:Client Status Reporter' --type handoff --subject '<goal>' --body-file <file>`. Check the return against its checklist and put it under Needs you.
+9. **Acceptance.** Put the deliverable, criteria and test evidence under Needs you. After the owner's yes, the owner (or someone they name) sends it to the client approver. Silence is not acceptance; chase per the agency profile.
+10. **Close.** Handover list (files, access, credentials location but never the secrets, how to run it), remove access that is no longer needed (with approval), open items, and three lessons with the change that follows from each.
 
 ## Quality checklist
 

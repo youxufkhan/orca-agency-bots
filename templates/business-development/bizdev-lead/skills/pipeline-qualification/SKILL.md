@@ -47,7 +47,7 @@ Pass or fail each.
 ## Next step and date
 
 # Pipeline review (<date>)
-| Deal | Stage | Value (source) | Next step | Date | Risk |
+| Deal | Owner | Stage | Value (source) | Next step | Date | Risk |
 ```
 
 Files: `qual-<company>.md` and `pipeline.csv`.

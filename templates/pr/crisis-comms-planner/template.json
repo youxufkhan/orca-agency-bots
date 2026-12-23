@@ -7,12 +7,7 @@
   "permission": "ask-for-approval",
   "connectors": [],
   "schedules": [],
-  "events": [
-    {
-      "on": "slack.mentioned",
-      "prompt": "If a possible incident is described, open a crisis file with the fact log and ask who decides and who reviews legally. Draft nothing beyond an acknowledgement until facts are confirmed."
-    }
-  ],
+  "events": [],
   "optionalSkills": [
     {
       "name": "docx",

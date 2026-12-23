@@ -20,14 +20,14 @@ node scripts/install.mjs <template-id> --bot <bot-folder> --force
 
 The installer:
 
-- copies `SOUL.md` and `skills/`;
+- copies `SOUL.md`, `template.json` and `skills/`, so the bot can read the automations it offers;
 - creates the template's schedules **turned off**, and skips ones that already exist;
-- prints event automations and connectors for you to add; it creates no events;
+- prints event automations and connectors for you to add; it creates no events. Add `--results-to chat` to every event rule, and `in=<team>` or `project=<name>` to Linear rules;
 - never touches `MEMORY.md`, `AGENTS.md`, `CLAUDE.md` or `bot.json`.
 
-Without `--force` it stops if `SOUL.md` or a skill already exists and differs. A new bot already has a `SOUL.md`, so the first install needs `--force`. Replaced files are copied to `template-backups/` in the bot's folder first. When you update a bot you have edited, read the backup and carry your changes over.
+Without `--force` it stops if `SOUL.md`, `template.json` or a skill already exists and differs. A new bot already has a `SOUL.md`, so the first install needs `--force`. Replaced files are copied to `template-backups/` in the bot's folder first. When you update a bot you have edited, read the backup and carry your changes over.
 
-Options: `--bots-dir <dir>` for another bots folder. If your Orca CLI is not called `orca` (some Linux installs use `orca-ide`), set `ORCA_BIN=orca-ide`.
+Options: `--bots-dir <dir>` for another bots folder. The installer picks the CLI from `ORCA_BIN`, then `ORCA_CLI_COMMAND`, then `orca-ide` on Linux (plain `orca` there is often the GNOME screen reader), else `orca`. Each call times out after 30 seconds.
 
 ## After installing
 

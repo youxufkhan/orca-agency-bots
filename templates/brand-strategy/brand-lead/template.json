@@ -14,12 +14,7 @@
     { "name": "composio", "why": "Optional, needs your own Composio setup. Figma: Read brand assets and guidelines.", "required": false }
   ],
   "schedules": [],
-  "events": [
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the brand question from the approved strategy and voice card, citing the rule; if none covers it, say so and ask my owner."
-    }
-  ],
+  "events": [],
   "optionalSkills": [
     {
       "name": "pptx",

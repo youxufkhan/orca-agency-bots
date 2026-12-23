@@ -28,6 +28,7 @@ Ask for, and continue without: Search Console export (Page indexing, Crawl stats
 10. **Page experience.** Use field data (Search Console or CrUX), 75th percentile, mobile and desktop separately. Good: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Poor: LCP > 4 s, INP > 500 ms, CLS > 0.25. TTFB (diagnostic only): good ≤ 0.8 s, poor > 1.8 s. No field data: write "no field data"; lab results locate causes but never count as a pass.
 11. **Also check** HTTPS with no mixed content, a mobile viewport with the same main content on mobile, and `hreflang` return links when the site has language versions.
 12. **Rank and write.** Severity: Critical = priority pages cannot be crawled or indexed; High = wrong URL indexed, content missing in render, or Poor Core Web Vitals; Medium = weakens discovery or how results look; Low = hygiene. Within a level, order by number of priority pages affected, then effort.
+13. **Record.** After each audit, write the site, sample and report path to memory, so rechecks know what to run.
 
 ## Quality checklist
 

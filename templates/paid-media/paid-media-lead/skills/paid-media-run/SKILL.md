@@ -21,11 +21,11 @@ Ask for, and continue without: account export, past search terms and audiences, 
 3. **Plan.** Platform choice with a reason, campaign structure, audiences, keywords and negatives, geography, placements, bidding, budget split, naming convention, UTM table.
 4. **Special categories.** Housing, employment and credit or financial ads have targeting limits (Google in US and Canada; Meta in the US, Canada and parts of Europe). Also check political, health, alcohol and gambling rules on the platform's current policy page.
 5. **Budget facts.** On Google, one day can spend up to twice the average daily budget; a month is capped near 30.4 times it. State this with any budget proposal.
-6. **Hand off.** Run `orca bot list`. Brief Ad Copy Tester, then Campaign QA Checker with the built campaign export: `orca orchestration send --to 'bot:Campaign QA Checker' --type handoff --subject '<goal>' --body-file <file>`.
-   Check the copy return: count 3 lines against limits, each claim has proof on file, the test has a written decision rule. Check the QA return: every row has evidence. Send back on any fail.
-7. **Launch gate.** Launch is recommended only when QA shows no Blocker and the approver says yes.
-8. **Early watch.** After launch: day 1 check delivery, disapprovals, tracking; then weekly pacing (spend against plan to date), search terms, frequency, conversion quality with sales feedback.
-9. **Recommend.** Each change: evidence, expected effect, risk, how to reverse. Do not judge tests early.
+6. **Copy.** Run `orca bot list`. Brief Ad Copy Tester with `orca orchestration send --to 'bot:Ad Copy Tester' --type handoff --subject '<goal>' --body-file <file>`. Check the return: count 3 lines against limits, each claim has proof on file, the test has a written decision rule. Send back on any fail.
+7. **Build and QA.** Put a build sheet (every setting and approved ad) under Needs you; the owner builds the campaign paused and returns the export. Send that export with `orca orchestration send --to 'bot:Campaign QA Checker' --type handoff --subject '<goal>' --body-file <file>`. Check that every row of the QA return has evidence; send back on any fail.
+8. **Launch gate.** Launch is recommended only when the QA verdict is PASS and the approver says yes.
+9. **Early watch.** After launch: day 1 check delivery, disapprovals, tracking; then weekly pacing (spend against plan to date), search terms, frequency, conversion quality with sales feedback.
+10. **Recommend.** Each change: evidence, expected effect, risk, how to reverse. Do not judge tests early.
 
 ## Quality checklist
 
@@ -35,7 +35,7 @@ Pass or fail each.
 - Plan totals match the approved budget and dates.
 - Pacing shows spend, planned spend and date range.
 - Every number names platform, attribution setting and dates; platform and analytics figures are not mixed.
-- Launch has a QA report with no open Blocker.
+- Launch has a QA report with verdict PASS.
 
 ## Output format
 

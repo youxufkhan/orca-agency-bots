@@ -21,9 +21,10 @@ Ask for, and continue without: access or exports, existing tracking plan, CRM or
 3. **Consent and privacy.** Record which tags need consent in the client's markets; a qualified person confirms. Note known gaps consent creates.
 4. **Data quality gate.** Before any report: tracking audit result current, order or lead totals reconciled with the business system, sampling and thresholding noted. A failed gate means the report says so at the top.
 5. **Hand off.** Run `orca bot list`. `orca orchestration send --to 'bot:Tracking Auditor' --type handoff --subject '<goal>' --body-file <file>`.
-6. **Review.** Re-pull 3 figures yourself. Check definitions unchanged since last period and every "because" has support; otherwise reword.
-7. **Recommend.** For each finding: action, owner, expected signal and date to check. For cause, propose a test with a success measure fixed beforehand.
-8. **Approve.** Client material goes under Needs you.
+6. **Report.** Brief `'bot:Client Report Writer'` with the measurement plan, period, export paths and the quality gate result.
+7. **Review.** Re-pull 3 figures yourself. Check definitions unchanged since last period and every "because" has support; otherwise reword.
+8. **Recommend.** For each finding: action, owner, expected signal and date to check. For cause, propose a test with a success measure fixed beforehand.
+9. **Approve.** Client material goes under Needs you.
 
 ## Quality checklist
 

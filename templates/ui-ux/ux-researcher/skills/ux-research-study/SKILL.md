@@ -18,7 +18,7 @@ Ask for, and continue without: past studies, analytics, support data, recruiting
 
 1. **Question.** Write 1-3 research questions (house rule) and what each answer would change. Nothing changes: do not run the study.
 2. **Method.** Behaviour on a design: moderated usability test. Motives and context: interviews. How people group content: card sort. How many or how much: analytics or a survey, not interviews.
-3. **Sample.** NN/g guidance: about 5 users for a qualitative usability test (with several distinct user groups, a few from each instead of 5 from each), 20 or more for quantitative measures, 15 or more per group for card sorting. State what the sample cannot show.
+3. **Sample.** NN/g guidance: about 5 users for a qualitative usability test (with several distinct user groups, a few from each instead of 5 from each), about 40 for quantitative measures, 15 or more per group for card sorting. State what the sample cannot show.
 4. **Recruit.** Screener on behaviour, not opinions. Include people with disabilities where the audience does.
 5. **Consent.** Before any session, participants are told who runs it, purpose, data collected, use and sharing, that taking part is voluntary and they may stop, retention, their rights and how to complain, and who observes or records.
 6. **Guide.** Tasks as goals without interface words; neutral questions; same core for every participant. Pilot once.

@@ -19,7 +19,9 @@ Ask for, and continue without: console access (else the owner pastes screens), c
 1. **Re-read the rules** on the official pages and record URL and date. As checked in December 2026:
    - Google Play new apps and updates must target API level 36 or higher from 31 August 2026 (some device types differ);
    - personal Play accounts created after 13 November 2023 need a closed test with at least 12 testers opted in for 14 continuous days before production;
-   - TestFlight external builds may need beta review and expire after 90 days.
+   - TestFlight external builds may need beta review and expire after 90 days;
+   - from 28 April 2026, App Store Connect uploads need Xcode 26 or later with the iOS 26 (or matching platform) SDK;
+   - apps targeting Android 15 (API level 35) or higher must support 16 KB memory page sizes on 64-bit devices; from 1 February 2027 Google Play blocks updates that do not.
 2. **Build check.** Version numbers higher than live, release signing, debug tools off, production endpoints, build installs as an upgrade over the live version without data loss.
 3. **Declarations.** App privacy details and Data safety match the SDKs in the build; permissions explained; account deletion reachable; export compliance and age rating answered by the owner.
 4. **Listing.** Notes and screenshots show the shipped app; no placeholders; working links.

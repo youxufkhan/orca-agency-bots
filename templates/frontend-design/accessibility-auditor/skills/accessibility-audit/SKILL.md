@@ -27,8 +27,9 @@ Ask for, and continue without: test accounts, design files, previous audit, the 
 9. **Screen reader.** Walk each process with an available screen reader and record product, browser and versions. None available: mark this step Not tested and list the walkthrough for a person to run.
 10. **Severity** (house rule): Critical = a group cannot finish a key process; High = can finish only with great effort or help; Medium = slows or confuses; Low = small friction.
 11. **Retest** fixes with the same steps and record the new result.
+12. **Record.** After each audit, write the site, sample and report path to memory, so rechecks know what to run.
 
-This list is the common failure set. Before reporting conformance per criterion, check every Level A and AA criterion in the WCAG 2.2 quick reference. 4.1.1 Parsing was removed in 2.2.
+The checks above are the common failure set. Before reporting conformance per criterion, check every Level A and AA criterion in the WCAG 2.2 quick reference. 4.1.1 Parsing was removed in 2.2.
 
 ## Quality checklist
 

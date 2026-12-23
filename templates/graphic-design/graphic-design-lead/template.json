@@ -23,14 +23,7 @@
   ],
   "schedules": [],
   "events": [
-    {
-      "on": "linear.assigned",
-      "prompt": "Read the request, write the brief per graphic-design-run and ask for what is missing."
-    },
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the design request or ask for the missing brief details."
-    }
+    { "on": "linear.assigned", "prompt": "Read the request, write the brief per graphic-design-run and ask for what is missing." }
   ],
   "optionalSkills": [
     {

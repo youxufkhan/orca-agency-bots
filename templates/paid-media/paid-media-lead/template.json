@@ -28,12 +28,7 @@
       "prompt": "Run paid-media-run for last month: results against economics, tests finished, proposed changes. If there is no export, ask for it and stop."
     }
   ],
-  "events": [
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the paid media request or ask for the missing details. Change nothing in any account."
-    }
-  ],
+  "events": [],
   "optionalSkills": [
     {
       "name": "claude-in-chrome",

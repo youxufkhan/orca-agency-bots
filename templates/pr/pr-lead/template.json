@@ -22,14 +22,7 @@
     }
   ],
   "events": [
-    {
-      "on": "gmail.new_email",
-      "prompt": "If this is a journalist enquiry or coverage of a client, summarize it, note any deadline and draft a holding acknowledgement for my owner. Do not send. Ignore other mail."
-    },
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the PR request or ask for the missing brief details."
-    }
+    { "on": "gmail.new_email", "prompt": "If this is a journalist enquiry or coverage of a client, summarize it, note any deadline and draft a holding acknowledgement for my owner. Do not send. Ignore other mail." }
   ],
   "optionalSkills": [
     {

@@ -20,7 +20,7 @@ Ask for, and continue without: analytics, past research, real copy and photos, c
 2. **Content before layout.** List each page's blocks in priority order with real or clearly marked draft copy and who supplies it. A page with no content owner is blocked.
 3. **Structure.** For new flows or unclear navigation, hand to the UX Lead first and design against the approved wireframes.
 4. **Direction gate.** Show at most 2 directions (house rule), each as one key page at 390 and 1440 px (house rule) with type, colour, imagery and a written reason. The approver picks one. No other pages before this.
-5. **Hand off.** `orca bot list`, then a file per page: goal, audience, approved direction, content, widths, done-means, deadline. Send with `orca orchestration send --to 'bot:Landing Page Designer' --type handoff --subject '<goal>' --body-file <file>`.
+5. **Hand off.** Single-action campaign pages go to Landing Page Designer; design all other pages yourself to the same checks. `orca bot list`, then a file per landing page: goal, audience, approved direction, content, widths, done-means, deadline. Send with `orca orchestration send --to 'bot:Landing Page Designer' --type handoff --subject '<goal>' --body-file <file>`.
 6. **Design review.** Open every page at each width. Check hierarchy (the primary action is found first), consistency with the direction, contrast, text over images, long content and empty states.
 7. **Design approval.** Pages, open content gaps and licences under Needs you. Record who approved what and when.
 8. **Build handoff.** To `'bot:Frontend Lead'`: screens, tokens (colour, type, spacing), states, assets with licences, behaviour notes.

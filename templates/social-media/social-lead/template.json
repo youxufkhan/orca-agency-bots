@@ -28,12 +28,7 @@
       "prompt": "Run social-program-run step 9 on the newest analytics exports. If there is none, ask for it and stop."
     }
   ],
-  "events": [
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the social request. If it describes an incident, recommend pausing scheduled posts and name who to tell."
-    }
-  ],
+  "events": [],
   "optionalSkills": [
     {
       "name": "claude-in-chrome",

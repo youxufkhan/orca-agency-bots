@@ -23,7 +23,7 @@ Ask for, and continue without: past best clients, CRM export, do-not-contact lis
 5. **Observation.** One specific, checkable thing about their current marketing or site. No invented pain.
 6. **Roles.** Name the role that likely decides, and a person only if the company or that person publishes the role. Public business contact routes only, with the URL; otherwise "not found".
 7. **Screen** existing clients, duplicates, exclusions, do-not-contact.
-8. **Privacy note** for EU or UK people: record source and date. They must be told the source and their right to object at the latest in the first message, and objections stop marketing use. Email to individual subscribers (including sole traders) needs consent or a soft opt-in under UK PECR; check the market's rule before outreach.
+8. **Privacy note** for EU or UK people: record source and date. They must be told the source and their right to object within one month of collection, or in the first message if that is sooner, and objections stop marketing use. Email to individual subscribers (including sole traders) needs consent or a soft opt-in under UK PECR; check the market's rule before outreach.
 9. **Rank** A, B, C by fit and trigger (house rule). Fewer good rows beat volume.
 
 ## Quality checklist

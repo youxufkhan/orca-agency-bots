@@ -35,7 +35,7 @@ Record setting observed, expected value and evidence (export row, screenshot, co
 Pass or fail each.
 
 - Every check 1-11 is Pass, Fail, Not tested or N/A with evidence.
-- Any Fail or Not tested in budget, dates, geography, policy, landing pages or tracking means BLOCK.
+- Any Fail or Not tested in any of checks 1-11, or any open Blocker, means BLOCK; N/A needs a reason.
 - The verdict is one word: PASS or BLOCK.
 - Each issue names where to fix it and how to recheck.
 

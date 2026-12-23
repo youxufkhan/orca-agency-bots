@@ -28,7 +28,7 @@ All fields are required. Use `[]` for an empty list.
 | `specialists` | leads only: ids the lead hands work to |
 | `connectors` | `{ "name", "why", "required" }` |
 | `schedules` | `{ "name", "cron", "prompt" }`; 5-field cron: minute hour day month weekday, numbers only |
-| `events` | `{ "on", "prompt" }`; offered to the owner, never created by the installer |
+| `events` | `{ "on", "prompt" }`; offered to the owner, never created by the installer; Slack, GitHub and Linear rules are created with `--results-to chat`, and a `linear.*` rule also with `in=<team>` or `project=<name>` |
 | `optionalSkills` | `{ "name", "fallback" }` |
 
 Connector `name` must be one of these, listed once per template (merge the reasons):
@@ -43,7 +43,9 @@ Connector `name` must be one of these, listed once per template (merge the reaso
 
 Schedule prompts must work unattended: say what to read, what to report, and to stop when the input is missing. Add a schedule only if the bot has something real to do on it.
 
-Allowed `on` values: `webhook.call`; `gmail.new_email`; `calendar.starting_soon`; `slack.mentioned`, `slack.message`, `slack.reaction`; `linear.assigned`, `linear.mentioned`, `linear.issue_created`, `linear.issue_moved`; `github.` followed by `issue_opened`, `pr_opened`, `pr_pushed`, `pr_merged`, `comment`, `review_comment`, `review`, `mentioned`, `review_requested`, `assigned`, `ci_failed`, `ci_passed`, `ci_finished`, `pr_conflicted`, `pr_closed`, `pr_ready`, `labeled`, `issue_closed`, `deploy_finished`, `security_alert`, `workflow_finished`.
+Allowed `on` values: `webhook.call`; `gmail.new_email`; `calendar.starting_soon`; `slack.message`, `slack.reaction`; `linear.assigned`, `linear.mentioned`, `linear.issue_created`, `linear.issue_moved`; `github.` followed by `issue_opened`, `pr_opened`, `pr_pushed`, `pr_merged`, `comment`, `review_comment`, `review`, `mentioned`, `review_requested`, `assigned`, `ci_failed`, `ci_passed`, `ci_finished`, `pr_conflicted`, `pr_closed`, `pr_ready`, `labeled`, `issue_closed`, `deploy_finished`, `security_alert`, `workflow_finished`.
+
+`slack.mentioned` is refused: it fires when the owner is mentioned, and by default the bot's answer is posted in that thread. A bot can already be @-mentioned without a rule. Without `--results-to chat`, Slack, GitHub and Linear rules post the run's final message to the thread, pull request or issue.
 
 To see what Orca offers now: `orca automations trigger-options --bot '<your bot>'`. Add new events to `scripts/check.mjs` only after seeing them there.
 
@@ -77,6 +79,12 @@ Any bot whose work changes code adds in `## How I work`: code goes to a worker i
 
 ## Commands to use
 
+Every SOUL.md has this exact line under `## How I work`, because on Linux plain `orca` can be the GNOME screen reader:
+
+```
+- Run every `orca` command below, and in my skill, as `"${ORCA_CLI_COMMAND:-orca}"`.
+```
+
 Handoff (check `orca bot list` first; quote names with spaces):
 
 ```sh
@@ -85,7 +93,7 @@ orca orchestration send --to 'bot:<name>' --type handoff --subject '<goal>' --bo
 
 Keep `orchestration send` and `--type` on one line. The body file holds goal, inputs, constraints, deliverable, done-means and deadline.
 
-Answer a handoff: `orca orchestration reply --id <msg>`.
+Answer a handoff: `orca orchestration reply --id <msg> --body-file <file>`. It attaches no files, so the body gives their absolute paths. Never return work as a new handoff; specialists use the handoff command only for new work nobody asked for.
 
 Owner decision:
 

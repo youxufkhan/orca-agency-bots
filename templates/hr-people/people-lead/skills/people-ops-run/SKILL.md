@@ -23,7 +23,8 @@ Ask for, and continue without: current process, templates, tool list, lessons fr
 5. **Hand off.** Run `orca bot list`. Briefs carry role and process facts, not personal data: `orca orchestration send --to 'bot:Recruitment Coordinator' --type handoff --subject '<goal>' --body-file <file>`.
 6. **Review** returns against the specialist's checklist plus: same steps for everyone in the same situation, plain language, nothing that scores or orders people.
 7. **Approve.** The owner approves anything a candidate or employee will see.
-8. **Close.** Note what to delete and when, and confirm it happened.
+8. **Onboard.** For a confirmed starter or role move, brief `'bot:Onboarding Coordinator'` with role, start date and manager (no other personal data) and check the return.
+9. **Close.** Note what to delete and when, and confirm it happened.
 
 ## Quality checklist
 

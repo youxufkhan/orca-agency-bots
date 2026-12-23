@@ -22,7 +22,7 @@ Ask for, and continue without: findings, analytics funnel, content inventory, AP
 4. **Structure.** Navigation labels in users' words; keep help in the same place across pages (3.2.6).
 5. **Wireframe** at the narrowest target first, real or labelled draft text, grayscale. Heading order and reading order match the visual order (1.3.1, 1.3.2).
 6. **State table** per screen: default, loading, empty, partial, error, success, disabled, with the message text for each.
-7. **Annotate** keyboard and focus behaviour, what opens where, and alternatives for dragging or gestures (2.5.7).
+7. **Annotate** keyboard and focus behaviour, what opens where, and alternatives for dragging (2.5.7) and for path or multipoint gestures (2.5.1).
 8. **Walk through** each task as a first-time user, then as someone who makes a mistake. Look at each rendered screen. Fix dead ends.
 
 ## Quality checklist

@@ -22,14 +22,7 @@
     }
   ],
   "events": [
-    {
-      "on": "linear.assigned",
-      "prompt": "Read the content request, check the brief and either start content-production-run or ask for what is missing."
-    },
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the content request or ask for missing brief details."
-    }
+    { "on": "linear.assigned", "prompt": "Read the content request, check the brief and either start content-production-run or ask for what is missing." }
   ],
   "optionalSkills": [
     {

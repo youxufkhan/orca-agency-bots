@@ -29,14 +29,7 @@
     }
   ],
   "events": [
-    {
-      "on": "linear.issue_created",
-      "prompt": "Check whether the new issue is inside the agreed scope. If not, log it as a change request and do not start it."
-    },
-    {
-      "on": "slack.mentioned",
-      "prompt": "Answer the delivery question from the plan and logs, or ask for what is missing."
-    }
+    { "on": "linear.issue_created", "prompt": "Check whether the new issue is inside the agreed scope. If not, log it as a change request and do not start it." }
   ],
   "optionalSkills": [
     {
