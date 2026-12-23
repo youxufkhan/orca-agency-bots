@@ -1,6 +1,6 @@
 ---
 name: web-build-run
-description: Use to plan and run website development - technical intake, plan, specialist handoffs, code review, staging, release and rollback.
+description: Use to plan and run website development - technical intake, plan, specialist briefs, code review, staging, release and rollback.
 ---
 
 # Web build run

@@ -1,6 +1,6 @@
 ---
 name: paid-media-run
-description: Use to plan, launch or review paid search and paid social - goal economics, structure, specialist handoffs, launch gate, pacing and reporting.
+description: Use to plan, launch or review paid search and paid social - goal economics, structure, specialist briefs, launch gate, pacing and reporting.
 ---
 
 # Paid media run

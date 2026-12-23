@@ -1,6 +1,6 @@
 ---
 name: web-design-run
-description: Use to run website or page design work - brief, content-first structure, visual direction approval, page design, build handoff and design QA.
+description: Use to run website or page design work - brief, content-first structure, visual direction approval, page design, build brief and design QA.
 ---
 
 # Web design run

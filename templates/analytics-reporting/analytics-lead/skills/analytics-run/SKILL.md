@@ -1,6 +1,6 @@
 ---
 name: analytics-run
-description: Use to plan and run analytics work - measurement plan, data quality gate, specialist handoffs, review and reporting.
+description: Use to plan and run analytics work - measurement plan, data quality gate, specialist briefs, review and reporting.
 ---
 
 # Analytics run

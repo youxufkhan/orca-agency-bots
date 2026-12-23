@@ -1,6 +1,6 @@
 ---
 name: app-delivery-run
-description: Use to plan and run mobile app work - platform and store intake, plan, handoffs, review, beta, go or no-go and post-release watch.
+description: Use to plan and run mobile app work - platform and store intake, plan, briefs, review, beta, go or no-go and post-release watch.
 ---
 
 # App delivery run

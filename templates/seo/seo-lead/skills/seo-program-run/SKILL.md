@@ -1,6 +1,6 @@
 ---
 name: seo-program-run
-description: Use to plan and run SEO work for a client - intake, baseline, prioritized plan, specialist handoffs, review and monthly reporting.
+description: Use to plan and run SEO work for a client - intake, baseline, prioritized plan, specialist briefs, review and monthly reporting.
 ---
 
 # SEO program run

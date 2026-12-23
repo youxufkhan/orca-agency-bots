@@ -1,6 +1,6 @@
 ---
 name: qa-cycle-run
-description: Use to plan and run a QA cycle - risk analysis, test plan, handoffs, defect triage and a release recommendation.
+description: Use to plan and run a QA cycle - risk analysis, test plan, briefs, defect triage and a release recommendation.
 ---
 
 # QA cycle run

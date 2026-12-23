@@ -1,6 +1,6 @@
 ---
 name: delivery-run
-description: Use to start, run or close a client project - intake, delivery plan, handoffs, RAID log, change control, acceptance and closure.
+description: Use to start, run or close a client project - intake, delivery plan, briefs, RAID log, change control, acceptance and closure.
 ---
 
 # Delivery run
