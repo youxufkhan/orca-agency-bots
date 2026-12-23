@@ -17,7 +17,13 @@
   "screenshots": [
     {
       "path": "plugin/images/panel-dark.png",
+      "theme": "dark",
       "alt": "The panel in a dark theme, three times: the first department open, the SEO department with its four bots, and a search for “audit”"
+    },
+    {
+      "path": "plugin/images/panel-light.png",
+      "theme": "light",
+      "alt": "The panel in a light theme with the first department open and its Add to Orca button"
     }
   ],
   "engines": { "orca": ">=1.4.246" },

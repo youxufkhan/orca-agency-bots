@@ -286,7 +286,7 @@ Prefer a command, or want separate bots? [The install guide](docs/install.md) co
 
 ## Orca plugin
 
-A sidebar panel for browsing the departments. It is coming to Orca's plugin directory.
+A sidebar panel for browsing the departments and adding their bots. Install it with `orca plugin install https://github.com/youxufkhan/orca-agency-bots`. Orca asks you to approve it first. On Linux the command may be `orca-ide`.
 
 ## Docs
 
