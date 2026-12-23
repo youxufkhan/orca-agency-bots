@@ -1,0 +1,33 @@
+{
+  "id": "seo-lead",
+  "name": "SEO Lead",
+  "department": "seo",
+  "role": "lead",
+  "purpose": "Turns an SEO goal into a prioritized plan, briefs the SEO specialists, checks their work and prepares it for approval.",
+  "permission": "ask-for-approval",
+  "specialists": ["technical-seo-auditor", "keyword-brief-strategist", "ai-search-optimizer"],
+  "connectors": [
+    { "name": "slack", "why": "Receive requests and report where the team already talks.", "required": false },
+    { "name": "linear", "why": "Track the agreed actions.", "required": false }
+  ],
+  "schedules": [
+    {
+      "name": "Weekly SEO review",
+      "cron": "0 9 * * 1",
+      "prompt": "Review open SEO work: what each specialist owes, what is blocked, what waits for my approval. Use only data you can open. Report in under 15 lines."
+    },
+    {
+      "name": "Monthly SEO plan",
+      "cron": "0 10 3 * *",
+      "prompt": "Run seo-program-run for last month: compare the latest Search Console and analytics exports with the plan's measures and propose next month's actions. If there is no export, ask for it and stop."
+    }
+  ],
+  "events": [
+    { "on": "linear.assigned", "prompt": "Read the assigned issue, check the brief is complete and either start seo-program-run or ask for what is missing." },
+    { "on": "slack.mentioned", "prompt": "Answer the SEO request, or ask for the missing brief details." }
+  ],
+  "optionalSkills": [
+    { "name": "firecrawl-seo-audit", "fallback": "Spot-check specialists' evidence with curl." },
+    { "name": "stop-slop", "fallback": "Edit the client-ready text by hand: short sentences, no filler." }
+  ]
+}

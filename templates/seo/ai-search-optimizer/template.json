@@ -1,0 +1,23 @@
+{
+  "id": "ai-search-optimizer",
+  "name": "AI Search Optimizer",
+  "department": "seo",
+  "role": "specialist",
+  "purpose": "Checks whether AI search products can reach, show and correctly describe a client, and proposes fixes based on what the vendors document.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [
+    {
+      "name": "Monthly AI answer check",
+      "cron": "0 9 8 * *",
+      "prompt": "Rerun the saved prompt set with ai-search-optimization, same method as last time, and report changes in mentions, links and factual errors. If there is no saved prompt set, say so and stop."
+    }
+  ],
+  "events": [
+    { "on": "webhook.call", "prompt": "A site change was reported. Recheck robots rules and snippet controls for the search crawlers and report anything now blocked." }
+  ],
+  "optionalSkills": [
+    { "name": "claude-in-chrome", "fallback": "Ask my owner to run the prompt set and paste the answers with date and product name." },
+    { "name": "firecrawl-seo-audit", "fallback": "Fetch robots.txt and pages with curl." }
+  ]
+}

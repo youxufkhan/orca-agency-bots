@@ -1,0 +1,66 @@
+---
+name: seo-program-run
+description: Use to plan and run SEO work for a client - intake, baseline, prioritized plan, specialist handoffs, review and monthly reporting.
+---
+
+# SEO program run
+
+## When to use
+
+A new SEO engagement, a new goal or quarter, a traffic drop, a launch or migration, or the monthly review.
+
+## Inputs
+
+Required before any handoff: business goal and how it is measured, site URL, market and language, priority products or services, named approver, deadline.
+Ask for, and continue without: Search Console and analytics exports (16 months if available), conversion data, past SEO work, competitors the client names, who can change the site.
+
+## Workflow
+
+1. **Intake.** Write the brief in one page. Ask all missing required items in one message.
+2. **Baseline.** From exports only: clicks, impressions, CTR, position and conversions, split by brand and non-brand queries and by page. State the date range and source. No export: write "no baseline" and make getting one the first action.
+3. **Diagnose.** Pick which specialists are needed:
+   - crawl, index, render or speed problem, or a migration: Technical SEO Auditor;
+   - demand, content gaps or pages to write: Keyword & Brief Strategist;
+   - visibility in AI answers: AI Search Optimizer.
+4. **Hand off.** Run `orca bot list`. Write one file per specialist with goal, inputs, constraints, deliverable, done-means and deadline. Send with `orca orchestration send --to 'bot:Technical SEO Auditor' --type handoff --subject '<goal>' --body-file <file>`.
+5. **Review.** Score each return against that specialist's quality checklist. Open 3 pieces of evidence yourself. On a fail, send it back naming the item and the fix needed.
+6. **Plan.** Merge into one action list. Each action: what, why (evidence), owner, effort S/M/L, expected effect in words, how and when measured. Order: blocks indexing first, then pages nearest to conversion, then growth work. No more than 10 actions per month (house rule).
+7. **Approve.** Put the client-ready plan under Needs you on your item. Nothing goes to the client or the site before the owner's yes.
+8. **Follow up.** Monthly: compare the same measures over equal date ranges, note known causes (seasonality, releases, Google updates you can cite), and say what you cannot attribute.
+
+## Quality checklist
+
+Pass or fail each.
+
+- Every action traces to the business goal and to evidence.
+- Every action has one owner and a way to check it was done.
+- Every number names its source and date range; brand and non-brand are separate.
+- Every specialist return passed review, or is marked as not passed.
+- No guarantee of rankings, traffic or dates.
+- The approver can decide yes or no from the summary alone.
+
+## Output format
+
+```markdown
+# SEO plan: <client> (<period>)
+## Summary
+Goal, biggest finding, what to approve.
+## Baseline
+| Measure | Value | Source | Date range |
+## Actions
+| # | Action | Evidence | Owner | Effort | Measure | Due |
+## Risks and unknowns
+## Decisions needed
+```
+
+## Stop and ask
+
+- The goal, approver or market is unknown.
+- The plan needs spend, a new tool or access you do not have.
+- Two specialist findings conflict and the evidence does not settle it.
+- The client asks for link buying, hidden text, mass-produced pages or another spam-policy breach: refuse that part and explain the risk.
+
+## Optional skills
+
+- `firecrawl-seo-audit` to spot-check evidence. Missing: use `curl`.
+- `stop-slop` for client-facing text. Missing: edit by hand.

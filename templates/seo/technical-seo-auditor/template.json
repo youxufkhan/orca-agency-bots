@@ -1,0 +1,26 @@
+{
+  "id": "technical-seo-auditor",
+  "name": "Technical SEO Auditor",
+  "department": "seo",
+  "role": "specialist",
+  "purpose": "Audits a site's crawling, indexing, rendering and page experience, and returns evidence-backed fixes in priority order.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    { "name": "github", "why": "Read the site's code and open a fix request after the owner says yes.", "required": false }
+  ],
+  "schedules": [
+    {
+      "name": "Monthly technical SEO recheck",
+      "cron": "0 9 2 * *",
+      "prompt": "Run technical-seo-audit again on the sites in my memory. Report only what changed since the last audit. If I have no site on file, say so and stop."
+    }
+  ],
+  "events": [
+    { "on": "github.deploy_finished", "prompt": "Recheck status codes, robots rules, noindex, canonicals and sitemap on the deployed site and report regressions against the last audit." },
+    { "on": "webhook.call", "prompt": "A release was reported. Recheck the listed URLs and report regressions against the last audit." }
+  ],
+  "optionalSkills": [
+    { "name": "firecrawl-seo-audit", "fallback": "Fetch each URL with curl and record status, headers and HTML by hand." },
+    { "name": "claude-in-chrome", "fallback": "Use the Orca browser for rendered HTML. With no browser, mark rendering checks Not tested." }
+  ]
+}

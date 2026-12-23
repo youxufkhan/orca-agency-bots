@@ -1,0 +1,106 @@
+{ "departments": [
+  { "dir": "client-services", "name": "Client Services & Delivery", "bots": [
+    {"id":"delivery-lead","name":"Delivery Lead","role":"lead","skill":"delivery-run"},
+    {"id":"project-scoper","name":"Project Scoper","role":"specialist","skill":"project-scoping"},
+    {"id":"client-status-reporter","name":"Client Status Reporter","role":"specialist","skill":"client-status-report"}
+  ] },
+  { "dir": "business-development", "name": "Business Development", "bots": [
+    {"id":"bizdev-lead","name":"BizDev Lead","role":"lead","skill":"pipeline-qualification"},
+    {"id":"lead-researcher","name":"Lead Researcher","role":"specialist","skill":"lead-research"},
+    {"id":"proposal-rfp-writer","name":"Proposal & RFP Writer","role":"specialist","skill":"proposal-and-rfp"}
+  ] },
+  { "dir": "brand-strategy", "name": "Brand Strategy", "bots": [
+    {"id":"brand-lead","name":"Brand Lead","role":"lead","skill":"brand-strategy-run"},
+    {"id":"brand-voice-keeper","name":"Brand Voice Keeper","role":"specialist","skill":"brand-voice-check"},
+    {"id":"positioning-researcher","name":"Positioning Researcher","role":"specialist","skill":"positioning-research"}
+  ] },
+  { "dir": "pr", "name": "PR", "bots": [
+    {"id":"pr-lead","name":"PR Lead","role":"lead","skill":"pr-campaign-run"},
+    {"id":"media-list-researcher","name":"Media List Researcher","role":"specialist","skill":"media-list-build"},
+    {"id":"press-pitch-writer","name":"Press & Pitch Writer","role":"specialist","skill":"press-and-pitch-draft"},
+    {"id":"crisis-comms-planner","name":"Crisis Comms Planner","role":"specialist","skill":"crisis-comms-plan"}
+  ] },
+  { "dir": "marketing", "name": "Marketing", "bots": [
+    {"id":"marketing-lead","name":"Marketing Lead","role":"lead","skill":"marketing-plan-run"},
+    {"id":"campaign-planner","name":"Campaign Planner","role":"specialist","skill":"campaign-plan"},
+    {"id":"email-lifecycle-marketer","name":"Email & Lifecycle Marketer","role":"specialist","skill":"lifecycle-email"}
+  ] },
+  { "dir": "paid-media", "name": "Paid Media", "bots": [
+    {"id":"paid-media-lead","name":"Paid Media Lead","role":"lead","skill":"paid-media-run"},
+    {"id":"ad-copy-tester","name":"Ad Copy Tester","role":"specialist","skill":"ad-copy-testing"},
+    {"id":"campaign-qa-checker","name":"Campaign QA Checker","role":"specialist","skill":"campaign-prelaunch-qa"}
+  ] },
+  { "dir": "seo", "name": "SEO", "bots": [
+    {"id":"seo-lead","name":"SEO Lead","role":"lead","skill":"seo-program-run"},
+    {"id":"technical-seo-auditor","name":"Technical SEO Auditor","role":"specialist","skill":"technical-seo-audit"},
+    {"id":"keyword-brief-strategist","name":"Keyword & Brief Strategist","role":"specialist","skill":"keyword-brief"},
+    {"id":"ai-search-optimizer","name":"AI Search Optimizer","role":"specialist","skill":"ai-search-optimization"}
+  ] },
+  { "dir": "content-writing", "name": "Content Writing", "bots": [
+    {"id":"content-lead","name":"Content Lead","role":"lead","skill":"content-production-run"},
+    {"id":"long-form-writer","name":"Long-form Writer","role":"specialist","skill":"long-form-draft"},
+    {"id":"copy-editor","name":"Copy Editor","role":"specialist","skill":"copy-edit-pass"}
+  ] },
+  { "dir": "social-media", "name": "Social Media", "bots": [
+    {"id":"social-lead","name":"Social Lead","role":"lead","skill":"social-program-run"},
+    {"id":"content-calendar-planner","name":"Content Calendar Planner","role":"specialist","skill":"content-calendar"},
+    {"id":"community-reply-drafter","name":"Community Reply Drafter","role":"specialist","skill":"community-reply-draft"}
+  ] },
+  { "dir": "graphic-design", "name": "Graphic Design", "bots": [
+    {"id":"graphic-design-lead","name":"Graphic Design Lead","role":"lead","skill":"graphic-design-run"},
+    {"id":"campaign-asset-designer","name":"Campaign Asset Designer","role":"specialist","skill":"campaign-asset-design"},
+    {"id":"presentation-designer","name":"Presentation Designer","role":"specialist","skill":"presentation-design"}
+  ] },
+  { "dir": "motion-design", "name": "Motion Design", "bots": [
+    {"id":"motion-lead","name":"Motion Lead","role":"lead","skill":"motion-production-run"},
+    {"id":"storyboard-artist","name":"Storyboard Artist","role":"specialist","skill":"storyboard-frames"},
+    {"id":"motion-graphics-builder","name":"Motion Graphics Builder","role":"specialist","skill":"motion-graphics-build"}
+  ] },
+  { "dir": "3d-animation", "name": "3D Animation", "bots": [
+    {"id":"3d-lead","name":"3D Lead","role":"lead","skill":"3d-production-run"},
+    {"id":"3d-modeler","name":"3D Modeler","role":"specialist","skill":"3d-model-build"},
+    {"id":"3d-animator","name":"3D Animator","role":"specialist","skill":"3d-animation-pass"},
+    {"id":"render-qa-checker","name":"Render QA Checker","role":"specialist","skill":"render-qa"}
+  ] },
+  { "dir": "ui-ux", "name": "UI/UX", "bots": [
+    {"id":"ux-lead","name":"UX Lead","role":"lead","skill":"ux-design-run"},
+    {"id":"ux-researcher","name":"UX Researcher","role":"specialist","skill":"ux-research-study"},
+    {"id":"wireframe-flow-designer","name":"Wireframe & Flow Designer","role":"specialist","skill":"wireframes-and-flows"}
+  ] },
+  { "dir": "web-design", "name": "Web Design", "bots": [
+    {"id":"web-design-lead","name":"Web Design Lead","role":"lead","skill":"web-design-run"},
+    {"id":"landing-page-designer","name":"Landing Page Designer","role":"specialist","skill":"landing-page-design"},
+    {"id":"design-qa-reviewer","name":"Design QA Reviewer","role":"specialist","skill":"design-qa-review"}
+  ] },
+  { "dir": "frontend-design", "name": "Frontend Design", "bots": [
+    {"id":"frontend-lead","name":"Frontend Lead","role":"lead","skill":"frontend-build-run"},
+    {"id":"component-builder","name":"Component Builder","role":"specialist","skill":"component-build"},
+    {"id":"accessibility-auditor","name":"Accessibility Auditor","role":"specialist","skill":"accessibility-audit"}
+  ] },
+  { "dir": "web-development", "name": "Web Development", "bots": [
+    {"id":"web-dev-lead","name":"Web Dev Lead","role":"lead","skill":"web-build-run"},
+    {"id":"cms-commerce-builder","name":"CMS & Commerce Builder","role":"specialist","skill":"cms-commerce-build"},
+    {"id":"api-integrator","name":"API Integrator","role":"specialist","skill":"api-integration"},
+    {"id":"web-performance-engineer","name":"Web Performance Engineer","role":"specialist","skill":"web-performance-tuning"}
+  ] },
+  { "dir": "app-development", "name": "App Development", "bots": [
+    {"id":"app-lead","name":"App Lead","role":"lead","skill":"app-delivery-run"},
+    {"id":"mobile-feature-builder","name":"Mobile Feature Builder","role":"specialist","skill":"mobile-feature-build"},
+    {"id":"app-release-manager","name":"App Release Manager","role":"specialist","skill":"app-release-run"}
+  ] },
+  { "dir": "quality-assurance", "name": "Quality Assurance", "bots": [
+    {"id":"qa-lead","name":"QA Lead","role":"lead","skill":"qa-cycle-run"},
+    {"id":"functional-tester","name":"Functional Tester","role":"specialist","skill":"functional-test-pass"},
+    {"id":"launch-checker","name":"Launch Checker","role":"specialist","skill":"launch-readiness-check"}
+  ] },
+  { "dir": "hr-people", "name": "HR & People", "bots": [
+    {"id":"people-lead","name":"People Lead","role":"lead","skill":"people-ops-run"},
+    {"id":"recruitment-coordinator","name":"Recruitment Coordinator","role":"specialist","skill":"recruitment-coordination"},
+    {"id":"onboarding-coordinator","name":"Onboarding Coordinator","role":"specialist","skill":"onboarding-plan"}
+  ] },
+  { "dir": "analytics-reporting", "name": "Analytics & Reporting", "bots": [
+    {"id":"analytics-lead","name":"Analytics Lead","role":"lead","skill":"analytics-run"},
+    {"id":"client-report-writer","name":"Client Report Writer","role":"specialist","skill":"client-performance-report"},
+    {"id":"tracking-auditor","name":"Tracking Auditor","role":"specialist","skill":"tracking-audit"}
+  ] }
+] }
