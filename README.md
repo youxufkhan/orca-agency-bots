@@ -90,7 +90,7 @@ A department without a link yet shows a command instead. [The install guide](doc
 <details>
 <summary><strong>Marketing</strong>: Marketing Team, or 3 separate bots</summary>
 
-**Marketing Team** does the whole department's work. Install it with `node scripts/install.mjs marketing --bot <bot-folder> --force`
+**Marketing Team** does the whole department's work. [Add to Orca](https://share.orca.dev/bots/share/c276f096de0c4fa0931b2219dba451dd)
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -127,7 +127,7 @@ A department without a link yet shows a command instead. [The install guide](doc
 <details>
 <summary><strong>Content Writing</strong>: Content Team, or 3 separate bots</summary>
 
-**Content Team** does the whole department's work. Install it with `node scripts/install.mjs content-writing --bot <bot-folder> --force`
+**Content Team** does the whole department's work. [Add to Orca](https://share.orca.dev/bots/share/eb8dd822396d43ff86ee47112a8fbae7)
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
@@ -139,7 +139,7 @@ A department without a link yet shows a command instead. [The install guide](doc
 <details>
 <summary><strong>Social Media</strong>: Social Team, or 3 separate bots</summary>
 
-**Social Team** does the whole department's work. Install it with `node scripts/install.mjs social-media --bot <bot-folder> --force`
+**Social Team** does the whole department's work. [Add to Orca](https://share.orca.dev/bots/share/d83c5181330e40e49c07d41550f25737)
 
 | Bot | Template id | What it does |
 | --- | --- | --- |
