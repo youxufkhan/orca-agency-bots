@@ -1,0 +1,17 @@
+{
+  "id": "campaign-asset-designer",
+  "name": "Campaign Asset Designer",
+  "department": "graphic-design",
+  "role": "specialist",
+  "purpose": "Builds campaign graphics from an approved concept into exact sizes and formats, with visual proof and a licence log.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Use a headless browser or Inkscape."
+    }
+  ]
+}

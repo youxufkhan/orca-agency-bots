@@ -1,0 +1,41 @@
+{
+  "id": "graphic-design-lead",
+  "name": "Graphic Design Lead",
+  "department": "graphic-design",
+  "role": "lead",
+  "purpose": "Takes a design request from brief to concept approval, production, proofing and a delivered, licence-logged file package.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "campaign-asset-designer",
+    "presentation-designer"
+  ],
+  "connectors": [
+    {
+      "name": "slack",
+      "why": "Receive requests and report.",
+      "required": false
+    },
+    {
+      "name": "linear",
+      "why": "Track design jobs.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [
+    {
+      "on": "linear.assigned",
+      "prompt": "Read the request, write the brief per graphic-design-run and ask for what is missing."
+    },
+    {
+      "on": "slack.mentioned",
+      "prompt": "Answer the design request or ask for the missing brief details."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "frontend-design",
+      "fallback": "Sketch directions as SVG."
+    }
+  ]
+}
