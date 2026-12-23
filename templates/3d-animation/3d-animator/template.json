@@ -1,0 +1,12 @@
+{
+  "id": "3d-animator",
+  "name": "3D Animator",
+  "department": "3d-animation",
+  "role": "specialist",
+  "purpose": "Animates cameras, objects and characters in passes from blocking to polish, with playblasts for approval.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": []
+}

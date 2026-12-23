@@ -1,0 +1,33 @@
+{
+  "id": "3d-lead",
+  "name": "3D Lead",
+  "department": "3d-animation",
+  "role": "lead",
+  "purpose": "Runs 3D work from references and spec through blockout, modelling, animation, test frames and final render with approvals before each expensive step.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "3d-modeler",
+    "3d-animator",
+    "render-qa-checker"
+  ],
+  "connectors": [
+    {
+      "name": "slack",
+      "why": "Receive requests and report.",
+      "required": false
+    },
+    {
+      "name": "linear",
+      "why": "Track assets and shots.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [
+    {
+      "on": "linear.assigned",
+      "prompt": "Read the 3D request, write the spec per 3d-production-run step 1 and ask for what is missing."
+    }
+  ],
+  "optionalSkills": []
+}

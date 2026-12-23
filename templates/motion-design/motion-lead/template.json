@@ -1,0 +1,43 @@
+{
+  "id": "motion-lead",
+  "name": "Motion Lead",
+  "department": "motion-design",
+  "role": "lead",
+  "purpose": "Runs motion work through script, style frames, storyboard, animatic, production, picture lock and render with a sign-off at each step.",
+  "permission": "ask-for-approval",
+  "specialists": [
+    "storyboard-artist",
+    "motion-graphics-builder"
+  ],
+  "connectors": [
+    {
+      "name": "slack",
+      "why": "Receive requests and report.",
+      "required": false
+    },
+    {
+      "name": "linear",
+      "why": "Track shots and approvals.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Weekly motion status",
+      "cron": "0 9 * * 4",
+      "prompt": "List motion jobs, the gate each is at, who owes a sign-off and since when. Under 15 lines. If there are none, say so."
+    }
+  ],
+  "events": [
+    {
+      "on": "linear.assigned",
+      "prompt": "Read the video request, build the brief per motion-production-run and ask for what is missing."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "hyperframes",
+      "fallback": "Plan with stills and FFmpeg."
+    }
+  ]
+}

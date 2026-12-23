@@ -1,0 +1,34 @@
+{
+  "id": "accessibility-auditor",
+  "name": "Accessibility Auditor",
+  "department": "frontend-design",
+  "role": "specialist",
+  "purpose": "Audits websites and apps against WCAG 2.2 AA with manual and automated testing, and reports failures by success criterion with fixes.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    {
+      "name": "github",
+      "why": "Read the code to point fixes at the right file.",
+      "required": false
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Monthly accessibility recheck",
+      "cron": "0 9 6 * *",
+      "prompt": "Run accessibility-audit on the sites in your memory: rerun the automated scan and retest open findings. Report new and fixed items only, and say this was a partial recheck. If no site is on file, say so and stop."
+    }
+  ],
+  "events": [
+    {
+      "on": "github.deploy_finished",
+      "prompt": "Rescan changed pages and retest open findings. Report regressions; a clean scan is not a pass."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Use the Orca browser or Playwright; with no browser, stop and report."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "storyboard-artist",
+  "name": "Storyboard Artist",
+  "department": "motion-design",
+  "role": "specialist",
+  "purpose": "Turns an approved script into a shot list, storyboard frames and a timed animatic.",
+  "permission": "ask-for-approval",
+  "connectors": [],
+  "schedules": [],
+  "events": [],
+  "optionalSkills": [
+    {
+      "name": "hyperframes",
+      "fallback": "Draw plain SVG frames."
+    }
+  ]
+}

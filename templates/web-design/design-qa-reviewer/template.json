@@ -1,0 +1,33 @@
+{
+  "id": "design-qa-reviewer",
+  "name": "Design QA Reviewer",
+  "department": "web-design",
+  "role": "specialist",
+  "purpose": "Compares built pages with the approved design across widths and states, and returns screenshot evidence of each difference with severity.",
+  "permission": "ask-for-approval",
+  "connectors": [
+    {
+      "name": "github",
+      "why": "Read pull requests to point findings at the change.",
+      "required": false
+    },
+    {
+      "name": "linear",
+      "why": "File agreed findings after approval.",
+      "required": false
+    }
+  ],
+  "schedules": [],
+  "events": [
+    {
+      "on": "github.deploy_finished",
+      "prompt": "Run design-qa-review on the pages in the deploy that have an approved design on file. If none do, say so and stop."
+    }
+  ],
+  "optionalSkills": [
+    {
+      "name": "claude-in-chrome",
+      "fallback": "Use the Orca browser or Playwright; with no browser, report that review cannot be done."
+    }
+  ]
+}
